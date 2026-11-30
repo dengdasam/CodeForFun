@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浙江省高铁站清单 · 排名 / 车次 / 站台 / 客流</title>
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto;min-height:100vh}
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.content{flex:1;min-width:0;max-width:1040px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+input[type=text]{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);width:190px}
+select{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink)}
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+td.num{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;color:var(--accent)}
+.rank{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rank-top{color:var(--accent)}
+.plat{font-variant-numeric:tabular-nums;color:var(--ink);font-size:13px}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:25px}
+  .to-top{right:14px;bottom:14px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .table-wrap,details,.stat{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">浙江高铁站清单</div><div class="s">排名 · 车次 · 站台 · 客流 · 2026-11-30</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#rankall" class="on"><span>01</span>全省排名</a>
+<a href="#city2"><span>02</span>杭州市</a>
+<a href="#city3"><span>03</span>宁波市</a>
+<a href="#city4"><span>04</span>温州市</a>
+<a href="#city5"><span>05</span>嘉兴市</a>
+<a href="#city6"><span>06</span>湖州市</a>
+<a href="#city7"><span>07</span>绍兴市</a>
+<a href="#city8"><span>08</span>金华市</a>
+<a href="#city9"><span>09</span>衢州市</a>
+<a href="#city10"><span>10</span>台州市</a>
+<a href="#city11"><span>11</span>丽水市</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>高铁站</span><b>80</b></div>
+<div class="row"><span>高铁车次</span><b>5197</b></div>
+<div class="row"><span>有站台数据</span><b>53</b></div>
+<div class="row"><span>有客流数据</span><b>30</b></div>
+<div class="row"><span>覆盖地市</span><b>10</b></div>
+</div>
+<div class="side-status">排名按高铁车次；站台规模取公开资料最新值；人流仅填公开报道数据，其余留空。</div>
+<div class="side-foot">数据来源：RailGo 数据服务（api.railgo.dev）<br>站台：百度百科/官方报道，逐条注明<br>客流：公开报道，逐条注明口径<br>本地单文件 HTML · 零依赖</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow">交通基建 · 省级样本 · 数据清单</div>
+<h1>浙江省高铁站清单</h1>
+<p class="meta">2026-11-30 &nbsp;·&nbsp; 10 个地市 &nbsp;·&nbsp; 80 个有高铁/动车停靠的车站</p>
+</header>
+
+<div class="notice"><b>四项指标的口径必须先说清。</b><br>
+① <b>全省排名</b>：按运行图中的高铁车次数降序，同车次数并列（竞赛排名法），衡量运力位次而非服务质量。<br>
+② <b>高铁车次</b>：RailGo 运行图中的 G/D/C 车次总数（含跨站重复），不等于日均实际开行。<br>
+③ <b>站台规模</b>：百度百科/官方报道可查的最新"几台几线"，多车场合并计总数；经改扩建的站取改造后数据，仅 53 站有公开值。<br>
+④ <b>人流数量</b>：铁路部门不公开分站日常客流，只填公开报道并注明周期与口径；<b>不同来源口径差异可达 3 倍，不可横向比较</b>。<br>
+直达城市数从时刻表反推，接口不提供线路名字段。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">80</div><div class="l">高铁站</div></div>
+<div class="stat"><div class="n">5197</div><div class="l">高铁车次记录</div></div>
+<div class="stat"><div class="n">1016</div><div class="l">去重高铁车次</div></div>
+<div class="stat"><div class="n">53</div><div class="l">有站台数据</div></div>
+<div class="stat"><div class="n">30</div><div class="l">有客流数据</div></div>
+<div class="stat"><div class="n">10</div><div class="l">覆盖地市</div></div>
+</div>
+
+<div class="toolbar">
+<span class="lead">共 <b id="cnt">80</b> 站</span>
+<input type="text" id="q" placeholder="搜索站名 / 电报码">
+<select id="sort">
+<option value="rank">全省排名（车次）</option>
+<option value="plat">站台规模最大</option>
+<option value="train">车次最多优先</option>
+<option value="reach">直达城市最多优先</option>
+<option value="pax">客流数据优先</option>
+<option value="name">按地市顺序</option>
+</select>
+<span class="spacer"></span>
+<span class="note">点击表头也可排序</span>
+</div>
+
+<div class="sec" id="rankall"><span class="num">01</span><h2>全省排名总表</h2><span class="tag">80 站 · 按高铁车次</span></div>
+<div class="table-wrap"><table class="station-table rank-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:14%">车站</th><th style="width:9%">地市</th><th style="width:10%">高铁车次</th><th style="width:20%">站台规模</th><th style="width:10%">直达城市</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="610" data-rank="1" data-reach="454" data-plat="1530" data-pax="11800" data-city="杭州市">
+<td><span class="rank rank-top">1</span></td>
+<td><b>杭州东</b><br><span class="note">HGH</span></td>
+<td class="note">杭州市</td>
+<td class="num">610</td>
+<td><b class="plat">15台30线</b><br><span class="note" title="百度百科；特等站，含沪昆/宁杭/杭甬/杭长场">百度百科；特等站，含沪昆/宁杭/杭甬/杭长场</span></td>
+<td class="num">454</td>
+<td><b>11,800.0</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="265" data-rank="2" data-reach="339" data-plat="614" data-pax="3038.4" data-city="温州市">
+<td><span class="rank rank-top">2</span></td>
+<td><b>温州南</b><br><span class="note">VRH</span></td>
+<td class="note">温州市</td>
+<td class="num">265</td>
+<td><b class="plat">6台14线</b><br><span class="note" title="百度百科 2024-09 西站房启用后；杭深+金温铁路">百度百科 2024-09 西站房启用后；杭深…</span></td>
+<td class="num">339</td>
+<td><b>3,038.4</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="233" data-rank="3" data-reach="361" data-plat="1120" data-pax="2776.39" data-city="杭州市">
+<td><span class="rank rank-top">3</span></td>
+<td><b>杭州西</b><br><span class="note">HVU</span></td>
+<td class="note">杭州市</td>
+<td class="num">233</td>
+<td><b class="plat">11台20线</b><br><span class="note" title="百度百科 2022-09；合杭/杭温高铁">百度百科 2022-09；合杭/杭温高铁</span></td>
+<td class="num">361</td>
+<td><b>2,776.4</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="213" data-rank="4" data-reach="303" data-plat="816" data-pax="1006.2" data-city="宁波市">
+<td><span class="rank rank-top">4</span></td>
+<td><b>宁波</b><br><span class="note">NGH</span></td>
+<td class="note">宁波市</td>
+<td class="num">213</td>
+<td><b class="plat">8台16线</b><br><span class="note" title="百度百科；8台16线">百度百科；8台16线</span></td>
+<td class="num">303</td>
+<td><b>1,006.2</b> 万<br><span class="note">客流量(年度榜) · 年度</span></td>
+</tr>
+<tr data-train="192" data-rank="5" data-reach="316" data-plat="1127" data-pax="986" data-city="金华市">
+<td><span class="rank rank-top">5</span></td>
+<td><b>义乌</b><br><span class="note">YWH</span></td>
+<td class="note">金华市</td>
+<td class="num">192</td>
+<td><b class="plat">11台27线</b><br><span class="note" title="浙江在线 2026-10 新站房启用；全国县级第一，远期预留3台6线">浙江在线 2026-10 新站房启用；全国县…</span></td>
+<td class="num">316</td>
+<td><b>986.0</b> 万<br><span class="note">发送旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="191" data-rank="6" data-reach="307" data-plat="408" data-pax="283.8" data-city="嘉兴市">
+<td><span class="rank rank-top">6</span></td>
+<td><b>嘉兴南</b><br><span class="note">EPH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">191</td>
+<td><b class="plat">4台8线</b><br><span class="note" title="百度百科 2020-01；现状4台8线，规划10台26线">百度百科 2020-01；现状4台8线，规划…</span></td>
+<td class="num">307</td>
+<td><b>283.8</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="174" data-rank="7" data-reach="355" data-plat="514" data-pax="259.5" data-city="湖州市">
+<td><span class="rank rank-top">7</span></td>
+<td><b>湖州</b><br><span class="note">VZH</span></td>
+<td class="note">湖州市</td>
+<td class="num">174</td>
+<td><b class="plat">5台14线</b><br><span class="note" title="腾讯新闻 2026-08；高速场与普速场并列，3岛式+2侧式">腾讯新闻 2026-08；高速场与普速场并列…</span></td>
+<td class="num">355</td>
+<td><b>259.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="161" data-rank="8" data-reach="277" data-plat="615" data-pax="345.7" data-city="金华市">
+<td><span class="rank rank-top">8</span></td>
+<td><b>金华</b><br><span class="note">JBH</span></td>
+<td class="note">金华市</td>
+<td class="num">161</td>
+<td><b class="plat">6台15线</b><br><span class="note" title="今日头条盘点（非官方）；金义三四线在建">今日头条盘点（非官方）；金义三四线在建</span></td>
+<td class="num">277</td>
+<td><b>345.7</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="127" data-rank="9" data-reach="231" data-plat="412" data-pax="234" data-city="绍兴市">
+<td><span class="rank rank-top">9</span></td>
+<td><b>绍兴北</b><br><span class="note">SLH</span></td>
+<td class="note">绍兴市</td>
+<td class="num">127</td>
+<td><b class="plat">4台12线</b><br><span class="note" title="百度百科 2025-07；南场2台6线+北场2台6线">百度百科 2025-07；南场2台6线+北场…</span></td>
+<td class="num">231</td>
+<td><b>234.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="115" data-rank="10" data-reach="247" data-plat="206" data-pax="293" data-city="宁波市">
+<td><span class="rank rank-top">10</span></td>
+<td><b>余姚北</b><br><span class="note">CTH</span></td>
+<td class="note">宁波市</td>
+<td class="num">115</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2013-07；杭甬高铁">百度百科 2013-07；杭甬高铁</span></td>
+<td class="num">247</td>
+<td><b>293.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="110" data-rank="11" data-reach="258" data-plat="918" data-pax="223" data-city="衢州市">
+<td><span class="rank">11</span></td>
+<td><b>衢州</b><br><span class="note">QEH</span></td>
+<td class="note">衢州市</td>
+<td class="num">110</td>
+<td><b class="plat">9台18线</b><br><span class="note" title="百度百科：普速场4台11线+沪昆高速场5台7线">百度百科：普速场4台11线+沪昆高速场5台7…</span></td>
+<td class="num">258</td>
+<td><b>223.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="106" data-rank="12" data-reach="213" data-plat="410" data-pax="169" data-city="绍兴市">
+<td><span class="rank">12</span></td>
+<td><b>诸暨</b><br><span class="note">ZDH</span></td>
+<td class="note">绍兴市</td>
+<td class="num">106</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2020-04；沪昆铁路+杭长高铁">百度百科 2020-04；沪昆铁路+杭长高铁</span></td>
+<td class="num">213</td>
+<td><b>169.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="105" data-rank="13" data-reach="209" data-plat="207" data-pax="171.4" data-city="台州市">
+<td><span class="rank">13</span></td>
+<td><b>温岭</b><br><span class="note">VHH</span></td>
+<td class="note">台州市</td>
+<td class="num">105</td>
+<td><b class="plat">2台7线</b><br><span class="note" title="杭台高铁报道 2024；正线2到发线5。注：温岭新闻网称5台12线，口径存疑">杭台高铁报道 2024；正线2到发线5。注：…</span></td>
+<td class="num">209</td>
+<td><b>171.4</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="93" data-rank="14" data-reach="217" data-plat="513" data-pax="192.2" data-city="台州市">
+<td><span class="rank">14</span></td>
+<td><b>台州西</b><br><span class="note">TZH</span></td>
+<td class="note">台州市</td>
+<td class="num">93</td>
+<td><b class="plat">5台13线</b><br><span class="note" title="百度百科 2021-08；甬台温铁路+金台铁路">百度百科 2021-08；甬台温铁路+金台铁…</span></td>
+<td class="num">217</td>
+<td><b>192.2</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="89" data-rank="15" data-reach="221" data-plat="306" data-pax="118.5" data-city="温州市">
+<td><span class="rank">15</span></td>
+<td><b>苍南</b><br><span class="note">CEH</span></td>
+<td class="note">温州市</td>
+<td class="num">89</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="百度百科 2020-12；温福铁路，规划扩至5台12线">百度百科 2020-12；温福铁路，规划扩至…</span></td>
+<td class="num">221</td>
+<td><b>118.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="87" data-rank="16" data-reach="197" data-plat="205" data-pax="184.3" data-city="丽水市">
+<td><span class="rank">16</span></td>
+<td><b>丽水</b><br><span class="note">USH</span></td>
+<td class="note">丽水市</td>
+<td class="num">87</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科；金温铁路">百度百科；金温铁路</span></td>
+<td class="num">197</td>
+<td><b>184.3</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="78" data-rank="17" data-reach="210" data-plat="204" data-pax="158.4" data-city="金华市">
+<td><span class="rank">17</span></td>
+<td><b>永康南</b><br><span class="note">QUH</span></td>
+<td class="note">金华市</td>
+<td class="num">78</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="搜狗百科 2019-09；金温铁路，预留金台铁路接轨">搜狗百科 2019-09；金温铁路，预留金台…</span></td>
+<td class="num">210</td>
+<td><b>158.4</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="77" data-rank="18" data-reach="223" data-plat="205" data-pax="112.7" data-city="温州市">
+<td><span class="rank">18</span></td>
+<td><b>瑞安</b><br><span class="note">RAH</span></td>
+<td class="note">温州市</td>
+<td class="num">77</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科 2009-09；温福铁路">百度百科 2009-09；温福铁路</span></td>
+<td class="num">223</td>
+<td><b>112.7</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="74" data-rank="19" data-reach="192" data-plat="410" data-pax="-1" data-city="金华市">
+<td><span class="rank">19</span></td>
+<td><b>金华南</b><br><span class="note">RNH</span></td>
+<td class="note">金华市</td>
+<td class="num">74</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2018-12；金温铁路">百度百科 2018-12；金温铁路</span></td>
+<td class="num">192</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="72" data-rank="20" data-reach="209" data-plat="721" data-pax="54.5" data-city="杭州市">
+<td><span class="rank">20</span></td>
+<td><b>杭州南</b><br><span class="note">XHH</span></td>
+<td class="note">杭州市</td>
+<td class="num">72</td>
+<td><b class="plat">7台21线</b><br><span class="note" title="百度百科 2020 改造后；沪昆高铁+杭深+杭黄+普速">百度百科 2020 改造后；沪昆高铁+杭深+…</span></td>
+<td class="num">209</td>
+<td><b>54.5</b> 万<br><span class="note">发送旅客 · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="72" data-rank="20" data-reach="202" data-plat="206" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">20</span></td>
+<td><b>千岛湖</b><br><span class="note">QDU</span></td>
+<td class="note">杭州市</td>
+<td class="num">72</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td class="num">202</td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="71" data-rank="22" data-reach="180" data-plat="307" data-pax="-1" data-city="湖州市">
+<td><span class="rank">22</span></td>
+<td><b>湖州东</b><br><span class="note">HKU</span></td>
+<td class="note">湖州市</td>
+<td class="num">71</td>
+<td><b class="plat">3台7线</b><br><span class="note" title="百度百科 2024-07；沪苏湖高铁，正线2到发线5">百度百科 2024-07；沪苏湖高铁，正线2…</span></td>
+<td class="num">180</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="70" data-rank="23" data-reach="152" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">23</span></td>
+<td><b>嵊州新昌</b><br><span class="note">SKU</span></td>
+<td class="note">绍兴市</td>
+<td class="num">70</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">152</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="69" data-rank="24" data-reach="197" data-plat="206" data-pax="119.5" data-city="温州市">
+<td><span class="rank">24</span></td>
+<td><b>平阳</b><br><span class="note">ARH</span></td>
+<td class="note">温州市</td>
+<td class="num">69</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2020-12；温福铁路">百度百科 2020-12；温福铁路</span></td>
+<td class="num">197</td>
+<td><b>119.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="67" data-rank="25" data-reach="168" data-plat="410" data-pax="-1" data-city="台州市">
+<td><span class="rank">25</span></td>
+<td><b>临海</b><br><span class="note">UFH</span></td>
+<td class="note">台州市</td>
+<td class="num">67</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2022 改扩建后；原2台5线">百度百科 2022 改扩建后；原2台5线</span></td>
+<td class="num">168</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="66" data-rank="26" data-reach="179" data-plat="204" data-pax="-1" data-city="丽水市">
+<td><span class="rank">26</span></td>
+<td><b>缙云西</b><br><span class="note">PYH</span></td>
+<td class="note">丽水市</td>
+<td class="num">66</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2016-12；金温铁路">百度百科 2016-12；金温铁路</span></td>
+<td class="num">179</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="63" data-rank="27" data-reach="135" data-plat="410" data-pax="-1" data-city="台州市">
+<td><span class="rank">27</span></td>
+<td><b>台州</b><br><span class="note">TEU</span></td>
+<td class="note">台州市</td>
+<td class="num">63</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2022-01；杭台高铁，正线2到发线8">百度百科 2022-01；杭台高铁，正线2到…</span></td>
+<td class="num">135</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="61" data-rank="28" data-reach="192" data-plat="306" data-pax="-1" data-city="温州市">
+<td><span class="rank">28</span></td>
+<td><b>乐清</b><br><span class="note">UPH</span></td>
+<td class="note">温州市</td>
+<td class="num">61</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="百度百科 2020-12；甬台温铁路，温福高铁改建中">百度百科 2020-12；甬台温铁路，温福高…</span></td>
+<td class="num">192</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="59" data-rank="29" data-reach="184" data-plat="513" data-pax="79.06" data-city="温州市">
+<td><span class="rank">29</span></td>
+<td><b>温州北</b><br><span class="note">URH</span></td>
+<td class="note">温州市</td>
+<td class="num">59</td>
+<td><b class="plat">5台13线</b><br><span class="note" title="百度百科 2024-08；甬台温场2台4线+杭温场3台9线">百度百科 2024-08；甬台温场2台4线+…</span></td>
+<td class="num">184</td>
+<td><b>79.1</b> 万<br><span class="note">到发旅客 · 2025暑运(62天)</span></td>
+</tr>
+<tr data-train="59" data-rank="29" data-reach="150" data-plat="308" data-pax="-1" data-city="金华市">
+<td><span class="rank">29</span></td>
+<td><b>横店</b><br><span class="note">HJU</span></td>
+<td class="note">金华市</td>
+<td class="num">59</td>
+<td><b class="plat">3台8线</b><br><span class="note" title="百度百科 2024-08；杭温高铁，正线2到发线6">百度百科 2024-08；杭温高铁，正线2到…</span></td>
+<td class="num">150</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="56" data-rank="31" data-reach="179" data-plat="204" data-pax="-1" data-city="金华市">
+<td><span class="rank">31</span></td>
+<td><b>武义北</b><br><span class="note">WDH</span></td>
+<td class="note">金华市</td>
+<td class="num">56</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2015-12；金温铁路">百度百科 2015-12；金温铁路</span></td>
+<td class="num">179</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="55" data-rank="32" data-reach="165" data-plat="204" data-pax="114.1" data-city="嘉兴市">
+<td><span class="rank">32</span></td>
+<td><b>桐乡</b><br><span class="note">TCH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">55</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科现状；沪昆车场2台4线，沪杭高铁场规划扩建">百度百科现状；沪昆车场2台4线，沪杭高铁场规…</span></td>
+<td class="num">165</td>
+<td><b>114.1</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="172" data-plat="204" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">33</span></td>
+<td><b>嘉善南</b><br><span class="note">EAH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">53</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；沪昆高铁">今日头条盘点；沪昆高铁</span></td>
+<td class="num">172</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="178" data-plat="816" data-pax="-1" data-city="衢州市">
+<td><span class="rank">33</span></td>
+<td><b>江山</b><br><span class="note">JUH</span></td>
+<td class="note">衢州市</td>
+<td class="num">53</td>
+<td><b class="plat">8台16线</b><br><span class="note" title="江山市政府 2025-12 杭衢高铁改扩建后">江山市政府 2025-12 杭衢高铁改扩建后</span></td>
+<td class="num">178</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="126" data-plat="206" data-pax="-1" data-city="台州市">
+<td><span class="rank">33</span></td>
+<td><b>天台山</b><br><span class="note">TIU</span></td>
+<td class="note">台州市</td>
+<td class="num">53</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2022-01；杭台高铁，正线2到发线4">百度百科 2022-01；杭台高铁，正线2到…</span></td>
+<td class="num">126</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="52" data-rank="36" data-reach="176" data-plat="204" data-pax="102.5" data-city="绍兴市">
+<td><span class="rank">36</span></td>
+<td><b>绍兴东</b><br><span class="note">SSH</span></td>
+<td class="note">绍兴市</td>
+<td class="num">52</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2013-06；杭甬高铁（原上虞北站）">百度百科 2013-06；杭甬高铁（原上虞北…</span></td>
+<td class="num">176</td>
+<td><b>102.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="51" data-rank="37" data-reach="171" data-plat="305" data-pax="-1" data-city="湖州市">
+<td><span class="rank">37</span></td>
+<td><b>湖州南浔</b><br><span class="note">KIU</span></td>
+<td class="note">湖州市</td>
+<td class="num">51</td>
+<td><b class="plat">3台5线</b><br><span class="note" title="腾讯新闻 2026-08；基本站台1+岛式1">腾讯新闻 2026-08；基本站台1+岛式1</span></td>
+<td class="num">171</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="50" data-rank="38" data-reach="213" data-plat="204" data-pax="-1" data-city="湖州市">
+<td><span class="rank">38</span></td>
+<td><b>德清</b><br><span class="note">DRH</span></td>
+<td class="note">湖州市</td>
+<td class="num">50</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科基本信息；宁杭高铁。注：亚运前曾报道扩建至4台8线">百度百科基本信息；宁杭高铁。注：亚运前曾报道…</span></td>
+<td class="num">213</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="49" data-rank="39" data-reach="172" data-plat="205" data-pax="-1" data-city="丽水市">
+<td><span class="rank">39</span></td>
+<td><b>青田</b><br><span class="note">QVH</span></td>
+<td class="note">丽水市</td>
+<td class="num">49</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科；金温铁路，正线2+到发2+货运1">百度百科；金温铁路，正线2+到发2+货运1</span></td>
+<td class="num">172</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="48" data-rank="40" data-reach="150" data-plat="309" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">40</span></td>
+<td><b>建德</b><br><span class="note">JDU</span></td>
+<td class="note">杭州市</td>
+<td class="num">48</td>
+<td><b class="plat">3台9线</b><br><span class="note" title="搜狗百科；杭黄场2台5线+杭衢场2台4线，合计3台9线">搜狗百科；杭黄场2台5线+杭衢场2台4线，合…</span></td>
+<td class="num">150</td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="47" data-rank="41" data-reach="187" data-plat="-1" data-pax="-1" data-city="湖州市">
+<td><span class="rank">41</span></td>
+<td><b>长兴</b><br><span class="note">CBH</span></td>
+<td class="note">湖州市</td>
+<td class="num">47</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">187</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="151" data-plat="204" data-pax="-1" data-city="杭州市">
+<td><span class="rank">42</span></td>
+<td><b>临平南</b><br><span class="note">EVH</span></td>
+<td class="note">杭州市</td>
+<td class="num">42</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2021-10；沪昆高铁（原余杭站）">百度百科 2021-10；沪昆高铁（原余杭站…</span></td>
+<td class="num">151</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="163" data-plat="204" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">42</span></td>
+<td><b>海宁西</b><br><span class="note">EUH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">42</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="搜狗百科 2010-09；沪昆高铁">搜狗百科 2010-09；沪昆高铁</span></td>
+<td class="num">163</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="177" data-plat="-1" data-pax="-1" data-city="湖州市">
+<td><span class="rank">42</span></td>
+<td><b>安吉</b><br><span class="note">AJU</span></td>
+<td class="note">湖州市</td>
+<td class="num">42</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">177</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="41" data-rank="45" data-reach="171" data-plat="305" data-pax="-1" data-city="温州市">
+<td><span class="rank">45</span></td>
+<td><b>雁荡山</b><br><span class="note">YGH</span></td>
+<td class="note">温州市</td>
+<td class="num">41</td>
+<td><b class="plat">3台5线</b><br><span class="note" title="新浪 2024；甬台温铁路旅游站">新浪 2024；甬台温铁路旅游站</span></td>
+<td class="num">171</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="40" data-rank="46" data-reach="179" data-plat="206" data-pax="102" data-city="宁波市">
+<td><span class="rank">46</span></td>
+<td><b>宁海</b><br><span class="note">NHH</span></td>
+<td class="note">宁波市</td>
+<td class="num">40</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2009-05；甬台温铁路">百度百科 2009-05；甬台温铁路</span></td>
+<td class="num">179</td>
+<td><b>102.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="40" data-rank="46" data-reach="169" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">46</span></td>
+<td><b>龙游</b><br><span class="note">LMH</span></td>
+<td class="note">衢州市</td>
+<td class="num">40</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">169</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="38" data-rank="48" data-reach="74" data-plat="514" data-pax="207.2" data-city="杭州市">
+<td><span class="rank">48</span></td>
+<td><b>杭州</b><br><span class="note">HZH</span></td>
+<td class="note">杭州市</td>
+<td class="num">38</td>
+<td><b class="plat">5台14线</b><br><span class="note" title="百度百科；5座站台9个站台面14条股道（城站）">百度百科；5座站台9个站台面14条股道（城站…</span></td>
+<td class="num">74</td>
+<td><b>207.2</b> 万<br><span class="note">发送旅客 · 2025暑运(7-8月)</span></td>
+</tr>
+<tr data-train="38" data-rank="48" data-reach="85" data-plat="306" data-pax="95.6" data-city="嘉兴市">
+<td><span class="rank">48</span></td>
+<td><b>嘉兴</b><br><span class="note">JXH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">38</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="今日头条 2021 改造后；森林中的火车站">今日头条 2021 改造后；森林中的火车站</span></td>
+<td class="num">85</td>
+<td><b>95.6</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="35" data-rank="50" data-reach="155" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">50</span></td>
+<td><b>三门县</b><br><span class="note">OQH</span></td>
+<td class="note">台州市</td>
+<td class="num">35</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">155</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="34" data-rank="51" data-reach="127" data-plat="206" data-pax="-1" data-city="台州市">
+<td><span class="rank">51</span></td>
+<td><b>仙居</b><br><span class="note">XJU</span></td>
+<td class="note">台州市</td>
+<td class="num">34</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条 2026；杭温高铁">今日头条 2026；杭温高铁</span></td>
+<td class="num">127</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="33" data-rank="52" data-reach="152" data-plat="411" data-pax="-1" data-city="宁波市">
+<td><span class="rank">52</span></td>
+<td><b>奉化</b><br><span class="note">FHH</span></td>
+<td class="note">宁波市</td>
+<td class="num">33</td>
+<td><b class="plat">4台11线</b><br><span class="note" title="百度百科 2024-03 扩建后；甬台温+甬金铁路">百度百科 2024-03 扩建后；甬台温+甬…</span></td>
+<td class="num">152</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="30" data-rank="53" data-reach="147" data-plat="204" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">53</span></td>
+<td><b>桐庐</b><br><span class="note">TLU</span></td>
+<td class="note">杭州市</td>
+<td class="num">30</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td class="num">147</td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="27" data-rank="54" data-reach="72" data-plat="206" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">54</span></td>
+<td><b>海宁</b><br><span class="note">HNH</span></td>
+<td class="note">嘉兴市</td>
+<td class="num">27</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；沪昆铁路普速站">今日头条盘点；沪昆铁路普速站</span></td>
+<td class="num">72</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="25" data-rank="55" data-reach="129" data-plat="-1" data-pax="-1" data-city="温州市">
+<td><span class="rank">55</span></td>
+<td><b>乐清东</b><br><span class="note">OLH</span></td>
+<td class="note">温州市</td>
+<td class="num">25</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">129</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="23" data-rank="56" data-reach="135" data-plat="206" data-pax="-1" data-city="杭州市">
+<td><span class="rank">56</span></td>
+<td><b>富阳西</b><br><span class="note">FUU</span></td>
+<td class="note">杭州市</td>
+<td class="num">23</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；湖杭高铁">今日头条盘点；湖杭高铁</span></td>
+<td class="num">135</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="101" data-plat="408" data-pax="-1" data-city="杭州市">
+<td><span class="rank">57</span></td>
+<td><b>桐庐东</b><br><span class="note">TBU</span></td>
+<td class="note">杭州市</td>
+<td class="num">22</td>
+<td><b class="plat">4台8线</b><br><span class="note" title="今日头条盘点；湖杭+杭温高铁交汇">今日头条盘点；湖杭+杭温高铁交汇</span></td>
+<td class="num">101</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="92" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">57</span></td>
+<td><b>上虞南</b><br><span class="note">SVU</span></td>
+<td class="note">绍兴市</td>
+<td class="num">22</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">92</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="100" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">57</span></td>
+<td><b>浦江</b><br><span class="note">PJU</span></td>
+<td class="note">金华市</td>
+<td class="num">22</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">100</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="21" data-rank="60" data-reach="64" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">60</span></td>
+<td><b>常山</b><br><span class="note">CSU</span></td>
+<td class="note">衢州市</td>
+<td class="num">21</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">64</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="20" data-rank="61" data-reach="86" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">61</span></td>
+<td><b>磐安</b><br><span class="note">PAU</span></td>
+<td class="note">金华市</td>
+<td class="num">20</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">86</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="20" data-rank="61" data-reach="65" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">61</span></td>
+<td><b>开化</b><br><span class="note">KHU</span></td>
+<td class="note">衢州市</td>
+<td class="num">20</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">65</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="18" data-rank="63" data-reach="42" data-plat="204" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">63</span></td>
+<td><b>富阳</b><br><span class="note">FYU</span></td>
+<td class="note">杭州市</td>
+<td class="num">18</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td class="num">42</td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="15" data-rank="64" data-reach="76" data-plat="204" data-pax="-1" data-city="温州市">
+<td><span class="rank">64</span></td>
+<td><b>楠溪江</b><br><span class="note">NJU</span></td>
+<td class="note">温州市</td>
+<td class="num">15</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="新浪 2024；杭温高铁">新浪 2024；杭温高铁</span></td>
+<td class="num">76</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="14" data-rank="65" data-reach="58" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">65</span></td>
+<td><b>嵊州北</b><br><span class="note">SEU</span></td>
+<td class="note">绍兴市</td>
+<td class="num">14</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">58</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="8" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">66</span></td>
+<td><b>东阳北</b><br><span class="note">DIU</span></td>
+<td class="note">金华市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">66</span></td>
+<td><b>磐安南</b><br><span class="note">PNU</span></td>
+<td class="note">金华市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">66</span></td>
+<td><b>临海南</b><br><span class="note">LHU</span></td>
+<td class="note">台州市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">66</span></td>
+<td><b>仙居南</b><br><span class="note">XNU</span></td>
+<td class="note">台州市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>松阳</b><br><span class="note">SUU</span></td>
+<td class="note">丽水市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>龙泉市</b><br><span class="note">LVU</span></td>
+<td class="note">丽水市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>遂昌</b><br><span class="note">SCU</span></td>
+<td class="note">丽水市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>庆元</b><br><span class="note">QYU</span></td>
+<td class="note">丽水市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>壶镇</b><br><span class="note">HUU</span></td>
+<td class="note">丽水市</td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="6" data-rank="75" data-reach="23" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">75</span></td>
+<td><b>绍兴</b><br><span class="note">SOH</span></td>
+<td class="note">绍兴市</td>
+<td class="num">6</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">23</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="5" data-rank="76" data-reach="21" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">76</span></td>
+<td><b>余姚</b><br><span class="note">YYH</span></td>
+<td class="note">宁波市</td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">21</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="5" data-rank="76" data-reach="7" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">76</span></td>
+<td><b>溪口</b><br><span class="note">XKU</span></td>
+<td class="note">宁波市</td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">7</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="4" data-rank="78" data-reach="7" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">78</span></td>
+<td><b>新昌北</b><br><span class="note">XBU</span></td>
+<td class="note">绍兴市</td>
+<td class="num">4</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">7</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="3" data-rank="79" data-reach="29" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">79</span></td>
+<td><b>庄桥</b><br><span class="note">ZQH</span></td>
+<td class="note">宁波市</td>
+<td class="num">3</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">29</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="2" data-rank="80" data-reach="16" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">80</span></td>
+<td><b>上虞</b><br><span class="note">BDH</span></td>
+<td class="note">绍兴市</td>
+<td class="num">2</td>
+<td><span class="note">无公开数据</span></td>
+<td class="num">16</td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city2"><span class="num">02</span><h2>杭州市</h2><span class="tag">11 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="610" data-rank="1" data-reach="454" data-plat="1530" data-pax="11800" data-city="杭州市">
+<td><span class="rank rank-top">1</span></td>
+<td><b>杭州东</b><br><span class="note">HGH · 杭州站</span></td>
+<td class="num">610<span class="note"> / 610 总</span></td>
+<td class="num">454</td>
+<td><b class="plat">15台30线</b><br><span class="note" title="百度百科；特等站，含沪昆/宁杭/杭甬/杭长场">百度百科；特等站，含沪昆/宁杭/杭甬/杭长场</span></td>
+<td><b>11,800.0</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="233" data-rank="3" data-reach="361" data-plat="1120" data-pax="2776.39" data-city="杭州市">
+<td><span class="rank rank-top">3</span></td>
+<td><b>杭州西</b><br><span class="note">HVU · 杭州站</span></td>
+<td class="num">233<span class="note"> / 233 总</span></td>
+<td class="num">361</td>
+<td><b class="plat">11台20线</b><br><span class="note" title="百度百科 2022-09；合杭/杭温高铁">百度百科 2022-09；合杭/杭温高铁</span></td>
+<td><b>2,776.4</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="72" data-rank="20" data-reach="209" data-plat="721" data-pax="54.5" data-city="杭州市">
+<td><span class="rank">20</span></td>
+<td><b>杭州南</b><br><span class="note">XHH · 杭州站</span></td>
+<td class="num">72<span class="note"> / 124 总</span></td>
+<td class="num">209</td>
+<td><b class="plat">7台21线</b><br><span class="note" title="百度百科 2020 改造后；沪昆高铁+杭深+杭黄+普速">百度百科 2020 改造后；沪昆高铁+杭深+…</span></td>
+<td><b>54.5</b> 万<br><span class="note">发送旅客 · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="72" data-rank="20" data-reach="202" data-plat="206" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">20</span></td>
+<td><b>千岛湖</b><br><span class="note">QDU · 杭州站</span></td>
+<td class="num">72<span class="note"> / 72 总</span></td>
+<td class="num">202</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="48" data-rank="40" data-reach="150" data-plat="309" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">40</span></td>
+<td><b>建德</b><br><span class="note">JDU · 杭州站</span></td>
+<td class="num">48<span class="note"> / 48 总</span></td>
+<td class="num">150</td>
+<td><b class="plat">3台9线</b><br><span class="note" title="搜狗百科；杭黄场2台5线+杭衢场2台4线，合计3台9线">搜狗百科；杭黄场2台5线+杭衢场2台4线，合…</span></td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="151" data-plat="204" data-pax="-1" data-city="杭州市">
+<td><span class="rank">42</span></td>
+<td><b>临平南</b><br><span class="note">EVH · 嘉兴车务段</span></td>
+<td class="num">42<span class="note"> / 42 总</span></td>
+<td class="num">151</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2021-10；沪昆高铁（原余杭站）">百度百科 2021-10；沪昆高铁（原余杭站…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="38" data-rank="48" data-reach="74" data-plat="514" data-pax="207.2" data-city="杭州市">
+<td><span class="rank">48</span></td>
+<td><b>杭州</b><br><span class="note">HZH · 杭州站</span></td>
+<td class="num">38<span class="note"> / 104 总</span></td>
+<td class="num">74</td>
+<td><b class="plat">5台14线</b><br><span class="note" title="百度百科；5座站台9个站台面14条股道（城站）">百度百科；5座站台9个站台面14条股道（城站…</span></td>
+<td><b>207.2</b> 万<br><span class="note">发送旅客 · 2025暑运(7-8月)</span></td>
+</tr>
+<tr data-train="30" data-rank="53" data-reach="147" data-plat="204" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">53</span></td>
+<td><b>桐庐</b><br><span class="note">TLU · 杭州站</span></td>
+<td class="num">30<span class="note"> / 30 总</span></td>
+<td class="num">147</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+<tr data-train="23" data-rank="56" data-reach="135" data-plat="206" data-pax="-1" data-city="杭州市">
+<td><span class="rank">56</span></td>
+<td><b>富阳西</b><br><span class="note">FUU · 杭州站</span></td>
+<td class="num">23<span class="note"> / 23 总</span></td>
+<td class="num">135</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；湖杭高铁">今日头条盘点；湖杭高铁</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="101" data-plat="408" data-pax="-1" data-city="杭州市">
+<td><span class="rank">57</span></td>
+<td><b>桐庐东</b><br><span class="note">TBU · 杭州站</span></td>
+<td class="num">22<span class="note"> / 22 总</span></td>
+<td class="num">101</td>
+<td><b class="plat">4台8线</b><br><span class="note" title="今日头条盘点；湖杭+杭温高铁交汇">今日头条盘点；湖杭+杭温高铁交汇</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="18" data-rank="63" data-reach="42" data-plat="204" data-pax="35.8" data-city="杭州市">
+<td><span class="rank">63</span></td>
+<td><b>富阳</b><br><span class="note">FYU · 杭州站</span></td>
+<td class="num">18<span class="note"> / 18 总</span></td>
+<td class="num">42</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；杭黄高铁">今日头条盘点；杭黄高铁</span></td>
+<td><b>35.8</b> 万<br><span class="note">发送旅客(4站合计) · 2025春运(40天)</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city3"><span class="num">03</span><h2>宁波市</h2><span class="tag">7 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="213" data-rank="4" data-reach="303" data-plat="816" data-pax="1006.2" data-city="宁波市">
+<td><span class="rank rank-top">4</span></td>
+<td><b>宁波</b><br><span class="note">NGH · 宁波车务段</span></td>
+<td class="num">213<span class="note"> / 227 总</span></td>
+<td class="num">303</td>
+<td><b class="plat">8台16线</b><br><span class="note" title="百度百科；8台16线">百度百科；8台16线</span></td>
+<td><b>1,006.2</b> 万<br><span class="note">客流量(年度榜) · 年度</span></td>
+</tr>
+<tr data-train="115" data-rank="10" data-reach="247" data-plat="206" data-pax="293" data-city="宁波市">
+<td><span class="rank rank-top">10</span></td>
+<td><b>余姚北</b><br><span class="note">CTH · 宁波车务段</span></td>
+<td class="num">115<span class="note"> / 115 总</span></td>
+<td class="num">247</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2013-07；杭甬高铁">百度百科 2013-07；杭甬高铁</span></td>
+<td><b>293.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="40" data-rank="46" data-reach="179" data-plat="206" data-pax="102" data-city="宁波市">
+<td><span class="rank">46</span></td>
+<td><b>宁海</b><br><span class="note">NHH · 宁波车务段</span></td>
+<td class="num">40<span class="note"> / 40 总</span></td>
+<td class="num">179</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2009-05；甬台温铁路">百度百科 2009-05；甬台温铁路</span></td>
+<td><b>102.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="33" data-rank="52" data-reach="152" data-plat="411" data-pax="-1" data-city="宁波市">
+<td><span class="rank">52</span></td>
+<td><b>奉化</b><br><span class="note">FHH · 宁波车务段</span></td>
+<td class="num">33<span class="note"> / 33 总</span></td>
+<td class="num">152</td>
+<td><b class="plat">4台11线</b><br><span class="note" title="百度百科 2024-03 扩建后；甬台温+甬金铁路">百度百科 2024-03 扩建后；甬台温+甬…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="5" data-rank="76" data-reach="21" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">76</span></td>
+<td><b>余姚</b><br><span class="note">YYH · 宁波车务段</span></td>
+<td class="num">5<span class="note"> / 17 总</span></td>
+<td class="num">21</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="5" data-rank="76" data-reach="7" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">76</span></td>
+<td><b>溪口</b><br><span class="note">XKU · 宁波车务段</span></td>
+<td class="num">5<span class="note"> / 5 总</span></td>
+<td class="num">7</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="3" data-rank="79" data-reach="29" data-plat="-1" data-pax="-1" data-city="宁波市">
+<td><span class="rank">79</span></td>
+<td><b>庄桥</b><br><span class="note">ZQH · 宁波车务段</span></td>
+<td class="num">3<span class="note"> / 3 总</span></td>
+<td class="num">29</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city4"><span class="num">04</span><h2>温州市</h2><span class="tag">9 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="265" data-rank="2" data-reach="339" data-plat="614" data-pax="3038.4" data-city="温州市">
+<td><span class="rank rank-top">2</span></td>
+<td><b>温州南</b><br><span class="note">VRH · 宁波车务段</span></td>
+<td class="num">265<span class="note"> / 265 总</span></td>
+<td class="num">339</td>
+<td><b class="plat">6台14线</b><br><span class="note" title="百度百科 2024-09 西站房启用后；杭深+金温铁路">百度百科 2024-09 西站房启用后；杭深…</span></td>
+<td><b>3,038.4</b> 万<br><span class="note">到发旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="89" data-rank="15" data-reach="221" data-plat="306" data-pax="118.5" data-city="温州市">
+<td><span class="rank">15</span></td>
+<td><b>苍南</b><br><span class="note">CEH · 宁波车务段</span></td>
+<td class="num">89<span class="note"> / 89 总</span></td>
+<td class="num">221</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="百度百科 2020-12；温福铁路，规划扩至5台12线">百度百科 2020-12；温福铁路，规划扩至…</span></td>
+<td><b>118.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="77" data-rank="18" data-reach="223" data-plat="205" data-pax="112.7" data-city="温州市">
+<td><span class="rank">18</span></td>
+<td><b>瑞安</b><br><span class="note">RAH · 宁波车务段</span></td>
+<td class="num">77<span class="note"> / 77 总</span></td>
+<td class="num">223</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科 2009-09；温福铁路">百度百科 2009-09；温福铁路</span></td>
+<td><b>112.7</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="69" data-rank="24" data-reach="197" data-plat="206" data-pax="119.5" data-city="温州市">
+<td><span class="rank">24</span></td>
+<td><b>平阳</b><br><span class="note">ARH · 宁波车务段</span></td>
+<td class="num">69<span class="note"> / 69 总</span></td>
+<td class="num">197</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2020-12；温福铁路">百度百科 2020-12；温福铁路</span></td>
+<td><b>119.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="61" data-rank="28" data-reach="192" data-plat="306" data-pax="-1" data-city="温州市">
+<td><span class="rank">28</span></td>
+<td><b>乐清</b><br><span class="note">UPH · 宁波车务段</span></td>
+<td class="num">61<span class="note"> / 61 总</span></td>
+<td class="num">192</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="百度百科 2020-12；甬台温铁路，温福高铁改建中">百度百科 2020-12；甬台温铁路，温福高…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="59" data-rank="29" data-reach="184" data-plat="513" data-pax="79.06" data-city="温州市">
+<td><span class="rank">29</span></td>
+<td><b>温州北</b><br><span class="note">URH · 宁波车务段</span></td>
+<td class="num">59<span class="note"> / 59 总</span></td>
+<td class="num">184</td>
+<td><b class="plat">5台13线</b><br><span class="note" title="百度百科 2024-08；甬台温场2台4线+杭温场3台9线">百度百科 2024-08；甬台温场2台4线+…</span></td>
+<td><b>79.1</b> 万<br><span class="note">到发旅客 · 2025暑运(62天)</span></td>
+</tr>
+<tr data-train="41" data-rank="45" data-reach="171" data-plat="305" data-pax="-1" data-city="温州市">
+<td><span class="rank">45</span></td>
+<td><b>雁荡山</b><br><span class="note">YGH · 宁波车务段</span></td>
+<td class="num">41<span class="note"> / 41 总</span></td>
+<td class="num">171</td>
+<td><b class="plat">3台5线</b><br><span class="note" title="新浪 2024；甬台温铁路旅游站">新浪 2024；甬台温铁路旅游站</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="25" data-rank="55" data-reach="129" data-plat="-1" data-pax="-1" data-city="温州市">
+<td><span class="rank">55</span></td>
+<td><b>乐清东</b><br><span class="note">OLH · 宁波车务段</span></td>
+<td class="num">25<span class="note"> / 25 总</span></td>
+<td class="num">129</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="15" data-rank="64" data-reach="76" data-plat="204" data-pax="-1" data-city="温州市">
+<td><span class="rank">64</span></td>
+<td><b>楠溪江</b><br><span class="note">NJU · 宁波车务段</span></td>
+<td class="num">15<span class="note"> / 15 总</span></td>
+<td class="num">76</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="新浪 2024；杭温高铁">新浪 2024；杭温高铁</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city5"><span class="num">05</span><h2>嘉兴市</h2><span class="tag">6 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="191" data-rank="6" data-reach="307" data-plat="408" data-pax="283.8" data-city="嘉兴市">
+<td><span class="rank rank-top">6</span></td>
+<td><b>嘉兴南</b><br><span class="note">EPH · 嘉兴车务段</span></td>
+<td class="num">191<span class="note"> / 191 总</span></td>
+<td class="num">307</td>
+<td><b class="plat">4台8线</b><br><span class="note" title="百度百科 2020-01；现状4台8线，规划10台26线">百度百科 2020-01；现状4台8线，规划…</span></td>
+<td><b>283.8</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="55" data-rank="32" data-reach="165" data-plat="204" data-pax="114.1" data-city="嘉兴市">
+<td><span class="rank">32</span></td>
+<td><b>桐乡</b><br><span class="note">TCH · 嘉兴车务段</span></td>
+<td class="num">55<span class="note"> / 55 总</span></td>
+<td class="num">165</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科现状；沪昆车场2台4线，沪杭高铁场规划扩建">百度百科现状；沪昆车场2台4线，沪杭高铁场规…</span></td>
+<td><b>114.1</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="172" data-plat="204" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">33</span></td>
+<td><b>嘉善南</b><br><span class="note">EAH · 嘉兴车务段</span></td>
+<td class="num">53<span class="note"> / 53 总</span></td>
+<td class="num">172</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="今日头条盘点；沪昆高铁">今日头条盘点；沪昆高铁</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="163" data-plat="204" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">42</span></td>
+<td><b>海宁西</b><br><span class="note">EUH · 嘉兴车务段</span></td>
+<td class="num">42<span class="note"> / 42 总</span></td>
+<td class="num">163</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="搜狗百科 2010-09；沪昆高铁">搜狗百科 2010-09；沪昆高铁</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="38" data-rank="48" data-reach="85" data-plat="306" data-pax="95.6" data-city="嘉兴市">
+<td><span class="rank">48</span></td>
+<td><b>嘉兴</b><br><span class="note">JXH · 嘉兴车务段</span></td>
+<td class="num">38<span class="note"> / 101 总</span></td>
+<td class="num">85</td>
+<td><b class="plat">3台6线</b><br><span class="note" title="今日头条 2021 改造后；森林中的火车站">今日头条 2021 改造后；森林中的火车站</span></td>
+<td><b>95.6</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="27" data-rank="54" data-reach="72" data-plat="206" data-pax="-1" data-city="嘉兴市">
+<td><span class="rank">54</span></td>
+<td><b>海宁</b><br><span class="note">HNH · 嘉兴车务段</span></td>
+<td class="num">27<span class="note"> / 75 总</span></td>
+<td class="num">72</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条盘点；沪昆铁路普速站">今日头条盘点；沪昆铁路普速站</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city6"><span class="num">06</span><h2>湖州市</h2><span class="tag">6 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="174" data-rank="7" data-reach="355" data-plat="514" data-pax="259.5" data-city="湖州市">
+<td><span class="rank rank-top">7</span></td>
+<td><b>湖州</b><br><span class="note">VZH · 嘉兴车务段</span></td>
+<td class="num">174<span class="note"> / 174 总</span></td>
+<td class="num">355</td>
+<td><b class="plat">5台14线</b><br><span class="note" title="腾讯新闻 2026-08；高速场与普速场并列，3岛式+2侧式">腾讯新闻 2026-08；高速场与普速场并列…</span></td>
+<td><b>259.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="71" data-rank="22" data-reach="180" data-plat="307" data-pax="-1" data-city="湖州市">
+<td><span class="rank">22</span></td>
+<td><b>湖州东</b><br><span class="note">HKU · 嘉兴车务段</span></td>
+<td class="num">71<span class="note"> / 71 总</span></td>
+<td class="num">180</td>
+<td><b class="plat">3台7线</b><br><span class="note" title="百度百科 2024-07；沪苏湖高铁，正线2到发线5">百度百科 2024-07；沪苏湖高铁，正线2…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="51" data-rank="37" data-reach="171" data-plat="305" data-pax="-1" data-city="湖州市">
+<td><span class="rank">37</span></td>
+<td><b>湖州南浔</b><br><span class="note">KIU · 嘉兴车务段</span></td>
+<td class="num">51<span class="note"> / 51 总</span></td>
+<td class="num">171</td>
+<td><b class="plat">3台5线</b><br><span class="note" title="腾讯新闻 2026-08；基本站台1+岛式1">腾讯新闻 2026-08；基本站台1+岛式1</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="50" data-rank="38" data-reach="213" data-plat="204" data-pax="-1" data-city="湖州市">
+<td><span class="rank">38</span></td>
+<td><b>德清</b><br><span class="note">DRH · 嘉兴车务段</span></td>
+<td class="num">50<span class="note"> / 50 总</span></td>
+<td class="num">213</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科基本信息；宁杭高铁。注：亚运前曾报道扩建至4台8线">百度百科基本信息；宁杭高铁。注：亚运前曾报道…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="47" data-rank="41" data-reach="187" data-plat="-1" data-pax="-1" data-city="湖州市">
+<td><span class="rank">41</span></td>
+<td><b>长兴</b><br><span class="note">CBH · 嘉兴车务段</span></td>
+<td class="num">47<span class="note"> / 47 总</span></td>
+<td class="num">187</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="42" data-rank="42" data-reach="177" data-plat="-1" data-pax="-1" data-city="湖州市">
+<td><span class="rank">42</span></td>
+<td><b>安吉</b><br><span class="note">AJU · 嘉兴车务段</span></td>
+<td class="num">42<span class="note"> / 42 总</span></td>
+<td class="num">177</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city7"><span class="num">07</span><h2>绍兴市</h2><span class="tag">9 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="127" data-rank="9" data-reach="231" data-plat="412" data-pax="234" data-city="绍兴市">
+<td><span class="rank rank-top">9</span></td>
+<td><b>绍兴北</b><br><span class="note">SLH · 宁波车务段</span></td>
+<td class="num">127<span class="note"> / 127 总</span></td>
+<td class="num">231</td>
+<td><b class="plat">4台12线</b><br><span class="note" title="百度百科 2025-07；南场2台6线+北场2台6线">百度百科 2025-07；南场2台6线+北场…</span></td>
+<td><b>234.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="106" data-rank="12" data-reach="213" data-plat="410" data-pax="169" data-city="绍兴市">
+<td><span class="rank">12</span></td>
+<td><b>诸暨</b><br><span class="note">ZDH · 金华车务段</span></td>
+<td class="num">106<span class="note"> / 147 总</span></td>
+<td class="num">213</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2020-04；沪昆铁路+杭长高铁">百度百科 2020-04；沪昆铁路+杭长高铁</span></td>
+<td><b>169.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="70" data-rank="23" data-reach="152" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">23</span></td>
+<td><b>嵊州新昌</b><br><span class="note">SKU · 宁波车务段</span></td>
+<td class="num">70<span class="note"> / 70 总</span></td>
+<td class="num">152</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="52" data-rank="36" data-reach="176" data-plat="204" data-pax="102.5" data-city="绍兴市">
+<td><span class="rank">36</span></td>
+<td><b>绍兴东</b><br><span class="note">SSH · 宁波车务段</span></td>
+<td class="num">52<span class="note"> / 52 总</span></td>
+<td class="num">176</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2013-06；杭甬高铁（原上虞北站）">百度百科 2013-06；杭甬高铁（原上虞北…</span></td>
+<td><b>102.5</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="92" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">57</span></td>
+<td><b>上虞南</b><br><span class="note">SVU · 宁波车务段</span></td>
+<td class="num">22<span class="note"> / 22 总</span></td>
+<td class="num">92</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="14" data-rank="65" data-reach="58" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">65</span></td>
+<td><b>嵊州北</b><br><span class="note">SEU · 宁波车务段</span></td>
+<td class="num">14<span class="note"> / 14 总</span></td>
+<td class="num">58</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="6" data-rank="75" data-reach="23" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">75</span></td>
+<td><b>绍兴</b><br><span class="note">SOH · 宁波车务段</span></td>
+<td class="num">6<span class="note"> / 19 总</span></td>
+<td class="num">23</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="4" data-rank="78" data-reach="7" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">78</span></td>
+<td><b>新昌北</b><br><span class="note">XBU · 宁波车务段</span></td>
+<td class="num">4<span class="note"> / 4 总</span></td>
+<td class="num">7</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="2" data-rank="80" data-reach="16" data-plat="-1" data-pax="-1" data-city="绍兴市">
+<td><span class="rank">80</span></td>
+<td><b>上虞</b><br><span class="note">BDH · 宁波车务段</span></td>
+<td class="num">2<span class="note"> / 10 总</span></td>
+<td class="num">16</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city8"><span class="num">08</span><h2>金华市</h2><span class="tag">10 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="192" data-rank="5" data-reach="316" data-plat="1127" data-pax="986" data-city="金华市">
+<td><span class="rank rank-top">5</span></td>
+<td><b>义乌</b><br><span class="note">YWH · 金华车务段</span></td>
+<td class="num">192<span class="note"> / 257 总</span></td>
+<td class="num">316</td>
+<td><b class="plat">11台27线</b><br><span class="note" title="浙江在线 2026-10 新站房启用；全国县级第一，远期预留3台6线">浙江在线 2026-10 新站房启用；全国县…</span></td>
+<td><b>986.0</b> 万<br><span class="note">发送旅客 · 2025全年</span></td>
+</tr>
+<tr data-train="161" data-rank="8" data-reach="277" data-plat="615" data-pax="345.7" data-city="金华市">
+<td><span class="rank rank-top">8</span></td>
+<td><b>金华</b><br><span class="note">JBH · 金华车务段</span></td>
+<td class="num">161<span class="note"> / 234 总</span></td>
+<td class="num">277</td>
+<td><b class="plat">6台15线</b><br><span class="note" title="今日头条盘点（非官方）；金义三四线在建">今日头条盘点（非官方）；金义三四线在建</span></td>
+<td><b>345.7</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="78" data-rank="17" data-reach="210" data-plat="204" data-pax="158.4" data-city="金华市">
+<td><span class="rank">17</span></td>
+<td><b>永康南</b><br><span class="note">QUH · 金华车务段</span></td>
+<td class="num">78<span class="note"> / 92 总</span></td>
+<td class="num">210</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="搜狗百科 2019-09；金温铁路，预留金台铁路接轨">搜狗百科 2019-09；金温铁路，预留金台…</span></td>
+<td><b>158.4</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="74" data-rank="19" data-reach="192" data-plat="410" data-pax="-1" data-city="金华市">
+<td><span class="rank">19</span></td>
+<td><b>金华南</b><br><span class="note">RNH · 金华车务段</span></td>
+<td class="num">74<span class="note"> / 93 总</span></td>
+<td class="num">192</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2018-12；金温铁路">百度百科 2018-12；金温铁路</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="59" data-rank="29" data-reach="150" data-plat="308" data-pax="-1" data-city="金华市">
+<td><span class="rank">29</span></td>
+<td><b>横店</b><br><span class="note">HJU · 金华车务段</span></td>
+<td class="num">59<span class="note"> / 59 总</span></td>
+<td class="num">150</td>
+<td><b class="plat">3台8线</b><br><span class="note" title="百度百科 2024-08；杭温高铁，正线2到发线6">百度百科 2024-08；杭温高铁，正线2到…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="56" data-rank="31" data-reach="179" data-plat="204" data-pax="-1" data-city="金华市">
+<td><span class="rank">31</span></td>
+<td><b>武义北</b><br><span class="note">WDH · 金华车务段</span></td>
+<td class="num">56<span class="note"> / 56 总</span></td>
+<td class="num">179</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2015-12；金温铁路">百度百科 2015-12；金温铁路</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="22" data-rank="57" data-reach="100" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">57</span></td>
+<td><b>浦江</b><br><span class="note">PJU · 金华车务段</span></td>
+<td class="num">22<span class="note"> / 22 总</span></td>
+<td class="num">100</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="20" data-rank="61" data-reach="86" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">61</span></td>
+<td><b>磐安</b><br><span class="note">PAU · </span></td>
+<td class="num">20<span class="note"> / 20 总</span></td>
+<td class="num">86</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="8" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">66</span></td>
+<td><b>东阳北</b><br><span class="note">DIU · 金华车务段</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">8</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="金华市">
+<td><span class="rank">66</span></td>
+<td><b>磐安南</b><br><span class="note">PNU · 武义站</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city9"><span class="num">09</span><h2>衢州市</h2><span class="tag">5 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="110" data-rank="11" data-reach="258" data-plat="918" data-pax="223" data-city="衢州市">
+<td><span class="rank">11</span></td>
+<td><b>衢州</b><br><span class="note">QEH · 金华车务段</span></td>
+<td class="num">110<span class="note"> / 160 总</span></td>
+<td class="num">258</td>
+<td><b class="plat">9台18线</b><br><span class="note" title="百度百科：普速场4台11线+沪昆高速场5台7线">百度百科：普速场4台11线+沪昆高速场5台7…</span></td>
+<td><b>223.0</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="178" data-plat="816" data-pax="-1" data-city="衢州市">
+<td><span class="rank">33</span></td>
+<td><b>江山</b><br><span class="note">JUH · 金华车务段</span></td>
+<td class="num">53<span class="note"> / 70 总</span></td>
+<td class="num">178</td>
+<td><b class="plat">8台16线</b><br><span class="note" title="江山市政府 2025-12 杭衢高铁改扩建后">江山市政府 2025-12 杭衢高铁改扩建后</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="40" data-rank="46" data-reach="169" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">46</span></td>
+<td><b>龙游</b><br><span class="note">LMH · 金华车务段</span></td>
+<td class="num">40<span class="note"> / 52 总</span></td>
+<td class="num">169</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="21" data-rank="60" data-reach="64" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">60</span></td>
+<td><b>常山</b><br><span class="note">CSU · 金华车务段</span></td>
+<td class="num">21<span class="note"> / 23 总</span></td>
+<td class="num">64</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="20" data-rank="61" data-reach="65" data-plat="-1" data-pax="-1" data-city="衢州市">
+<td><span class="rank">61</span></td>
+<td><b>开化</b><br><span class="note">KHU · 金华车务段</span></td>
+<td class="num">20<span class="note"> / 21 总</span></td>
+<td class="num">65</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city10"><span class="num">10</span><h2>台州市</h2><span class="tag">9 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="105" data-rank="13" data-reach="209" data-plat="207" data-pax="171.4" data-city="台州市">
+<td><span class="rank">13</span></td>
+<td><b>温岭</b><br><span class="note">VHH · 宁波车务段</span></td>
+<td class="num">105<span class="note"> / 105 总</span></td>
+<td class="num">209</td>
+<td><b class="plat">2台7线</b><br><span class="note" title="杭台高铁报道 2024；正线2到发线5。注：温岭新闻网称5台12线，口径存疑">杭台高铁报道 2024；正线2到发线5。注：…</span></td>
+<td><b>171.4</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="93" data-rank="14" data-reach="217" data-plat="513" data-pax="192.2" data-city="台州市">
+<td><span class="rank">14</span></td>
+<td><b>台州西</b><br><span class="note">TZH · 宁波车务段</span></td>
+<td class="num">93<span class="note"> / 93 总</span></td>
+<td class="num">217</td>
+<td><b class="plat">5台13线</b><br><span class="note" title="百度百科 2021-08；甬台温铁路+金台铁路">百度百科 2021-08；甬台温铁路+金台铁…</span></td>
+<td><b>192.2</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="67" data-rank="25" data-reach="168" data-plat="410" data-pax="-1" data-city="台州市">
+<td><span class="rank">25</span></td>
+<td><b>临海</b><br><span class="note">UFH · 宁波车务段</span></td>
+<td class="num">67<span class="note"> / 67 总</span></td>
+<td class="num">168</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2022 改扩建后；原2台5线">百度百科 2022 改扩建后；原2台5线</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="63" data-rank="27" data-reach="135" data-plat="410" data-pax="-1" data-city="台州市">
+<td><span class="rank">27</span></td>
+<td><b>台州</b><br><span class="note">TEU · 宁波车务段</span></td>
+<td class="num">63<span class="note"> / 63 总</span></td>
+<td class="num">135</td>
+<td><b class="plat">4台10线</b><br><span class="note" title="百度百科 2022-01；杭台高铁，正线2到发线8">百度百科 2022-01；杭台高铁，正线2到…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="53" data-rank="33" data-reach="126" data-plat="206" data-pax="-1" data-city="台州市">
+<td><span class="rank">33</span></td>
+<td><b>天台山</b><br><span class="note">TIU · 宁波车务段</span></td>
+<td class="num">53<span class="note"> / 53 总</span></td>
+<td class="num">126</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="百度百科 2022-01；杭台高铁，正线2到发线4">百度百科 2022-01；杭台高铁，正线2到…</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="35" data-rank="50" data-reach="155" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">50</span></td>
+<td><b>三门县</b><br><span class="note">OQH · 宁波车务段</span></td>
+<td class="num">35<span class="note"> / 35 总</span></td>
+<td class="num">155</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="34" data-rank="51" data-reach="127" data-plat="206" data-pax="-1" data-city="台州市">
+<td><span class="rank">51</span></td>
+<td><b>仙居</b><br><span class="note">XJU · 宁波车务段</span></td>
+<td class="num">34<span class="note"> / 34 总</span></td>
+<td class="num">127</td>
+<td><b class="plat">2台6线</b><br><span class="note" title="今日头条 2026；杭温高铁">今日头条 2026；杭温高铁</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">66</span></td>
+<td><b>临海南</b><br><span class="note">LHU · 武义站</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="台州市">
+<td><span class="rank">66</span></td>
+<td><b>仙居南</b><br><span class="note">XNU · 武义站</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+<div class="sec" id="city11"><span class="num">11</span><h2>丽水市</h2><span class="tag">8 站</span></div>
+<div class="table-wrap"><table class="station-table city-table">
+<thead><tr><th style="width:8%">排名</th><th style="width:24%">车站</th><th style="width:13%">高铁车次</th><th style="width:11%">直达城市</th><th style="width:22%">站台规模</th><th>人流数量</th></tr></thead>
+<tbody>
+<tr data-train="87" data-rank="16" data-reach="197" data-plat="205" data-pax="184.3" data-city="丽水市">
+<td><span class="rank">16</span></td>
+<td><b>丽水</b><br><span class="note">USH · 金华车务段</span></td>
+<td class="num">87<span class="note"> / 101 总</span></td>
+<td class="num">197</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科；金温铁路">百度百科；金温铁路</span></td>
+<td><b>184.3</b> 万<br><span class="note">客流量(口径未明示) · 年度</span></td>
+</tr>
+<tr data-train="66" data-rank="26" data-reach="179" data-plat="204" data-pax="-1" data-city="丽水市">
+<td><span class="rank">26</span></td>
+<td><b>缙云西</b><br><span class="note">PYH · 金华车务段</span></td>
+<td class="num">66<span class="note"> / 66 总</span></td>
+<td class="num">179</td>
+<td><b class="plat">2台4线</b><br><span class="note" title="百度百科 2016-12；金温铁路">百度百科 2016-12；金温铁路</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="49" data-rank="39" data-reach="172" data-plat="205" data-pax="-1" data-city="丽水市">
+<td><span class="rank">39</span></td>
+<td><b>青田</b><br><span class="note">QVH · 金华车务段</span></td>
+<td class="num">49<span class="note"> / 57 总</span></td>
+<td class="num">172</td>
+<td><b class="plat">2台5线</b><br><span class="note" title="百度百科；金温铁路，正线2+到发2+货运1">百度百科；金温铁路，正线2+到发2+货运1</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>松阳</b><br><span class="note">SUU · 金华车务段</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>龙泉市</b><br><span class="note">LVU · 金华车务段</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>遂昌</b><br><span class="note">SCU · 金华车务段</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="19" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>庆元</b><br><span class="note">QYU · 金华车务段</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">19</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+<tr data-train="8" data-rank="66" data-reach="5" data-plat="-1" data-pax="-1" data-city="丽水市">
+<td><span class="rank">66</span></td>
+<td><b>壶镇</b><br><span class="note">HUU · 武义站</span></td>
+<td class="num">8<span class="note"> / 8 总</span></td>
+<td class="num">5</td>
+<td><span class="note">无公开数据</span></td>
+<td><span class="note">无公开数据</span></td>
+</tr>
+</tbody></table></div>
+
+<div class="sec" id="method"><span class="num">12</span><h2>数据口径与来源</h2><span class="tag">方法说明</span></div>
+
+<details open><summary>全省排名怎么算的</summary><ul>
+<li>按 RailGo 运行图中该站的 G/D/C 车次总数降序排列。</li>
+<li>采用竞赛排名法：车次数相同的站并列同一名次，下一名次跳过（如两个第 20 名之后是第 22 名）。</li>
+<li>排名反映运力投入，不等同于客流、服务质量或车站等级；小站因支线短途车次少，排名天然靠后。</li>
+</ul></details>
+
+<details><summary>车次统计怎么来的</summary><ul>
+<li>用 RailGo <code>/api/station/preselect</code> 枚举浙江各市客运站，再用 <code>/api/station/query</code> 取每站的 trainList。</li>
+<li>筛选 G/D/C 开头车次计数；同一车次会在多个停靠站重复计数，故总数为"停靠记录数"而非"唯一车次数"。</li>
+<li>快照时间：2026-11-30。运行图随调图变化（2026-07-01 刚调过图），数据会过时。</li>
+</ul></details>
+
+<details><summary>站台规模（几台几线）的来源与冲突</summary><ul>
+<li>优先取百度百科/搜狗百科特色词条的最新数据，其次用政府或铁路官方报道；共 53 站可查，其余标注"无公开数据"。</li>
+<li>经改扩建的站取改造后数据：义乌 11台27线（2026-10 新站房）、温州南 6台14线（2024-09 西站房）、江山 8台16线（2025-12 杭衢高铁）、温岭/奉化/临海 2024 年后扩建。</li>
+<li>多车场合并计总数：衢州 = 普速场4台11线 + 沪昆高速场5台7线 = 9台18线；温州北 = 甬台温场2台4线 + 杭温场3台9线 = 5台13线。</li>
+<li><b>存疑项</b>：温岭站杭台高铁报道为 2台7线、温岭新闻网称 5台12线；德清站百科为 2台4线、亚运前有报道称扩建至 4台8线。均以主数据展示，来源栏注明冲突。</li>
+<li>规划中的规模不计入：嘉兴南现状 4台8线（规划 10台26线）、苍南 3台6线（规划 5台12线）。</li>
+</ul></details>
+
+<details><summary>直达城市数怎么反推的</summary><ul>
+<li>对 1016 趟去重高铁车次逐一拉取完整时刻表，得到每趟车的全部经停站。</li>
+<li>对每个浙江站，找出所有停靠它的车次，收集这些车次的全部经停站所在城市，去重后减去本站所在市。</li>
+<li>这是"理论上可直达"，不代表所有车次每天都开行，也不代表有票。</li>
+</ul></details>
+
+<details><summary>客流数据的口径冲突</summary><ul>
+<li><b>腾讯新闻 2026-11 榜</b>：杭州东 2025 年到发 1.18 亿人次；宁波站 2025 年 11 月到发 292.9 万（摩报榜）。</li>
+<li><b>浙江 24 站客流榜</b>：杭州东 3554.9 万、宁波 1006.2 万、温州南 714.7 万——与到发量差约 3 倍，疑为发送量口径，本表单独标注"年度客流榜"。</li>
+<li><b>地方官方数据</b>：温州南 2025 年到发 3038.4 万；杭州西 2025 年到发 2776.39 万；义乌 2025 年发送 986 万。</li>
+<li><b>片段数据</b>：暑运/春运数据仅代表 40–62 天，不能与全年数据直接比较。</li>
+</ul></details>
+
+<details><summary>数据源与使用限制</summary><ul>
+<li>RailGo 数据服务：<code>https://api.railgo.dev</code>，现阶段无需 key，但明确禁止商业用途、禁止公开接口中转，公开使用须标注来源及文档链接。</li>
+<li>2026-08-08 起启用自动限速，频繁请求会触发 IP 封禁；大批量应自行部署 RailGo-Parser。</li>
+<li>站台与客流数据为公开资料摘录，逐条标注来源；本站为本地单文件 HTML，数据快照内嵌，不实时请求接口。</li>
+</ul></details>
+
+<div class="callout"><b>已知缺口</b>：80 个站中 53 个有站台规模、30 个有公开客流数据，且客流口径不一。补齐需接入铁路客运票据系统或购买第三方数据服务。</div>
+
+<div class="foot">生成日期 2026-11-30 · 车次/通达数据来源 RailGo（https://api.railgo.dev）· 站台与客流数据来自公开报道，逐条注明来源 · 仅供研究参考，不作商业用途</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){window.scrollTo({top:0,behavior:'smooth'});var l=document.querySelectorAll('.nav a');l.forEach(function(a){a.classList.remove('on')});if(l.length)l[0].classList.add('on')}
+function initTop(){var b=document.getElementById('toTop');function s(){if(window.scrollY>380)b.classList.add('show');else b.classList.remove('show')}window.addEventListener('scroll',s,{passive:true});s()}
+function initNav(){var l=[].slice.call(document.querySelectorAll('.nav a')),s=[].slice.call(document.querySelectorAll('.sec[id]'));if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)l.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-8% 0px -78% 0px',threshold:0});s.forEach(function(x){o.observe(x)})}
+function applyFilter(){var q=document.getElementById('q').value.trim().toLowerCase(),rows=document.querySelectorAll('.station-table tbody tr'),n=0;rows.forEach(function(r){var hit=!q||r.textContent.toLowerCase().indexOf(q)>=0;r.style.display=hit?'':'none';if(hit&&r.closest('table').classList.contains('rank-table'))n++});document.getElementById('cnt').textContent=n}
+function sortRows(mode){document.querySelectorAll('.station-table').forEach(function(tb){var body=tb.tBodies[0],rows=[].slice.call(body.rows);rows.sort(function(a,b){if(mode==='rank')return (+a.dataset.rank)-(+b.dataset.rank)||(+b.dataset.train)-(+a.dataset.train);if(mode==='train')return (+b.dataset.train)-(+a.dataset.train);if(mode==='reach')return (+b.dataset.reach)-(+a.dataset.reach);if(mode==='pax')return (+b.dataset.pax)-(+a.dataset.pax);if(mode==='plat')return (+b.dataset.plat)-(+a.dataset.plat);return 0});rows.forEach(function(r){body.appendChild(r)})});applyFilter()}
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('sort').addEventListener('change',function(){sortRows(this.value)});
+document.querySelectorAll('.station-table th').forEach(function(th){th.style.cursor='pointer';th.addEventListener('click',function(){var tb=th.closest('table'),isRank=tb.classList.contains('rank-table'),cols=isRank?['rank','name','name','train','plat','reach','pax']:['rank','name','train','reach','plat','pax'],i=[].slice.call(tb.querySelectorAll('th')).indexOf(th),m=cols[i]||'name';sortRows(m)})});
+initNav();initTop();
+</script>
+</body>
+</html>
