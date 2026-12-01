@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股票魔法师体系全书：逻辑 · 书单 · 执行清单</title>
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+/* 执行清单组件（沿用主题变量，无渐变无阴影） */
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:22px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px;font-variant-numeric:tabular-nums}
+.toolbar .spacer{flex:1}
+.bar{height:6px;width:130px;background:var(--code);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+.sec{scroll-margin-top:76px;margin:32px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px 15px;margin-bottom:10px}
+.card .ct{font-size:13px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card .ct small{font-size:11px;color:var(--ink3);font-weight:400}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:5px;cursor:pointer;user-select:none;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.chk:hover{background:var(--code)}
+.chk input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer;flex:0 0 auto;margin-top:3px}
+.chk.done{color:var(--ink3);text-decoration:line-through;text-decoration-color:var(--line)}
+.chk b{color:var(--ink);font-weight:600}
+.chk.done b{color:var(--ink3)}
+.chk .src{color:var(--ink3);font-size:11px;margin-left:4px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:15px 17px 17px}
+.calc .row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.calc .row label{flex:0 0 130px;color:var(--ink)}
+.calc input[type=number]{font:inherit;font-size:12.5px;width:110px;padding:5px 9px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .out{margin-top:13px;padding-top:13px;border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media (max-width:760px){.calc .out{grid-template-columns:repeat(2,1fr)}}
+.calc .out div{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:9px 11px}
+.calc .out .k{font-size:11px;color:var(--ink2)}
+.calc .out .v{font-size:18px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.calc .hint{font-size:11.5px;color:var(--ink3);margin-top:11px;line-height:1.65}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:13px 16px;font-size:12.5px;color:var(--ink2);margin-top:10px}
+.callout b{color:var(--accent)}
+.mini{font-size:11.5px;color:var(--ink2);background:var(--code);border:1px solid var(--line);border-radius:5px;padding:10px 13px;line-height:1.8;margin-top:10px}
+.mini b{color:var(--accent)}
+
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+button{font:inherit;font-size:11.5px;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* 报告专属轻量组件（沿用主题变量，无渐变无阴影） */
+.chartbox{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 10px 6px;margin-bottom:14px}
+.chartbox .cap{font-size:11.5px;color:var(--ink2);padding:0 8px 4px}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow .node{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 13px}
+.flow .node .k{font-size:11px;color:var(--ink3);letter-spacing:.06em}
+.flow .node .t{font-size:13px;font-weight:600;margin:3px 0 5px}
+.flow .node .d{font-size:11.5px;color:var(--ink2);line-height:1.6}
+.flow .arrow{align-self:center;color:var(--ink3);font-size:15px;flex:0 0 auto}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border:1px solid var(--line);border-radius:5px;color:var(--ink2);background:var(--paper);margin:2px 4px 2px 0}
+.pill.a{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.barrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px;color:var(--ink2)}
+.barrow .lab{flex:0 0 92px;color:var(--ink)}
+.barrow .track{flex:1;height:9px;background:var(--code);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .val{flex:0 0 76px;text-align:right;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff;font-size:10.5px;line-height:1.5}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.to-top,.pick{display:none!important}
+  .item,details,.stat,.table-wrap,.card,.calc,.callout{break-inside:avoid}
+  .chk{padding:3px 5px}.sec{margin:18px 0 10px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">股票魔法师体系</div><div class="s">逻辑 · 书单 · 执行 · 2026-12-01</div></div></div>
+<div class="nav-label">目录 · 体系拆解</div>
+<nav class="nav">
+<a href="#sec0" class="on"><span>00</span>版本与总纲</a>
+<a href="#sec1"><span>01</span>三册逻辑链</a>
+<a href="#sec2"><span>02</span>SEPA 与四阶段</a>
+<a href="#sec3"><span>03</span>趋势模板</a>
+<a href="#sec4"><span>04</span>VCP 形态</a>
+<a href="#sec5"><span>05</span>买卖与风控</a>
+<a href="#sec6"><span>06</span>指标速查表</a>
+<a href="#sec7"><span>07</span>A股适配</a>
+<a href="#sec8"><span>08</span>书单·体系直系</a>
+<a href="#sec9"><span>09</span>书单·源头心法</a>
+<a href="#sec10"><span>10</span>书单·执行与边界</a>
+</nav>
+<div class="nav-label" style="margin-top:18px">目录 · 执行清单</div>
+<nav class="nav">
+<a href="#sec11"><span>11</span>组合公式</a>
+<a href="#sec12"><span>12</span>开盘前自检</a>
+<a href="#sec13"><span>13</span>选股清单</a>
+<a href="#sec14"><span>14</span>进场清单</a>
+<a href="#sec15"><span>15</span>仓位与计算器</a>
+<a href="#sec16"><span>16</span>卖出规则</a>
+<a href="#sec17"><span>17</span>防呆清单</a>
+<a href="#sec18"><span>18</span>一页速查</a>
+<a href="#sec19"><span>19</span>结论与批判</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">关键参数</div>
+<div class="row"><span>支柱</span><b>3 根</b></div>
+<div class="row"><span>趋势模板</span><b>8 条</b></div>
+<div class="row"><span>生命周期</span><b>4 阶段</b></div>
+<div class="row"><span>单笔风险</span><b>1–2.5% / ≤0.5%</b></div>
+<div class="row"><span>硬止损</span><b>7–8% / 5%</b></div>
+<div class="row"><span>盈亏比</span><b>3R / 4–5R</b></div>
+<div class="row"><span>延伸书单</span><b>11 本</b></div>
+</div>
+<div class="side-status">文献梳理 · 非实时行情 · 阈值均为经验值 · 勾选状态存本机浏览器</div>
+<div class="side-foot">前半为米勒维尼三册与 11 本延伸书单的方法论；后半为米勒维尼 × J Law 组合的可勾选执行流程。<br>来源：电子出版社中译本及 OneTrend / MarketSmith HK / ProfitVision 等方法论整理，J Law 数据为媒体报道。</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow">读书笔记 · 交易体系拆解 · 可勾选执行清单</div>
+<h1>股票魔法师体系全书：逻辑主线 · 延伸书单 · 交易执行清单</h1>
+<p class="meta">2026-12-01 &nbsp;·&nbsp; 米勒维尼 I / II / III + 11 本延伸书单 + J Law 组合执行 &nbsp;·&nbsp; 方法论与下单流程</p>
+</header>
+
+<div class="notice"><b>一句话总括：</b>在市场顺风时，用趋势模板从第二阶段上升趋势中筛出"基本面加速 + 机构增持 + 行业领先"的少数强势股，等它们在 VCP 枢轴点放量突破时以小止损介入，靠少数大涨股的 3:1 以上盈亏比驱动复利——这是第一册的方法论、第二册的执行算术、第三册的纪律共识。<br><b>版本提示（存在冲突，以实体书版权页为准）：</b>中文"第三册"至少有两种流通版本——①《趋势交易圆桌访谈》（四位交易员访谈录，2021）；②《股市赢家路线图》。米勒维尼体系真正的"第三支柱"是英文版《Mindset Secrets for Winning》(2019)，另有中文《股票魔法师 IV：赢家法则》(2022)。本次核查的不同资料对中文册次编号说法不一致，已在第 08 节并列辨析，不强行统一。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">3</div><div class="l">支柱：方法 / 风控 / 心态</div></div>
+<div class="stat"><div class="n">8</div><div class="l">趋势模板强制条件</div></div>
+<div class="stat"><div class="n">4</div><div class="l">股价生命周期阶段</div></div>
+<div class="stat"><div class="n">2–4</div><div class="l">VCP 典型收缩次数</div></div>
+<div class="stat"><div class="n">1–2.5%</div><div class="l">单笔账户风险</div></div>
+</div>
+
+<!-- ================= 00 ================= -->
+<div class="sec" id="sec0"><span class="num">00</span><h2>版本与总纲</h2><span class="tag">先对齐版本</span></div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:24%">册次</th><th style="width:34%">中文版书名 / 出版</th><th>主题定位</th></tr>
+<tr><td><b>第一册</b></td><td>《股票魔法师：纵横天下股市的奥秘》<br><span class="note">电子工业出版社 2015 首版 / 2023 珍藏版，张泂译</span></td><td>SEPA 方法论完整框架：四阶段、趋势模板、VCP、买点、市场方向</td></tr>
+<tr><td><b>第二册</b></td><td>《股票魔法师 Ⅱ：像冠军一样思考和交易》<br><span class="note">电子工业出版社，张泂、马斐儿译</span></td><td>把第一册规则落到执行算术：仓位、止损、卖出、组合热度、复盘审计</td></tr>
+<tr><td><b>第三册（中文）</b></td><td>《股票魔法师 Ⅲ：趋势交易圆桌访谈》<br><span class="note">电子工业出版社 2021.6，李松阳等译，四位交易员答 130 问</span></td><td>访谈录，无新方法框架；价值在于共识/分歧与实战语境检验</td></tr>
+<tr><td><b>体系第三支柱</b></td><td>《赢家心态秘诀》Mindset Secrets for Winning (2019)<br><span class="note">英文原版，非中文第三册</span></td><td>心理架构、纪律、自我形象、例程——决定方法能否被一致执行</td></tr>
+</table>
+</div>
+
+<div class="callout" style="margin-top:12px"><b>为什么版本要说清楚：</b>很多读书笔记把"中文第三册"当成心态册，导致"三根支柱"对不上号。访谈册里确实大量讲纪律，但它是四位交易员的经验集合，不是米勒维尼系统的第三块拼图。</div>
+
+<!-- ================= 01 ================= -->
+<div class="sec" id="sec1"><span class="num">01</span><h2>三册之间的逻辑链</h2><span class="tag">三根支柱</span></div>
+
+<div class="flow">
+<div class="node"><div class="k">支柱一 · 第一册</div><div class="t">方法论：买什么、何时买</div><div class="d">SEPA / 四阶段 / 趋势模板 / VCP / 枢轴点</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">支柱二 · 第二册</div><div class="t">风控：买多少、何时走</div><div class="d">仓位公式 / 硬止损 / R 倍数 / 组合热度</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">支柱三 · 访谈 + 英文册</div><div class="t">心态：能否一致执行</div><div class="d">过程思维 / 复盘例程 / 纪律内化</div></div>
+</div>
+
+<div class="item picked"><h3><span class="idx">01</span>底层原则：风险优先，而非收益优先</h3>
+<div class="why">业余者问"我能赚多少"，米勒维尼问"我可能亏多少"。每笔交易先定义失效位（止损），仓位是止损距离的函数，而不是信心程度的函数。目标不是多数时候正确，而是<b>错的时候亏得少、对的时候赚得多</b>——50% 胜率配 3:1 盈亏比即是盈利系统。资本保全至上：亏 50% 需要赚 100% 才回本。</div>
+</div>
+
+<div class="item"><h3><span class="idx">02</span>SEPA 的四层对齐</h3>
+<div class="why">SEPA（Specific Entry Point Analysis，特定入场点分析）不是"找好公司"，而是在正确的股票上抓最可能启动大涨的精确时点。四个层面必须同时成立：<span class="pill a">基本面加速</span><span class="pill a">第二阶段技术面</span><span class="pill a">临近低风险枢轴点</span><span class="pill a">小止损可定义</span>。缺任一层就等待。传统叙述把它概括为五要素：趋势、基本面、催化剂、买入时机、卖出时机——同一逻辑的另一种表达。</div>
+</div>
+
+<div class="item"><h3><span class="idx">03</span>访谈册的高频命题</h3>
+<div class="why">集中下注（有优势时分散只稀释业绩，单头寸理想占 25%）；只做"技术 + 基本面 + 板块"三重共振的少数机会；纪律表述极端化——"跳空止损只答一个字：卖"、"不接飞刀"、"不当第一个参加派对的人"。风格差异明显：David Ryan 是欧奈尔 CANSLIM 门生、Dan Zanger 偏大盘股高动量、Mark Ritchie II 为纯趋势交易者，可按自身性格取用。</div>
+</div>
+
+<!-- ================= 02 ================= -->
+<div class="sec" id="sec2"><span class="num">02</span><h2>四阶段生命周期：只买第二阶段</h2><span class="tag">择时框架</span></div>
+
+<div class="chartbox">
+<div class="cap">图 1 · 股价四阶段与操作映射（示意曲线，非真实行情）</div>
+<div id="chartPhase" style="width:100%;height:300px;"></div>
+</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:14%">阶段</th><th style="width:38%">均线 / 量价特征</th><th style="width:24%">基本面与情绪</th><th>操作</th></tr>
+<tr><td><b>① 忽视期</b><br><span class="note">筑底</span></td><td>长期横盘或下跌；量能低迷；价格约等于 50/150/200 日均线，均线粘合走平；200 日线未转向上</td><td>机构悄悄吸筹但不可见；新闻缺失或负面</td><td><b>只看不买</b>——时间成本陷阱，可能 6 个月也可能 6 年</td></tr>
+<tr><td><b>② 上升期</b><br><span class="note">主升</span></td><td>放量突破；价格 &gt; 50日 &gt; 150日 &gt; 200日且全部向上；200 日线转升；高低点依次抬高；回调在 50 日线获支撑</td><td>盈利超预期、营收加速、利润率扩张；机构建仓；处于领先行业组</td><td><b>唯一买入区</b>——在 VCP 枢轴点放量突破时介入，大赢家此阶段常持续 1–4 年</td></tr>
+<tr><td><b>③ 见顶期</b><br><span class="note">派发</span></td><td>上涨斜率放缓；宽幅震荡；50 日线走平甚至下穿 150 日；下跌日放量；形态松散无 VCP 的紧密感</td><td>分析师上调评级、媒体追捧（顶部外推）；盈利仍强但增速在减速</td><td><b>逢高卖出</b>——不要等下跌开始，不要合理化"只是回调"</td></tr>
+<tr><td><b>④ 下跌期</b><br><span class="note">投降</span></td><td>价格 &lt; 50日 &lt; 150日 &lt; 200日，空头排列；200 日线明显下行；反弹在均线处受阻；跌时放量</td><td>盈利不及预期、管理层离职、诉讼；评级下调总是很晚</td><td><b>绝不买入、不抄底</b>——不接飞刀，大持有者正在清仓，你没有优势</td></tr>
+</table>
+</div>
+
+<div class="callout" style="margin-top:12px"><b>阶段分析的价值：</b>把所有买入限制在第二阶段、再进一步限定在已形成合格底部的股票，等于在交易发生之前就消除了绝大多数亏损交易。跌 50% 的"便宜货"可以再跌 50%；弱势股往往继续走弱。</div>
+
+<!-- ================= 03 ================= -->
+<div class="sec" id="sec3"><span class="num">03</span><h2>趋势模板：8 条强制过滤</h2><span class="tag">选股第一关</span></div>
+
+<div class="notice" style="margin-bottom:18px"><b>性质：</b>这是过滤器，不是买入信号。作用是淘汰几乎整个市场，把研究压缩到一小批已确认上升趋势的名单上。<b>必须八条全部通过，没有 7/8 分这种说法。</b>均线一律用简单移动平均 SMA（原始研究基于 SMA）。</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:7%">#</th><th style="width:46%">条件</th><th>含义 / 实操备注</th></tr>
+<tr><td>1</td><td>股价 &gt; 150 日（30 周）均线</td><td>中期趋势向上</td></tr>
+<tr><td>2</td><td>股价 &gt; 200 日（40 周）均线</td><td>长期趋势向上</td></tr>
+<tr><td>3</td><td>150 日均线 &gt; 200 日均线</td><td>中期强于长期</td></tr>
+<tr><td>4</td><td>200 日均线至少上行 1 个月（理想 4–5 个月以上）</td><td>剔除熊市反弹假信号；MarketSmith HK 版本写作"至少 120 天上升"</td></tr>
+<tr><td>5</td><td>50 日均线 &gt; 150 日与 200 日均线</td><td>短中长期均线完整多头排列</td></tr>
+<tr><td>6</td><td>股价 &gt; 50 日均线</td><td>短期强势（例外：Low Cheat 低位买点）</td></tr>
+<tr><td>7</td><td>股价比 52 周低点高出 ≥ 25%</td><td>已脱离底部；龙头常在 100% 以上。部分平台写作 ≥ 30%，属参数口径差异</td></tr>
+<tr><td>8</td><td>股价在 52 周高点的 25% 以内（理想 0–15%）</td><td>接近新高，处相对强势区</td></tr>
+<tr><td>9*</td><td>RS 相对强度评级 ≥ 70，理想 80–90+</td><td>不同版本把 RS 列为第 8 条，条目数在 8–10 条浮动，内容一致</td></tr>
+</table>
+</div>
+
+<div class="chartbox" style="margin-top:14px">
+<div class="cap">图 2 · 趋势模板通过率 = 市场温度计（健康牛市约 15–25%，熊市约 2–5%；示意）</div>
+<div id="chartBreadth" style="width:100%;height:230px;"></div>
+</div>
+
+<div class="callout" style="margin-top:12px"><b>使用要点：</b>通过率本身是市场信号——通过率很低时意味着应当减仓、持有现金。RS 评级是 IBD 的专有百分位计算，免费平台只能用"12 个月涨幅相对全市场的百分位"近似，边缘个股误差最明显。部分资料还要求 RS 线处于上升趋势至少 6 周、最好 13 周以上。</div>
+
+<!-- ================= 04 ================= -->
+<div class="sec" id="sec4"><span class="num">04</span><h2>VCP：波动收缩形态</h2><span class="tag">入场时机</span></div>
+
+<div class="item"><h3><span class="idx">01</span>本质：卖压枯竭的可视化</h3>
+<div class="why">VCP（Volatility Contraction Pattern）是米勒维尼对技术分析最具标志性的贡献。它描述供给被逐渐吸收的过程：一系列连续收紧的价格区间，每次都比前一次窄，成交量在最紧密处枯竭，创造突破的枢轴点。突破时上方几乎没有阻力，所以涨幅往往具爆炸性。</div>
+</div>
+
+<div class="chartbox">
+<div class="cap">图 3 · VCP 逐级收缩结构（T1→T4 幅度递减、量能同步萎缩，示意数据）</div>
+<div id="chartVcp" style="width:100%;height:330px;"></div>
+</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:14%">收缩</th><th style="width:16%">回调幅度</th><th style="width:16%">持续时间</th><th>结构与量能</th></tr>
+<tr><td><b>T1</b></td><td>20–35%</td><td>6–8 周</td><td>最深最久，第一波清洗，把弱手震出；量能最大</td></tr>
+<tr><td><b>T2</b></td><td>10–15%</td><td>3–4 周</td><td>幅度约 T1 的一半；顶点高于 T1 低点，量能开始萎缩</td></tr>
+<tr><td><b>T3</b></td><td>5–8%</td><td>1–2 周</td><td>理想 2–4 次收缩；连续收缩比通常 2:1 或更好</td></tr>
+<tr><td><b>T4</b></td><td>2–4%</td><td>数天</td><td>右侧最后 3–5 日区间压缩到 3% 以内；日量能低于 50 日均量 40–60%</td></tr>
+</table>
+</div>
+
+<div class="flow" style="margin-top:16px">
+<div class="node"><div class="k">触发位</div><div class="t">枢轴点 Pivot</div><div class="d">最后一次收缩的高点 = 突破买点；在其上方约 10–20 美分挂条件单</div></div>
+<div class="arrow">·</div>
+<div class="node"><div class="k">量能确认</div><div class="t">放量 ≥ 40–50%</div><div class="d">突破日成交量至少高于 50 日均量 40–50%，理想 100%+，财报跳空可 200%+</div></div>
+<div class="arrow">·</div>
+<div class="node"><div class="k">底部计数</div><div class="t">越早越安全</div><div class="d">第一阶段底概率最高、涨幅最大；第二底是"甜蜜点"；第三、四底后概率显著下降</div></div>
+</div>
+
+<div class="item" style="margin-top:14px"><h3><span class="idx">A</span>三种买点</h3>
+<div class="why"><b>标准枢轴突破</b>：枢轴点上方小挂单，等成交量确认。<b>Low Cheat 低位"作弊"买点</b>：在最终收缩内用 2–3 天微型区间提前介入，止损更紧（2–4%），同样风险可买更多，代价是假启动更多。<b>可买入的向上跳空 BGU / 强势突破</b>：财报或催化剂后放巨量高开 2–3%，或跳空后 1–3 周内形成不超过 3% 的极窄平台再突破——概率最高的形态之一。<b>位置是关键</b>：从延伸高位出现的巨量跳空是卖出信号（高潮跳空），不是买入。</div>
+</div>
+
+<div class="item"><h3><span class="idx">B</span>VCP 失败 / 失效的早期信号</h3>
+<div class="why"><span class="pill">某次回调比上一次更深（递减节奏被打破）</span><span class="pill">整理区内放量下跌</span><span class="pill">跌破上一次收缩的低点</span><span class="pill">底部拖过 65 周（理想 3–26 周）</span><span class="pill">底部期间跌破 200 日线</span><span class="pill">大盘转弱</span><br><span class="note">另：成交量极低的"整理"可能是无人接盘而非供给减弱；突破后缩量回踩是健康的，放量回踩是失败信号。</span></div>
+</div>
+
+<!-- ================= 05 ================= -->
+<div class="sec" id="sec5"><span class="num">05</span><h2>买卖执行与仓位算术</h2><span class="tag">第二册重点</span></div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">模块</th><th style="width:44%">规则</th><th>关键数字</th></tr>
+<tr><td><b>止损</b></td><td>硬止损 7–8%，很多交易应在 3–5% 就了结；<b>绝对禁止向下摊平</b></td><td>7–8% / 3–5%</td></tr>
+<tr><td><b>仓位公式</b></td><td>股数 =（账户总值 × 每笔风险%）÷ 每股止损距离；单笔风险通常 1–2.5%，单个头寸上限约 25%（源自最优 f / 凯利思路）</td><td>1–2.5% / ≤25%</td></tr>
+<tr><td><b>组合热度</b></td><td>各持仓风险金额之和 ÷ 账户总值，上限约 20–25%，超过就不再开新仓</td><td>≤20–25%</td></tr>
+<tr><td><b>R 倍数管理</b></td><td>赚到 2–3R 把止损提到保本，之后沿 21 日 EMA 或 10 日线跟踪</td><td>2–3R</td></tr>
+<tr><td><b>进攻性卖出</b></td><td>涨 10–15% 减 25–33%，涨 20–25% 再减一批；若 3 周内涨到 20%，触发"8 周持有规则"给更大空间</td><td>+10~15% / +20~25%</td></tr>
+<tr><td><b>防御性卖出</b></td><td>放量跌破 21 日 EMA 部分减仓，放量跌破 50 日线清仓，2–3 周无进展就走（时间止损）</td><td>21日 / 50日</td></tr>
+<tr><td><b>顶部信号</b></td><td>衰竭跳空、上涨过程中最大单日振幅、最大单日成交量、抛物线加速、价格偏离 200 日线 50–100%+</td><td>偏离 50–100%+</td></tr>
+<tr><td><b>组合集中</b></td><td>多数人持 4–6 只，绝对上限 10 只；权益曲线跌破其 10 笔移动平均时主动降规模</td><td>4–6 / ≤10 只</td></tr>
+</table>
+</div>
+
+<div class="sec" id="sec5b" style="margin-top:26px"><span class="num">5.1</span><h2>市场方向：第一道过滤器</h2><span class="tag">仓位总开关</span></div>
+
+<div class="flow">
+<div class="node"><div class="k">派发日</div><div class="t">distribution day</div><div class="d">指数收跌且量高于前一日 = 1 个；4–5 周内 4–5 个为警告，6 个以上常先于显著调整</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">跟进日</div><div class="t">follow-through day</div><div class="d">下跌后反弹第 4 天及以后，指数放量收涨 1.5–2% 以上 = 从低仓位重新参与的信号</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">仓位档位</div><div class="t">证据权重</div><div class="d">确认上升 80–100%；混合信号 25–50%；下降趋势 0–25%。现金本身就是一个仓位</div></div>
+</div>
+
+<div class="chartbox" style="margin-top:14px">
+<div class="cap">图 4 · 按市场证据权重的总仓位档位（示意）</div>
+<div id="chartExposure" style="width:100%;height:210px;"></div>
+</div>
+
+<!-- ================= 06 ================= -->
+<div class="sec" id="sec6"><span class="num">06</span><h2>指标速查表</h2><span class="tag">一页带走</span></div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">指标</th><th style="width:30%">阈值</th><th style="width:26%">来源册</th><th>作用</th></tr>
+<tr><td><b>200 日均线</b></td><td>上行 ≥ 1 个月（理想 4–5 月 / MarketSmith 写作 120 天）；股价必须在其上</td><td>I / II</td><td>沙线：下方且下降绝不买</td></tr>
+<tr><td><b>50/150/200 排列</b></td><td>价 &gt; 50 &gt; 150 &gt; 200，全部向上</td><td>I / II</td><td>确认第二阶段</td></tr>
+<tr><td><b>52 周高低点</b></td><td>距低点 ≥ 25%（部分口径 30%）；距高点 ≤ 25%（理想 0–15%）</td><td>I / II</td><td>相对强势与脱离底部</td></tr>
+<tr><td><b>RS 评级</b></td><td>≥ 70，理想 80–90+；RS 线上升 ≥ 6 周（最好 13 周）</td><td>I / II</td><td>跑赢市场的百分位</td></tr>
+<tr><td><b>EPS 增速</b></td><td>最近一季同比 ≥ 30%，且呈加速（20%→30%→50%→80%）</td><td>I</td><td>加速度比绝对值重要</td></tr>
+<tr><td><b>营收增速</b></td><td>最近一季同比 ≥ 20–25%，最好同步加速；需确认盈利</td><td>I</td><td>排除纯靠削减成本/回购</td></tr>
+<tr><td><b>ROE</b></td><td>≥ 17%，最优候选常 25%+</td><td>I</td><td>质量门槛</td></tr>
+<tr><td><b>利润率</b></td><td>毛利率 / 营业利润率 / 净利率走阔</td><td>I</td><td>定价权或规模效应</td></tr>
+<tr><td><b>机构持仓</b></td><td>持仓基金数逐季上升（如 50→80→120 家），但未过度拥挤</td><td>I</td><td>有资金但非人人建仓</td></tr>
+<tr><td><b>行业组</b></td><td>处于表现最好的约前 40% 行业组</td><td>I</td><td>个股约 37% 波动来自行业组、12% 来自板块</td></tr>
+<tr><td><b>VCP 收缩</b></td><td>≥2 次，典型 2–4 次（最多约 6 次）；幅度约逐次减半；量能逐次萎缩</td><td>I / II</td><td>供给枯竭、找枢轴点</td></tr>
+<tr><td><b>突破量能</b></td><td>≥ 50 日均量 +40–50%（理想 100%+）</td><td>I / II</td><td>机构买入确认</td></tr>
+<tr><td><b>底部计数</b></td><td>第 1 底最高概率；第 2 底"甜蜜点"；第 3/4 底后降仓或回避</td><td>II</td><td>控制追高风险</td></tr>
+<tr><td><b>单笔风险 / 止损</b></td><td>1–2.5%；硬止损 7–8%（很多 3–5% 了结）</td><td>II</td><td>资本保全</td></tr>
+<tr><td><b>组合热度 / 持仓数</b></td><td>≤20–25%；4–6 只，上限 10 只</td><td>II</td><td>防止隐性总风险超标</td></tr>
+</table>
+</div>
+
+<!-- ================= 07 ================= -->
+<div class="sec" id="sec7"><span class="num">07</span><h2>A 股 / 港股适配要点</h2><span class="tag">落地校正</span></div>
+
+<div class="item picked"><h3><span class="idx">01</span>参数口径换算</h3>
+<div class="why">"52 周"在 A 股按 250 个交易日换算；RS 评级是 IBD / MarketSmith 专有百分位，国内需用 <b>RPS（相对价格强度）</b>替代，或用"12 个月涨幅在全市场的百分位"近似。均线统一用 SMA，不要用 EMA 替代原始口径。</div>
+</div>
+
+<div class="item"><h3><span class="idx">02</span>阈值是经验值，不是数学定理</h3>
+<div class="why">EPS ≥ 30%、营收 ≥ 20–25%、距 52 周低点 25% vs 30%、放量 40–50% 等数字，在不同版本、不同平台的复述中存在细微出入。应把它们当作<b>筛选强度旋钮</b>而非硬边界：牛市可放宽以提高覆盖，熊市应收紧。</div>
+</div>
+
+<div class="item"><h3><span class="idx">03</span>最常见的误读</h3>
+<div class="why">把趋势模板单独当买入信号——它只反映技术面，不能替代盈利筛选与催化剂判断。另一个误读是"符合 6/8 或 7/8 就够了"，原方法要求八条全部满足。第三是把高位巨量跳空误当 BGU 买点（实为高潮卖出信号）。</div>
+</div>
+
+<!-- ================= 08 延伸书单 ================= -->
+<div class="sec" id="sec8"><span class="num">08</span><h2>延伸书单 · 体系直系三本</h2><span class="tag">优先级最高</span></div>
+
+<div class="notice"><b>为什么是这三本：</b>它们或直接催生了米勒维尼的 SEPA（欧奈尔），或补上 SEPA 最含糊的进场细节（口袋支点），或是米勒维尼本人方法论的收尾（赢家法则）。三本与前三册构成"选股标准 → 进场工程 → 行为落地"的完整闭环。</div>
+
+<div class="item picked"><h3><span class="idx">01</span>《笑傲股市》<span class="note">威廉·欧奈尔 · CANSLIM · 必读第一本</span></h3>
+<div class="path">How to Make Money in Stocks · 机械工业出版社 2018 原书第 4 版典藏版 · ISBN 9787111597667</div>
+<div class="why">CANSLIM 七因子：<b>C</b> 当季 EPS / 营收加速、<b>A</b> 年度盈利连续三年增长（约 ≥25%）、<b>N</b> 新产品 / 新管理层 / 创新高、<b>S</b> 供需与筹码、<b>L</b> 行业龙头而非拖油瓶、<b>I</b> 机构认同度、<b>M</b> 大盘方向。配套杯柄形态、突破放量 40–50% 买入、7–8% 止损铁律、21 条常见昂贵错误。<br><b>与米勒维尼的关系</b>：中文版封面直接标注"启蒙米勒维尼《超级绩效》的投资巨作"。CANSLIM 解决"买什么"，SEPA 解决"何时买、买多少、怎么卖"——米勒维尼的相对强度与机构持仓因子几乎是原样继承，但把"基底"精确化成了几何形态与进场工程。<b>把 CANSLIM 当完整交易系统，是"选对股仍亏钱"的根源。</b></div>
+</div>
+
+<div class="item"><h3><span class="idx">02</span>《像欧奈尔的信徒一样交易》<span class="note">吉尔·莫拉莱斯、克里斯·卡彻 · 欧奈尔公司员工</span></h3>
+<div class="why"><b>口袋支点 Pocket Pivot</b>买入法、缺口交易、突破前的提前布局。这本书与米勒维尼的三种进场工具（Pivot / Pocket Pivot / Gap Up）高度重叠，是理解 SEPA 进场细节的最短路径。若你觉得第一册的 Low Cheat 买点讲得太略，这本是最好的补充教材。</div>
+</div>
+
+<div class="item"><h3><span class="idx">03</span>《股票魔法师 IV：赢家法则》<span class="note">米勒维尼 · 2022.8 电子工业出版社 · ISBN 9787121437229</span></h3>
+<div class="why">分"掌控信念"与"完美实践"两部分：七条真谛、自我认知构建、竞技体育训练模型、可视化训练、目标分解。把前三部的方法论落到行为优化层，是整条阅读路线的收尾闭环。<br><b>版本辨析（重要）</b>：核查资料对中文册次编号说法不一——一说中文第三册为《趋势交易圆桌访谈》（四位交易员访谈，2021），一说为《股市赢家路线图》（对应 *Mindset Secrets for Winning*），另有本书为第四册《赢家法则》(2022)。<b>三种说法并存，本报告不强行统一，请以你手上实体书的版权页 ISBN 为准。</b></div>
+</div>
+
+<div class="sec" id="sec9"><span class="num">09</span><h2>延伸书单 · 源头心法四本</h2><span class="tag">理解"为什么"</span></div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:24%">书 / 作者</th><th style="width:36%">核心方法论</th><th>整理价值与提醒</th></tr>
+<tr><td><b>《股票大作手操盘术》</b><br>杰西·利弗莫尔</td><td><b>关键点位 Pivotal Points</b>、时机选择 / 资金管理 / 情绪控制三要素</td><td>篇幅短但最核心；米勒维尼的"枢轴点突破"可直接上溯至此。优先于传记版阅读。</td></tr>
+<tr><td><b>《我如何从股市赚了 200 万美元》</b><br>尼古拉斯·达瓦斯</td><td><b>箱体理论</b>：区间震荡、突破箱顶买入、跌破止损、未触及则不动；自动执行与情绪纪律</td><td>与欧奈尔体系一脉相承，是"突破+止损"最早的系统化版本；VCP 的"整理—收缩—突破"可视为其精细化。</td></tr>
+<tr><td><b>《专业投机原理》</b><br>维克托·斯波朗迪</td><td>趋势的可操作定义与阶段划分、道氏理论实用化、风险—报酬比</td><td>把"趋势"做成可操作定义，为趋势模板的八条硬条件提供理论依据。</td></tr>
+<tr><td><b>《股票大作手回忆录》</b><br>埃德温·勒菲弗（写利弗莫尔）</td><td>"最小阻力线"、顺势而为、只做领头羊、截断亏损让利润奔跑</td><td>所有趋势体系的源头，可读性强。<b>但利弗莫尔本人最终破产自杀，其仓位管理绝不可当范本</b>，只取"时机 + 顺势 + 止损"三件事。</td></tr>
+</table>
+</div>
+
+<div class="callout" style="margin-top:12px"><b>这一组的定位：</b>它们不提供可直接照搬的选股公式，而是解释米勒维尼体系"为什么这样设计"。读懂利弗莫尔的关键点，再看 VCP 枢轴点会有"原来是同一件事"的贯通感。</div>
+
+<div class="sec" id="sec10"><span class="num">10</span><h2>延伸书单 · 执行与边界四本</h2><span class="tag">补最后的缺口</span></div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:24%">书 / 作者</th><th style="width:36%">核心方法论</th><th>对应本报告的缺口</th></tr>
+<tr><td><b>《交易心理分析》</b><br>马克·道格拉斯</td><td>概率思维、五次基本真理、接受风险、一致性执行</td><td>与《股票魔法师 II》"像冠军一样思考"整章主题几乎重合，最适合对照阅读——补上"知道却做不到"。</td></tr>
+<tr><td><b>《自律的交易者》</b><br>马克·道格拉斯</td><td>恐惧与贪婪如何破坏执行、自我学习路径</td><td>偏重"为什么知道却做不到"，是体系构建的最后一公里。</td></tr>
+<tr><td><b>《100 倍超级强势股》</b><br>杰森·斯泰恩</td><td>BCD 形态、10 周神奇支撑线、低估值小市值 + 加速成长、重仓超级龙头</td><td>同一脉络最激进的一支：米勒维尼求"低风险高赔率"，斯泰恩求 10–100 倍主升浪。用来对照<b>集中度 vs 分散</b>与止损距离取舍。</td></tr>
+<tr><td><b>《祖鲁法则》</b><br>吉姆·斯莱特</td><td>PEG、相对强度、董事增持、小市值成长股筛股</td><td>纯基本面选股框架，与 CANSLIM 的 C/A 因子互相验证；可补上本报告偏技术面的失衡。</td></tr>
+</table>
+</div>
+
+<div class="item" style="margin-top:14px"><h3><span class="idx">Σ</span>跨体系指标对照：同一件事的五种说法</h3>
+<div class="why">把五套体系的"买什么 / 何时买 / 错了怎么办"并排看，会发现它们是同一逻辑的不同精度：<br><span class="pill a">利弗莫尔 · 关键点位 + 顺势</span><span class="pill a">达瓦斯 · 箱体突破 + 止损</span><span class="pill a">欧奈尔 · CANSLIM + 杯柄 7–8% 止损</span><span class="pill a">米勒维尼 · 趋势模板 + VCP + 1–2% 风险</span><span class="pill a">斯泰恩 · BCD + 10 周线 + 集中重仓</span><br>越往下，<b>进场越精确、风控越量化、集中度越高</b>；但代价是适用范围越窄、对执行纪律要求越苛刻。价值投资者（格雷厄姆、巴菲特、林奇）走的是另一条路——左侧买入、靠护城河与安全边际而非止损，两者不可混用。</div>
+</div>
+
+<details style="margin-top:14px"><summary>推荐阅读路线（一条主线 + 两条辅线）</summary>
+<ul>
+<li><b>主线 6 本</b>：《我如何从股市赚了 200 万美元》→《笑傲股市》→《股票魔法师》I → II →《交易心理分析》→《股票魔法师 IV》。</li>
+<li><b>辅线 A · 打地基</b>：《股票大作手回忆录》→《股票大作手操盘术》→《专业投机原理》。</li>
+<li><b>辅线 B · 拓展边界</b>：《像欧奈尔的信徒一样交易》（进场细节）→《100 倍超级强势股》（极致集中）→《祖鲁法则》（纯基本面筛股）。</li>
+<li><b>不建议入门第一本</b>：直接读《股票魔法师 II》——它假设你已理解"基底、枢轴点、相对强度"，先读 I 或《笑傲股市》会顺畅得多。</li>
+</ul>
+</details>
+
+<details style="margin-top:8px"><summary>读这套体系最容易踩的三个认知误区</summary>
+<ul>
+<li><b>把 CANSLIM 当完整交易系统</b>：它只回答"买什么"，缺进场点与仓位规则。</li>
+<li><b>把 VCP 当形态识别游戏</b>：本质是"供给耗尽的几何表征"，须叠加趋势模板与大盘阶段（M 因子）才有效，单独数收缩次数没有意义。</li>
+<li><b>照搬 3R / 1% 风险而不调参</b>：这些数字建立在美股高流动性、可做空、波动率结构之上；A 股 T+1、涨跌停、无个股做空，需重设止损距离与仓位算法。</li>
+</ul>
+</details>
+
+
+<!-- ================= 执行清单 ================= -->
+<div class="sec" id="secExec"><span class="num">◆</span><h2>执行清单 · 米勒维尼 × J Law</h2><span class="tag">下单前逐项勾选</span></div>
+
+<div class="notice"><b>组合公式：</b>先用米勒维尼的趋势模板 + VCP 把"买什么、何时买"标准化；再用 J Law 的窗口意识 + 0.5% 风险线 + 利润垫模型决定"该不该出手、能压多重"。<b>两者参数冲突时取更严格者</b>——本清单采用 J Law 的 0.5% / 5% / 4–5R，米勒维尼的 1–2.5% / 7–8% / 3R 仅作上限参照。<b>任一红灯亮起，当天不交易。</b></div>
+
+<div class="toolbar">
+<span class="lead">执行进度 <b id="doneN">0</b> / <span id="allN">0</span></span>
+<div class="bar"><i id="barFill"></i></div>
+<span class="spacer"></span>
+<span class="note" id="tip">从上往下逐项勾选</span>
+<button type="button" onclick="resetAll()">清空勾选</button>
+<button type="button" onclick="window.print()">打印清单</button>
+</div>
+
+<!-- 00 -->
+<div class="sec" id="sec11"><span class="num">11</span><h2>组合公式：谁负责哪一段</h2><span class="tag">先读懂再执行</span></div>
+<div class="table-wrap">
+<table>
+<tr><th style="width:18%">环节</th><th style="width:41%">米勒维尼负责</th><th>J Law 负责</th></tr>
+<tr><td><b>选股</b></td><td>趋势模板 8 条 + 基本面加速度 + 行业组领先 + RS ≥ 70</td><td>叠加动态 RS 确认：RS 线站上 21 日 EMA、大盘跌时 RS 仍创新高</td></tr>
+<tr><td><b>进场</b></td><td>VCP 2–4 次收缩 + 枢轴点放量突破 + 三种买点</td><td>"先买后研"：看到强动能先轻仓，再验证底层逻辑以增强持有信念</td></tr>
+<tr><td><b>时机</b></td><td>派发日 / 跟进日判断大盘方向</td><td>一年只等 1–2 次高价值窗口；无领跑股即收油</td></tr>
+<tr><td><b>仓位</b></td><td>组合热度 ≤ 20–25%、持仓 4–6 只</td><td>0.5% 红线 + 利润垫模型 + 40–50% 现金 + 多账户隔离</td></tr>
+<tr><td><b>卖出</b></td><td>2–3R 移保本、21 日 EMA 跟踪、50 日线清仓</td><td>盈利 20% 机械部分止盈；情绪失控即停手复盘</td></tr>
+</table>
+</div>
+
+<!-- 01 -->
+<div class="sec" id="sec12"><span class="num">12</span><h2>开盘前 60 秒自检</h2><span class="tag">四红灯 · 任一不亮即停</span></div>
+<div class="card">
+<div class="ct">环境闸门 <small>这是整个清单的电源开关</small></div>
+<label class="chk"><input type="checkbox"><span><b>指数在 200 日均线上方且 200 日线向上，同时站上 50 日线。</b>空头排列时根本不打开选股清单。</span></label>
+<label class="chk"><input type="checkbox"><span><b>市场有明确领跑股，且领跑股持续创新高。</b>找不到领跑股 = 收油，宁可空仓等。</span></label>
+<label class="chk"><input type="checkbox"><span><b>今天处在一年 1–2 次的高价值窗口内。</b>垃圾时间只观察不下单——2025 年的最佳窗口只有 4–7 月。</span></label>
+<label class="chk"><input type="checkbox"><span><b>本人状态自检：</b>开盘前 15 分钟不交易；不在亏损后急于翻本的报复性状态；不疲劳。</span></label>
+</div>
+
+<!-- 02 -->
+<div class="sec" id="sec13"><span class="num">13</span><h2>选股清单</h2><span class="tag">8 + 4 + 3 项</span></div>
+<div class="grid2">
+<div class="card">
+<div class="ct">趋势模板 <small>八条必须全过，没有 7/8 分</small></div>
+<label class="chk"><input type="checkbox"><span>股价 &gt; 150 日 SMA</span></label>
+<label class="chk"><input type="checkbox"><span>股价 &gt; 200 日 SMA</span></label>
+<label class="chk"><input type="checkbox"><span>150 日 SMA &gt; 200 日 SMA</span></label>
+<label class="chk"><input type="checkbox"><span>200 日 SMA 上行 ≥ 1 个月（理想 4–5 个月）</span></label>
+<label class="chk"><input type="checkbox"><span>50 日 SMA &gt; 150 日与 200 日</span></label>
+<label class="chk"><input type="checkbox"><span>股价 &gt; 50 日 SMA</span></label>
+<label class="chk"><input type="checkbox"><span>距 52 周低点 ≥ 25%</span></label>
+<label class="chk"><input type="checkbox"><span>距 52 周高点 ≤ 25%（理想 0–15%）</span></label>
+</div>
+<div class="card">
+<div class="ct">基本面加速 <small>加速度比绝对值重要</small></div>
+<label class="chk"><input type="checkbox"><span>最近一季 EPS 同比 ≥ 30%，且逐季加速</span></label>
+<label class="chk"><input type="checkbox"><span>最近一季营收同比 ≥ 20–25%，且加速</span></label>
+<label class="chk"><input type="checkbox"><span>ROE ≥ 17%（最优候选常 25%+）</span></label>
+<label class="chk"><input type="checkbox"><span>行业组处前 40%；机构持仓逐季增加；RS ≥ 70（理想 80–90+）</span></label>
+<div class="ct" style="margin-top:16px">J Law 动态 RS 加验 <small>盘整市尤其重要</small></div>
+<label class="chk"><input type="checkbox"><span>RS 线长期站上 21 日 EMA</span></label>
+<label class="chk"><input type="checkbox"><span>大盘下跌时该股 RS 仍创新高</span></label>
+<label class="chk"><input type="checkbox"><span>价跌量缩，筹码未明显松动</span></label>
+</div>
+</div>
+
+<!-- 03 -->
+<div class="sec" id="sec14"><span class="num">14</span><h2>进场清单</h2><span class="tag">结构 + 触发</span></div>
+<div class="card">
+<div class="ct">VCP 结构成熟 <small>卖压枯竭的几何表征</small></div>
+<label class="chk"><input type="checkbox"><span><b>已完成 2–4 次收缩</b>，每轮回调幅度比上轮浅（约逐次减半，如 25%→15%→8%→4%）</span></label>
+<label class="chk"><input type="checkbox"><span>最后一次收缩区间压缩到 <b>≤3%</b>，日量能低于 50 日均量 <b>40–60%</b></span></label>
+<label class="chk"><input type="checkbox"><span>没有放量下跌破坏供需平衡；没有某次回调比上次更深</span></label>
+<div class="ct" style="margin-top:16px">触发与买点 <small>只在枢轴点右侧买</small></div>
+<label class="chk"><input type="checkbox"><span>枢轴点 = 最后一次收缩高点；在其上方约 10–20 美分挂条件单</span></label>
+<label class="chk"><input type="checkbox"><span>突破日量能 ≥ 50 日均量 <b>+40–50%</b>（理想 100%+）</span></label>
+<label class="chk"><input type="checkbox"><span>买点类型已确认：标准枢轴 / Low Cheat（止损 2–4%）/ BGU 跳空（<b>非</b>高位巨量跳空）</span></label>
+<label class="chk"><input type="checkbox"><span><b>先买后研</b>：强动能出现先轻仓介入，再查底层逻辑；逻辑过硬才加仓并拿住大波段</span></label>
+</div>
+
+<!-- 04 -->
+<div class="sec" id="sec15"><span class="num">15</span><h2>仓位与风控</h2><span class="tag">J Law 参数优先</span></div>
+<div class="table-wrap">
+<table>
+<tr><th style="width:22%">项目</th><th style="width:39%">米勒维尼（参照上限）</th><th>本清单采用（J Law）</th></tr>
+<tr><td><b>单笔风险</b></td><td>1–2.5% 账户总值</td><td><b>≤ 0.5%</b> 账户总值</td></tr>
+<tr><td><b>止损幅度</b></td><td>硬止损 7–8%</td><td>技术止损 <b>5%</b>（硬底线 7–8%，绝不向下摊平）</td></tr>
+<tr><td><b>盈亏比门槛</b></td><td>≥ 3R</td><td><b>≥ 4–5R</b>，理想 5R+（到下一明显阻力位的空间）</td></tr>
+<tr><td><b>满仓条件</b></td><td>组合热度 ≤ 20–25%，持仓 4–6 只</td><td>需先有 <b>≥10% 利润垫</b>；用一半利润博弈，10 个仓位全错也只回撤 5%</td></tr>
+<tr><td><b>现金</b></td><td>通过率低时持现金</td><td>常年 <b>40–50%</b> 现金；多账户功能隔离</td></tr>
+</table>
+</div>
+
+<div class="calc" style="margin-top:12px">
+<div class="ct">仓位计算器 <small>按 0.5% 红线自动换算</small></div>
+<div class="row"><label>账户资金（万元）</label><input type="number" id="acct" value="50" min="1" step="1"><span class="note">输入本金</span></div>
+<div class="row"><label>单笔风险（%）</label><input type="number" id="risk" value="0.5" min="0.1" max="5" step="0.1"><span class="note">默认 0.5%，米勒维尼上限 2.5%</span></div>
+<div class="row"><label>技术止损（%）</label><input type="number" id="stop" value="5" min="1" max="15" step="0.5"><span class="note">默认 5%</span></div>
+<div class="row"><label>标的股价（元）</label><input type="number" id="px" value="100" min="1" step="0.01"><span class="note">用于换算股数</span></div>
+<div class="out">
+<div><div class="k">单笔最大亏损</div><div class="v" id="oLoss">—</div></div>
+<div><div class="k">可配仓位金额</div><div class="v" id="oPos">—</div></div>
+<div><div class="k">可买股数</div><div class="v" id="oQty">—</div></div>
+<div><div class="k">满仓10笔总风险</div><div class="v" id="oTen">—</div></div>
+</div>
+<div class="hint">公式：可配仓位 = 账户 × 单笔风险% ÷ 止损%；10 笔全错回撤 = 单笔风险% × 10。<b>利润垫模型</b>：先靠小仓或短空攒出 10% 浮盈，再拿其中 5% 去博弈，可同时开 10 个 10% 仓位实现 100% 满仓——最坏全错仍保住 5% 净利润。</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div class="ct">下单前最后确认 <small>写下来，不要凭记忆</small></div>
+<label class="chk"><input type="checkbox"><span>已在纸上写下：入场价 / 止损价 / 目标价 / R 倍数 / 市场窗口判断</span></label>
+<label class="chk"><input type="checkbox"><span>盈亏比 ≥ 4–5R；到止损的距离与仓位换算一致</span></label>
+<label class="chk"><input type="checkbox"><span>账户已有 ≥10% 利润垫才考虑满仓；否则按 0.5% 风险小仓试</span></label>
+</div>
+
+<!-- 05 -->
+<div class="sec" id="sec16"><span class="num">16</span><h2>卖出规则</h2><span class="tag">进攻 + 防御</span></div>
+<div class="table-wrap">
+<table>
+<tr><th style="width:16%">类型</th><th style="width:38%">触发条件</th><th>动作</th></tr>
+<tr><td><b>进攻性</b></td><td>盈利 +10–15%</td><td>减 25–33% 仓位</td></tr>
+<tr><td><b>进攻性</b></td><td><b>盈利 +20%</b>（J Law 硬规则）</td><td>机械执行部分止盈，不 discretionary</td></tr>
+<tr><td><b>防守性</b></td><td>赚到 2–3R</td><td>止损移到保本；之后沿 21 日 EMA 跟踪</td></tr>
+<tr><td><b>防守性</b></td><td>放量跌破 21 日 EMA</td><td>部分减仓</td></tr>
+<tr><td><b>防守性</b></td><td>放量跌破 50 日线</td><td>清仓，不找理由</td></tr>
+<tr><td><b>时间止损</b></td><td>2–3 周无进展</td><td>离场换机会</td></tr>
+<tr><td><b>顶部信号</b></td><td>衰竭跳空 / 抛物线加速 / 偏离 200 日线 50–100%+</td><td>分批撤退；高位巨量跳空是卖出不是买入</td></tr>
+<tr><td><b>停手信号</b></td><td>情绪失控或技术失效导致的回撤</td><td>立刻停止交易、关电脑、回去复盘；市场正常回调则保持理性</td></tr>
+</table>
+</div>
+
+<!-- 06 -->
+<div class="sec" id="sec17"><span class="num">17</span><h2>防呆清单</h2><span class="tag">人性弱点无法根除，只能靠规则</span></div>
+<div class="card">
+<div class="ct">写在手机里的第一条 <small>J Law 复盘 1000+ 笔交易后的结论</small></div>
+<div class="mini">"我在日常生活中是一个非常情绪化的人。"<br>导致巨亏的从不是技术盲区，而是两个低级错误：<b>不控回撤</b>与<b>情绪化交易</b>。与其改变本性，不如用硬规则防止弱点被放大。</div>
+<label class="chk" style="margin-top:10px"><input type="checkbox"><span><b>开盘前 15 分钟绝不交易。</b></span></label>
+<label class="chk"><input type="checkbox"><span><b>盈利达到 20% 必须机械部分止盈，不临场 discretionary。</b></span></label>
+<label class="chk"><input type="checkbox"><span>亏损后不报复性交易；不在疲劳时参与市场。</span></label>
+<label class="chk"><input type="checkbox"><span>情绪失控 / 技术不过关导致的回撤 → 立刻停手、复盘，不带情绪回市场。</span></label>
+<label class="chk"><input type="checkbox"><span>市场正常回调且未触及止损 → 保持理性；最大的一笔钱往往在回调结束后赚到。</span></label>
+<label class="chk"><input type="checkbox"><span>每周复盘一次：本周有没有违反清单的操作？是环境判断错还是执行错？</span></label>
+</div>
+
+<!-- 07 -->
+<div class="sec" id="sec18"><span class="num">18</span><h2>一页速查</h2><span class="tag">可打印带走</span></div>
+<div class="mini">
+<b>红灯：</b>指数 200 日线上行 + 站上 50 日线 / 有领跑股创新高 / 处在 1–2 次窗口内 / 状态正常 → 任一不满足，今天不交易。<br>
+<b>选股：</b>趋势模板 8/8 全过 + EPS ≥30% 加速 + 营收 ≥20–25% + ROE ≥17% + 行业前 40% + RS ≥70 且站上 21 日 EMA。<br>
+<b>进场：</b>VCP 2–4 次收缩逐次减半 → 最后压缩 ≤3% + 量能萎缩 40–60% → 枢轴点上方挂单 → 放量 +40–50% 确认。<br>
+<b>仓位：</b>0.5% 风险 ÷ 5% 止损 = 10% 仓位；≥4–5R；10 笔全错回撤仅 5%；常年 40–50% 现金。<br>
+<b>卖出：</b>+10–15% 减 1/4~1/3，+20% 机械止盈，2–3R 移保本，21 日 EMA 跟踪，破 50 日线清仓，2–3 周无进展走人。<br>
+<b>防呆：</b>开盘前 15 分钟不交易 / 盈利 20% 机械止盈 / 情绪失控即停手复盘。
+</div>
+
+<div class="callout"><b>口径提醒：</b>所有数字均为书中或媒体报道中的经验阈值，非实时行情、非普适定理。J Law 的 353.9%（2024）与 252.3%（2025）来自真实资金比赛，但他本人承认连续两年市况配合、"好彩"占很大成分，且比赛环境允许杠杆与做空（"若非比赛未必那么进取"）。<b>业绩是个人历史纪录，不是可复制的收益率承诺。</b></div>
+
+
+<!-- ================= 11 结论 ================= -->
+<div class="sec" id="sec19"><span class="num">19</span><h2>结论与批判性提醒</h2><span class="tag">结论置底</span></div>
+
+<div class="item picked"><h3><span class="idx">✓</span>体系的三层递进</h3>
+<div class="why"><b>第一层（筛）</b>：趋势模板 + 基本面加速度 + 行业领先，把全市场压缩成小名单；<b>第二层（等）</b>：VCP 收缩到枢轴点，量能枯竭后放量突破；<b>第三层（管）</b>：仓位公式锁死单笔风险，进攻/防御卖出规则管理盈亏比，复盘例程保证执行一致。三册恰好对应这三层，缺一层系统就会失效。<b>延伸书单的价值</b>：欧奈尔补齐"选股标准"的源头，道格拉斯补齐"执行心理"的缺口，斯泰恩作为对照组揭示这套体系的集中度边界——读完 14 本（3 册 + 11 本）你会清楚知道这套方法<b>能做什么、不能做什么</b>。</div>
+</div>
+
+<div class="item"><h3><span class="idx">!</span>业绩记录的正确读法</h3>
+<div class="why">米勒维尼 1997 年美国投资大赛 155% 年收益、五年年化约 220%、期间仅一个亏损季度、最大回撤约 -10%——这些属于<b>个人历史回测与实盘纪录，不代表任何使用者的预期收益</b>。访谈册中 Dan Zanger 18 个月 1 万美元到 1800 万美元等数字同理。它们证明的是方法在其本人手中有效，不是可复制的收益率承诺。</div>
+</div>
+
+<div class="item"><h3><span class="idx">!</span>体系的适用边界</h3>
+<div class="why">这是<b>动量 / 趋势跟随</b>体系：高度依赖执行纪律与市场环境，在震荡市与熊市中失败率显著上升（趋势模板通过率跌到 2–5% 就是信号）。它不适合逆向价值投资者，也不适合无法盯盘执行机械止损的人。对多数人而言，真正可迁移的也许不是"抓 10 倍股"，而是三条底线：<b>只在第二阶段买、每笔先算止损、亏损不摊平</b>。</div>
+</div>
+
+<details style="margin-top:14px"><summary>反面声音：这套体系最薄弱的假设是什么？</summary>
+<ul>
+<li><b>"特征可被识别、识别即可执行"</b>：VCP 的收缩计数在低级别整理中主观性强，同一张图不同交易员会数出不同 T 数；枢轴点的"理想挂单价位"在实盘中常因滑点和跳空失真。</li>
+<li><b>"基本面加速度可持续"</b>：EPS 加速到 80% 的季报往往已是景气高点附近，加速度本身会在随后 1–2 季反转；靠单季加速度筛选会系统性地在周期顶部买入。</li>
+<li><b>"小止损 + 大盈亏比可重复"</b>：在 A 股 T+1 与涨跌停制度下，跳空低开会穿透预设止损，7–8% 的硬止损在极端日无法保证成交价——仓位公式假设的"止损距离可控"在流动性缺口时失效。</li>
+<li><b>"RS 评级可得"</b>：IBD 的 RS 是专有计算，免费近似在边缘个股误差最大，而边缘个股恰恰是 trend template 最需要严格区分的那批。</li>
+</ul>
+</details>
+
+
+<div class="foot">
+<b>来源与口径</b>：Mark Minervini《股票魔法师》I / II（电子工业出版社中译本）、第三册中文版存在《趋势交易圆桌访谈》(2021) 与《股市赢家路线图》两种说法，另有《股票魔法师 IV：赢家法则》(2022, ISBN 9787121437229)；延伸书单版本信息含欧奈尔《笑傲股市》(机械工业出版社 2018 第 4 版典藏版, ISBN 9787111597667) 等，均以实体书版权页为准。方法论整理参考 OneTrend Trading Library、MarketSmith HK 趋势模型说明、ProfitVision Lab 的 CANSLIM×SEPA 与 VCP 解析、OP 投资理财学院体系对照、腾讯新闻与雪球的经典书评。J Law 的方法论与业绩数据来自星岛头条 2026-11-15、三立新闻、微信公众号 Words of Rizdom 访谈整理、Yahoo 新闻、明报财经 2026-04-06、信报月刊，均为媒体报道非一手著作，细节需核实原文。所有数字均为书中或整理资料中的经验阈值，非实时行情，不同版本存在细微口径差异。<br>
+<b>业绩口径提醒</b>：米勒维尼 1997 年 USIC 155%、J Law 2024 年 353.9% / 2025 年 252.3% 均为个人历史比赛纪录；J Law 本人承认市况配合、"好彩"占很大成分，且比赛环境允许杠杆与做空。这些数字不是可复制的收益率承诺。<br>
+<b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br>
+本页为本地单文件 HTML，图表库走 CDN（断网时图 1–4 不显示，文字与表格已完整兜底）；勾选状态保存在浏览器 localStorage；支持打印（打印时隐藏侧栏与按钮，保留勾选痕迹）。
+</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+
+/* ---- 图表：均在 DOM 末尾定义，若 ECharts 未加载则静默跳过（表格兜底） ---- */
+(function(){
+  if(typeof echarts==='undefined'){return;}
+  var ink='#22272B', ink2='#66727B', line='#E2E7EB', accent='#3B5A6A', soft='#EAF0F3', paper='#FFFFFF';
+  var base={ backgroundColor:'transparent', textStyle:{fontFamily:'-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif',color:ink2}, animationDuration:600 };
+
+  // 图1 四阶段示意曲线
+  var c1=echarts.init(document.getElementById('chartPhase'));
+  var phase=[[0,40],[6,42],[12,38],[18,44],[24,41],[30,48],[36,55],[42,52],[48,64],[54,72],[60,80],[66,88],[72,95],[78,100],[84,92],[90,96],[96,82],[102,70],[108,56],[114,44],[120,34]];
+  var marks={0:'①忽视',36:'突破→②上升',78:'③见顶',96:'④下跌'};
+  c1.setOption(Object.assign({},base,{
+    tooltip:{trigger:'axis',formatter:function(p){return 't'+p[0].data[0]+' · 指数位 '+p[0].data[1];}},
+    grid:{left:46,right:18,top:26,bottom:34},
+    xAxis:{type:'value',min:0,max:120,axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{show:false}},
+    yAxis:{type:'value',min:20,max:110,axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{lineStyle:{color:'#EDF0F3'}}},
+    series:[{
+      name:'股价',type:'line',data:phase,showSymbol:false,smooth:0.25,
+      lineStyle:{width:2.4,color:accent},
+      areaStyle:{color:soft,opacity:0.5},
+      markArea:{silent:true,itemStyle:{color:'rgba(59,90,106,0.05)'},data:[[{xAxis:0},{xAxis:24}],[{xAxis:30},{xAxis:78}],[{xAxis:78},{xAxis:96}],[{xAxis:96},{xAxis:120}]]},
+      markPoint:{symbol:'pin',symbolSize:38,label:{fontSize:9,color:'#fff'},itemStyle:{color:accent},data:[
+        {coord:[12,38],value:'1'},{coord:[54,72],value:'2'},{coord:[84,92],value:'3'},{coord:[108,56],value:'4'}
+      ]}
+    }]
+  }));
+
+  // 图2 趋势模板通过率
+  var c2=echarts.init(document.getElementById('chartBreadth'));
+  c2.setOption(Object.assign({},base,{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:48,right:18,top:22,bottom:34},
+    xAxis:{type:'category',data:['熊市底部','弱势反弹','震荡市','复苏初期','健康牛市'],axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10}},
+    yAxis:{type:'value',name:'通过率 %',nameTextStyle:{color:ink2,fontSize:10},axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{lineStyle:{color:'#EDF0F3'}}},
+    series:[{type:'bar',barWidth:'46%',data:[3,6,11,18,22],itemStyle:{color:accent,borderRadius:[3,3,0,0]},label:{show:true,position:'top',color:ink2,fontSize:10,formatter:'{c}%'}}]
+  }));
+
+  // 图3 VCP 收缩示意（收缩幅度递减 + 量能递减）
+  var c3=echarts.init(document.getElementById('chartVcp'));
+  c3.setOption(Object.assign({},base,{
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+    legend:{data:['价格','成交量'],top:0,textStyle:{color:ink2,fontSize:10}},
+    grid:{left:48,right:48,top:36,bottom:38},
+    xAxis:{type:'category',data:['起点','T1底','T1高','T2底','T2高','T3底','T3高','T4底','枢轴','突破'],axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:9,interval:0}},
+    yAxis:[
+      {type:'value',name:'价格',min:60,max:105,nameTextStyle:{color:ink2,fontSize:10},axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{lineStyle:{color:'#EDF0F3'}}},
+      {type:'value',name:'量',min:0,max:160,nameTextStyle:{color:ink2,fontSize:10},axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{show:false}}
+    ],
+    series:[
+      {name:'价格',type:'line',smooth:0.2,data:[100,70,88,78,91,84,93,90,94,101],showSymbol:true,symbolSize:5,lineStyle:{width:2.4,color:accent},itemStyle:{color:accent}},
+      {name:'成交量',type:'bar',yAxisIndex:1,barWidth:'36%',data:[120,145,90,70,60,42,38,28,25,155],itemStyle:{color:'#C9D6DE'}}
+    ]
+  }));
+
+  // 图4 仓位档位
+  var c4=echarts.init(document.getElementById('chartExposure'));
+  c4.setOption(Object.assign({},base,{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:76,right:20,top:20,bottom:30},
+    xAxis:{type:'value',name:'仓位 %',max:100,nameTextStyle:{color:ink2,fontSize:10},axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:10},splitLine:{lineStyle:{color:'#EDF0F3'}}},
+    yAxis:{type:'category',data:['下降趋势','混合信号','确认上升'],axisLine:{lineStyle:{color:line}},axisLabel:{color:ink2,fontSize:11}},
+    series:[{type:'bar',barWidth:'50%',data:[13,38,90],itemStyle:{color:accent,borderRadius:[0,3,3,0]},label:{show:true,position:'right',color:ink2,fontSize:10,formatter:function(p){var a=[12,25,100];return '区间 '+a[p.dataIndex]+'%（中值 '+p.value+'%）';}}}]
+  }));
+
+  window.addEventListener('resize',function(){c1.resize();c2.resize();c3.resize();c4.resize();});
+})();
+var KEY='miv_jlaw_checklist_v1';
+var boxes=[].slice.call(document.querySelectorAll('.chk input'));
+function save(){
+  var arr=boxes.map(function(b){return b.checked?1:0;});
+  try{localStorage.setItem(KEY,JSON.stringify(arr));}catch(e){}
+}
+function refresh(){
+  var done=0;
+  boxes.forEach(function(b){
+    b.parentElement.classList.toggle('done',b.checked);
+    if(b.checked){done++;}
+  });
+  var total=boxes.length;
+  document.getElementById('doneN').textContent=done;
+  document.getElementById('allN').textContent=total;
+  document.getElementById('barFill').style.width=(total?done/total*100:0)+'%';
+  document.getElementById('tip').textContent = done===0 ? '从上往下逐项勾选' : (done===total ? '全部完成 · 按清单执行' : '还差 '+(total-done)+' 项');
+}
+function load(){
+  try{
+    var arr=JSON.parse(localStorage.getItem(KEY)||'[]');
+    boxes.forEach(function(b,i){ if(i<arr.length){b.checked=!!arr[i];} });
+  }catch(e){}
+  refresh();
+}
+function resetAll(){
+  boxes.forEach(function(b){b.checked=false;});
+  save();refresh();
+}
+boxes.forEach(function(b){ b.addEventListener('change',function(){save();refresh();}); });
+
+function calc(){
+  var acct=parseFloat(document.getElementById('acct').value)||0;
+  var risk=parseFloat(document.getElementById('risk').value)||0;
+  var stop=parseFloat(document.getElementById('stop').value)||0;
+  var px=parseFloat(document.getElementById('px').value)||0;
+  var loss=acct*risk/100;
+  var pos=stop>0?acct*risk/stop:0;
+  var qty=px>0?Math.floor(pos*10000/px):0;
+  var ten=risk*10;
+  document.getElementById('oLoss').textContent=loss.toFixed(2)+'万';
+  document.getElementById('oPos').textContent=pos.toFixed(1)+'万';
+  document.getElementById('oQty').textContent=qty? (qty>=10000?(qty/10000).toFixed(2)+'万股':qty+'股') : '—';
+  document.getElementById('oTen').textContent=ten.toFixed(1)+'%';
+}
+['acct','risk','stop','px'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',calc);
+});
+
+initNav();
+initTop();
+load();
+calc();
+
+</script>
+</body>
+</html>
