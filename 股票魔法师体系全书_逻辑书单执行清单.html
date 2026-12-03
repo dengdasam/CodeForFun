@@ -238,7 +238,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <div class="row"><span>硬止损</span><b>7–8% / 5%</b></div>
 <div class="row"><span>盈亏比</span><b>3R / 4–5R</b></div>
 <div class="row"><span>延伸书单</span><b>11 本</b></div>
-<div class="row"><span>筹码结构</span><b>辅助层</b></div>
+<div class="row"><span>筹码结构</span><b>核心层 · 15 分</b></div>
 <div class="row"><span>赛事交易员</span><b>8 位</b></div>
 <div class="row"><span>风控防线</span><b>4 道</b></div>
 </div>
@@ -437,6 +437,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <tr><td><b>行业组</b></td><td>处于表现最好的约前 40% 行业组</td><td>I</td><td>个股约 37% 波动来自行业组、12% 来自板块</td></tr>
 <tr><td><b>VCP 收缩</b></td><td>≥2 次，典型 2–4 次（最多约 6 次）；幅度约逐次减半；量能逐次萎缩</td><td>I / II</td><td>供给枯竭、找枢轴点</td></tr>
 <tr><td><b>突破量能</b></td><td>≥ 50 日均量 +40–50%（理想 100%+）</td><td>I / II</td><td>机构买入确认</td></tr>
+<tr><td><b>筹码结构</b></td><td>获利比例（筑底 &lt;20% / 上升 50–80% / 派发 &gt;90%）；90% 成本区间集中度 &lt;20%；成本峰同步上移</td><td>本土化映射</td><td>供需可视化 · 15 分核心过滤（<b>非原著</b>）</td></tr>
 <tr><td><b>底部计数</b></td><td>第 1 底最高概率；第 2 底"甜蜜点"；第 3/4 底后降仓或回避</td><td>II</td><td>控制追高风险</td></tr>
 <tr><td><b>单笔风险 / 止损</b></td><td>1–2.5%；硬止损 7–8%（很多 3–5% 了结）</td><td>II</td><td>资本保全</td></tr>
 <tr><td><b>组合热度 / 持仓数</b></td><td>≤20–25%；4–6 只，上限 10 只</td><td>II</td><td>防止隐性总风险超标</td></tr>
@@ -588,6 +589,13 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 </div>
 </div>
 
+<div class="card" style="margin-top:10px"><div class="ct">筹码结构 <small>核心过滤维度 · 15 分</small></div>
+<label class="chk"><input type="checkbox"><span>获利比例处于阶段合理区间：筑底期 &lt;20% 或上升期 50–80%</span></label>
+<label class="chk"><input type="checkbox"><span>成本峰随价格上移，上方套牢峰已被突破消化</span></label>
+<label class="chk"><input type="checkbox"><span>90% 成本区间集中度 &lt;20%（经验值，跨软件不可比）</span></label>
+<label class="chk"><input type="checkbox"><span>S3 派发三条件<b>未同时成立</b>：获利盘 &gt;90% + 峰位停滞 + 连续 3 日量增价平 / 价跌</span></label>
+</div>
+
 <!-- 03 -->
 <div class="sec" id="sec14"><span class="num">14</span><h2>进场清单</h2><span class="tag">结构 + 触发</span></div>
 <div class="card">
@@ -600,6 +608,9 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <label class="chk"><input type="checkbox"><span>突破日量能 ≥ 50 日均量 <b>+40–50%</b>（理想 100%+）</span></label>
 <label class="chk"><input type="checkbox"><span>买点类型已确认：标准枢轴 / Low Cheat（止损 2–4%）/ BGU 跳空（<b>非</b>高位巨量跳空）</span></label>
 <label class="chk"><input type="checkbox"><span><b>先买后研</b>：强动能出现先轻仓介入，再查底层逻辑；逻辑过硬才加仓并拿住大波段</span></label>
+<div class="ct" style="margin-top:16px">筹码三门槛 <small>核心过滤 · 缺一不建仓</small></div>
+<label class="chk"><input type="checkbox"><span>突破日获利比例上穿 <b>70%</b>、成本峰同步上移、量 ≥ <b>1.5×</b> 均量（S2）</span></label>
+<label class="chk"><input type="checkbox"><span>末次压缩期价不破 50 日线（S1）；无 S3 派发三条件同时成立</span></label>
 </div>
 
 <!-- 04 -->
@@ -649,6 +660,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <tr><td><b>防守性</b></td><td>放量跌破 50 日线</td><td>清仓，不找理由</td></tr>
 <tr><td><b>时间止损</b></td><td>2–3 周无进展</td><td>离场换机会</td></tr>
 <tr><td><b>顶部信号</b></td><td>衰竭跳空 / 抛物线加速 / 偏离 200 日线 50–100%+</td><td>分批撤退；高位巨量跳空是卖出不是买入</td></tr>
+<tr><td><b>筹码派发</b></td><td>获利盘 &gt;90% + 成本峰上移停滞 + 连续 3–5 日量增价平 / 价跌</td><td>减仓预警；需价格跌破 21 EMA 确认后执行，不凭筹码单独卖</td></tr>
 <tr><td><b>停手信号</b></td><td>情绪失控或技术失效导致的回撤</td><td>立刻停止交易、关电脑、回去复盘；市场正常回调则保持理性</td></tr>
 </table>
 </div>
@@ -1015,69 +1027,69 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 
 
 <!-- ================= 22 筹码结构 ================= -->
-<div class="sec" id="sec22"><span class="num">22</span><h2>筹码结构：SEPA 的成本视角</h2><span class="tag">本土化辅助层</span></div>
+<div class="sec" id="sec22"><span class="num">22</span><h2>筹码结构：SEPA 的成本视角</h2><span class="tag">本土化核心过滤层</span></div>
 
-<div class="notice"><b>先定性质：</b>筹码分布（获利盘 / 套牢盘 / 平均成本 / 密集峰）是<b>国内行情软件的本土化工具</b>，<b>不是米勒维尼原著指标</b>，也不在 SEPA 趋势模板 8 条强制条件里。它在原著中对应的概念是 CANSLIM 的 <b>S（Supply and Demand，供需）</b>与"I（机构认同）"——筹码图只是把"当前价位上谁在赚钱、谁被套住"可视化，是一个<b>辅助确认层</b>。本章全部阈值均为经验值，任何一条都不能单独触发买卖，也不能替代止损。</div>
+<div class="notice"><b>本章定位：</b>筹码分布（获利盘 / 套牢盘 / 平均成本 / 密集峰）是国内行情软件的本土化工具，<b>不是米勒维尼原著指标</b>。本体系把它从"看图旁证"提升为<b>核心过滤维度</b>：进入 TWR 选股评分卡（<b>15 分</b>）、买点三门槛与派发否决。它对应 CANSLIM 的 <b>S（供需）</b>因子，让"谁在赚钱、谁被套住"变成可打分的判据。<b>性质不变：</b>所有阈值均为经验值、未经统计检验，跨软件不可直接比较；它<b>不参与仓位计算、不替代止损与熔断</b>。这是本土化改造，不是原著规则。</div>
 
-<div class="card"><div class="ct">22.1 四类读数与正确用法 <small>先看懂指标在算什么</small></div>
+<div class="card"><div class="ct">22.1 四类读数与评分构成 <small>15 分怎么打</small></div>
 <div class="table-wrap"><table>
-<thead><tr><th style="width:18%">读数</th><th style="width:24%">含义</th><th style="width:34%">在 SEPA 框架里怎么用</th><th>误用红线</th></tr></thead>
+<thead><tr><th style="width:18%">读数</th><th style="width:24%">含义</th><th style="width:34%">评分 / 门槛</th><th>误用红线</th></tr></thead>
 <tbody>
-<tr><td><b>获利比例</b><br>获利盘 %</td><td>当前价之下的持仓成本占比，软件按历史成交量与价格分布估算</td><td>低位 &lt;20% 且趋势模板通过 → 浮筹出清的旁证；&gt;80% 且放量滞涨 → 派发预警。<b>只作旁证</b></td><td>高获利盘在主升浪可持续数月，<b>不是单独卖出信号</b></td></tr>
-<tr><td><b>密集峰 / 套牢峰</b></td><td>成本分布里成交量集中的价位带：低位单峰密集、上方多峰压制</td><td>第一阶段看低位单峰是否形成；第二阶段看上方套牢峰是否被突破消化；第三阶段看是否出现高位双峰</td><td>峰位是算法估算，不是真实持仓明细；别把"主力控盘"当事实</td></tr>
-<tr><td><b>90% 成本区间 / 集中度</b></td><td>覆盖 90% 筹码的价格宽度；集中度 =（上限−下限）/（上限+下限），越小越集中</td><td>经验参照：&lt;10% 高度集中、10–20% 中度、&gt;30% 发散；与 VCP 末次压缩共振时参考价值最高</td><td>不同软件算法与参数不同，跨软件数值<b>不可直接比较</b></td></tr>
-<tr><td><b>换手与成本迁移</b></td><td>突破日换手率、上涨过程中成本峰是否同步上移</td><td>放量突破枢轴时成本峰同步上移 = 换手充分、供给被吸收；价涨而峰位停滞 = 上涨缺乏承接</td><td>T+1 下当日图仅参考收盘数据；次新股 / 长期停牌 / 大宗减持会严重失真</td></tr>
+<tr><td><b>获利比例</b><br>获利盘 %</td><td>当前价之下的持仓成本占比，软件按历史成交量与价格分布估算</td><td><b>5 分</b>：筑底期 &lt;20% 或上升期 50–80% 得满分；&gt;90% 且峰位停滞 → 派发否决项</td><td>高获利盘在主升浪可持续数月，<b>单一读数不构成卖出信号</b></td></tr>
+<tr><td><b>密集峰 / 套牢峰</b></td><td>成本分布里成交量集中的价位带：低位单峰密集、上方多峰压制</td><td><b>5 分</b>：成本峰随价格上移、上方套牢峰被突破消化得满分；峰位停滞得 0 分</td><td>峰位是算法估算，不是真实持仓明细；别把"主力控盘"当事实</td></tr>
+<tr><td><b>90% 成本区间 / 集中度</b></td><td>覆盖 90% 筹码的价格宽度；集中度 =（上限−下限）/（上限+下限）</td><td><b>3 分</b>：集中度 &lt;20% 得满分；10–20% 得一半；&gt;30% 得 0 分</td><td>不同软件算法与参数不同，跨软件数值<b>不可直接比较</b></td></tr>
+<tr><td><b>换手与成本迁移</b></td><td>突破日量能、上涨过程中成本峰是否同步上移</td><td><b>2 分</b>：突破日量 ≥1.5× 均量且成本峰同步上移得满分</td><td>T+1 下当日图仅参考收盘数据；次新股 / 长期停牌 / 大宗减持会严重失真</td></tr>
 </tbody></table></div>
-<div class="mini"><b>一句话：</b>筹码回答"当前价位上谁在赚钱、谁被套住"，SEPA 回答"该不该买、买多少、何时走"。前者是体检报告，不是处方。</div>
+<div class="mini"><b>数据失真怎么办：</b>次新股、长期停牌、除权未复权、大宗减持窗口等情形下，本维度<b>记 0 分而非硬否决</b>——避免让算法估算误杀一只在趋势与基本面都合格的股票。这是把它设为"核心维度"但保留人性余地的边界。</div>
 </div>
 
-<div class="card" style="margin-top:16px"><div class="ct">22.2 四阶段 × 筹码形态映射 <small>只做交叉验证，不做独立信号</small></div>
+<div class="card" style="margin-top:16px"><div class="ct">22.2 四阶段 × 筹码形态映射 <small>打分与门槛的对照表</small></div>
 <div class="table-wrap"><table>
 <thead><tr><th style="width:18%">生命周期</th><th style="width:30%">典型筹码形态</th><th style="width:30%">对应动作</th><th>边界</th></tr></thead>
 <tbody>
-<tr><td><b>① 筑底</b></td><td>低位单峰密集、获利盘偏低（经验上 &lt;20%）、上方套牢峰尚未消化</td><td>只入观察池；等趋势模板 8 条 + VCP 结构，<b>不因"筹码集中"提前买</b></td><td>低位密集可以横盘很久甚至破位，"密集"不等于"马上启动"</td></tr>
+<tr><td><b>① 筑底</b></td><td>低位单峰密集、获利盘偏低（经验上 &lt;20%）、上方套牢峰尚未消化</td><td>只入观察池并给筹码 5 分；<b>不因"筹码集中"提前买</b>，等趋势模板 8 条 + VCP</td><td>低位密集可以横盘很久甚至破位，"密集"不等于"马上启动"</td></tr>
 <tr><td><b>② 上升</b></td><td>成本峰随价格上移、获利盘中高位（经验 50–80%）、回踩不破平均成本线</td><td>配合枢轴放量突破执行买入；回踩缩量且成本峰上移则持有</td><td>仍以 5% 硬止损与枢轴规则为准，筹码不参与仓位计算</td></tr>
-<tr><td><b>③ 见顶</b></td><td>高位双峰 / 多峰发散、获利盘 &gt;85% 但价格滞涨、量增价平</td><td>启动进攻 / 防御卖出规则；筹码只提供"提前警觉"</td><td>必须等价格结构确认（跌破短均线 / 放量长阴），不看筹码直接卖</td></tr>
-<tr><td><b>④ 下跌</b></td><td>套牢峰层层压制、反弹到密集峰下沿即回落</td><td>不碰；趋势模板不过即自动排除</td><td>下跌中"获利盘低"不是吸筹信号，恰恰说明上方全是套牢盘</td></tr>
+<tr><td><b>③ 见顶</b></td><td>高位双峰 / 多峰发散、获利盘 &gt;85% 但价格滞涨、量增价平</td><td>触发派发否决：禁止新建仓；已持仓者启动进攻 / 防御卖出规则</td><td>卖出仍需价格确认（跌破 21 EMA / 放量长阴），不看筹码单独卖</td></tr>
+<tr><td><b>④ 下跌</b></td><td>套牢峰层层压制、反弹到密集峰下沿即回落</td><td>不碰；趋势模板不过即自动排除，筹码维度记 0 分</td><td>下跌中"获利盘低"不是吸筹信号，恰恰说明上方全是套牢盘</td></tr>
 </tbody></table></div>
 </div>
 
-<div class="card" style="margin-top:16px"><div class="ct">22.3 三个辅助确认信号 <small>必须挂在主信号之后</small></div>
+<div class="card" style="margin-top:16px"><div class="ct">22.3 三道核心门槛 <small>进入否决与评分的执行层</small></div>
 <div class="flow">
-<div class="node"><div class="k">S1 · 洗盘确认</div><div class="t">浮筹清洗但趋势未坏</div><div class="d">VCP 末次压缩期，获利盘从高位回落而价格不破 50 日线 → 浮筹在换手，结构仍未破坏。主信号仍是"幅度递减 + 量能萎缩"。</div></div>
+<div class="node"><div class="k">S1 · 洗盘门槛</div><div class="t">浮筹清洗但趋势未坏</div><div class="d">VCP 末次压缩期，获利盘从高位回落而价格不破 50 日线 → 筹码项给 5 分。若价已破 50 日线，本维度记 0 分，不再视为洗盘。</div></div>
 <div class="arrow">→</div>
-<div class="node"><div class="k">S2 · 突破验证</div><div class="t">供给被吸收</div><div class="d">放量突破枢轴当日，获利盘上穿 70% 且量能 ≥1.5× 均量 → 突破有效性的旁证。获利盘是<b>结果</b>，放量突破才是<b>原因</b>。</div></div>
+<div class="node"><div class="k">S2 · 突破门槛</div><div class="t">供给被吸收</div><div class="d">放量突破枢轴当日，获利盘上穿 <b>70%</b>、成本峰同步上移且量 ≥1.5× 均量 → 买点层确认。三者缺一不视为有效突破。</div></div>
 <div class="arrow">→</div>
-<div class="node"><div class="k">S3 · 派发预警</div><div class="t">减仓的提前量</div><div class="d">连续 3–5 日量增价平 / 价跌，获利盘 &gt;85% 且成本峰上移停滞 → 减仓警觉；是否执行仍以价格跌破短均线为准。</div></div>
+<div class="node"><div class="k">S3 · 派发否决</div><div class="t">禁止新建仓</div><div class="d">获利盘 <b>&gt;90%</b> + 成本峰上移停滞 + 连续 3 日量增价平 / 价跌，<b>三条件同时成立</b>才触发否决，避免单一估算误杀。</div></div>
 </div>
-<div class="mini"><b>优先级：</b>价格结构 &gt; 成交量 &gt; 趋势模板 &gt; 筹码。任何一条筹码信号与主信号冲突时，<b>一律以主信号为准</b>。</div>
+<div class="mini"><b>执行顺序：</b>趋势模板 / RS 硬否决 → 评分卡 100 分（含筹码 15 分）→ 买点三门槛 → 仓位公式 → 退出层。任何一条筹码门槛与价格结构冲突时，<b>以价格结构为准</b>；但 S3 派发否决独立生效，不因形态漂亮而豁免。</div>
 </div>
 
 <div class="card" style="margin-top:16px"><div class="ct">22.4 使用清单 <small>下单前逐项勾选</small></div>
-<label class="chk"><input type="checkbox"><span>先过趋势模板 8 条与 VCP 结构，<b>再</b>打开筹码图；顺序反了就是本末倒置</span></label>
+<label class="chk"><input type="checkbox"><span><b>评分卡已给筹码维度打分</b>（满分 15），并在日志里记录获利比例、90% 成本区间、峰位方向三项读数</span></label>
 <label class="chk"><input type="checkbox"><span>全程使用同一软件、同一复权口径（建议前复权），除权日前后筹码数据不连续</span></label>
-<label class="chk"><input type="checkbox"><span>明确记录获利比例、90% 成本区间、峰位方向三项读数，但不把它们写进买入理由</span></label>
-<label class="chk"><input type="checkbox"><span>检查是否存在次新股、长期停牌、大宗减持、融券等失真因素；有则本层直接作废</span></label>
-<label class="chk"><input type="checkbox"><span>确认筹码信号没有覆盖止损与仓位公式：<b>仓位仍按 0.5% 风险预算反推</b></span></label>
+<label class="chk"><input type="checkbox"><span>已检查 S1 洗盘 / S2 突破 / S3 派发三门槛，其中 <b>S3 三条件未同时成立</b></span></label>
+<label class="chk"><input type="checkbox"><span>次新股 / 停牌 / 大宗减持等失真因素已排查；有则本维度记 0 分，不硬否决整只股票</span></label>
+<label class="chk"><input type="checkbox"><span>确认筹码没有越权：<b>仓位仍按 0.5% 风险预算反推，止损仍写在下单前</b></span></label>
 </div>
 
-<div class="card" style="margin-top:16px"><div class="ct">22.5 程序化衔接：为什么不建议做硬过滤 <small>与现有选股脚本的关系</small></div>
-<div class="why">本地 <code>a_share_one_click.py</code> 与 <code>a_share_trend_screen.py</code> 只抓行情与财务，<b>不含筹码数据</b>。公开免费接口没有可靠的逐笔成本分布，筹码图是软件基于成交量与价格的<b>算法估算</b>（三角分布 / 衰减模型，各家参数不同），并非真实账户持仓。若强行程序化：① 需要 Level-2 逐笔或专用数据接口；② 阈值跨软件不可迁移；③ 估算误差在次新与除权股上最大，恰好是强势股最集中的区域。<b>结论：筹码留在人工复核层，不进入脚本硬过滤。</b></div>
+<div class="card" style="margin-top:16px"><div class="ct">22.5 程序化衔接：人工填分，不进脚本硬过滤 <small>与现有选股脚本的关系</small></div>
+<div class="why">本地 <code>a_share_one_click.py</code> 与 <code>a_share_trend_screen.py</code> 只抓行情与财务，<b>不含筹码数据</b>。公开免费接口没有可靠的逐笔成本分布，筹码图是软件基于成交量与价格的<b>算法估算</b>（三角分布 / 衰减模型，各家参数不同），并非真实账户持仓。因此本维度由<b>人工在行情软件判读后填入评分卡的 15 分</b>，脚本输出的 85 分是"未含筹码"的中间分：<code>总分 = 脚本分 + 人工筹码分</code>，上限 100。若强行程序化，需要 Level-2 逐笔或专用数据接口，且阈值跨软件不可迁移，不建议。</div>
 </div>
 
-<details style="margin-top:14px"><summary>反面声音：筹码分析最容易被误用的五个地方</summary>
+<details style="margin-top:14px"><summary>反面声音：升格为核心维度后，最需要警惕的五件事</summary>
 <ul>
 <li><b>把估算当事实</b>：筹码分布是按成交量与价格反推的统计模型，不是券商后台的真实持仓明细。"主力筹码锁定良好"无法证伪，不能作为持仓理由。</li>
-<li><b>高获利盘 = 见顶</b>：强势主升浪中获利盘长期维持在 85–95% 是常态；单凭这一读数卖出会系统性错过大段行情。</li>
-<li><b>低位密集 = 马上启动</b>：横盘数月甚至破位的例子很多；"密集"只说明成本趋同，不说明需求已经出现。</li>
-<li><b>跨软件比数值</b>：不同软件的分布算法、衰减系数、复权处理不同，同一只股票的获利比例可能相差十几个百分点，阈值不可照搬。</li>
+<li><b>高获利盘 = 见顶</b>：强势主升浪中获利盘长期维持 85–95% 是常态。正因如此 S3 设为<b>三条件同时成立</b>才否决，单一读数不得触发。</li>
+<li><b>低位密集 = 马上启动</b>：横盘数月甚至破位的例子很多；"密集"只说明成本趋同，不说明需求已经出现，仍须等 VCP 与枢轴。</li>
+<li><b>跨软件比数值</b>：不同软件的分布算法、衰减系数、复权处理不同，同一只股票获利比例可能相差十几个百分点，阈值不可照搬。</li>
 <li><b>用筹码替代止损</b>：筹码图在跳空、涨跌停与除权日会滞后或重置；T+1 下当日买入无法当日纠偏。止损永远来自价格与你写下的风险预算。</li>
 </ul>
 </details>
 
-<div class="callout" style="margin-top:14px"><b>责任边界说明：</b>本章为把国内行情软件的筹码工具映射到 SEPA 供需框架的<b>本土化整合</b>，<b>不是米勒维尼或任何原著交易员的原生规则</b>。所有数值（20% / 50–80% / 85% / 70% / 10–20% / 1.5× 均量）均为经验参照，未经统计检验，也不构成收益保证。筹码层不进入选股硬过滤、不参与仓位计算、不替代止损与熔断。</div>
+<div class="callout" style="margin-top:14px"><b>责任边界说明：</b>本章为把国内行情软件的筹码工具映射到 SEPA 供需框架的<b>本土化整合</b>，<b>不是米勒维尼或任何原著交易员的原生规则</b>。所有数值（20% / 50–80% / 85% / 90% / 70% / 20% / 1.5× 均量 / 15 分）均为经验参照，未经统计检验，也不构成收益保证。本维度<b>已升格为选股评分卡 15 分、买点三门槛与 S3 派发否决</b>，但仍<b>不参与仓位计算、不替代止损与熔断</b>。</div>
 
-<div class="callout" style="margin-top:10px"><b>本章结论：</b>筹码图的唯一价值，是给"供需"两个字一张可视化的体检单。它能让你在枢轴突破时多一分把握、在滞涨时早一点警觉，但<b>永远不能替你下单，也不能替你止损</b>。顺序记住一句话：先看趋势与结构，再看量能，最后才看筹码。</div>
+<div class="callout" style="margin-top:10px"><b>本章结论：</b>筹码图现在不只是体检单，而是评分卡里实打实的 15 分和买点上的三道门槛——它让你在枢轴突破时多一分证据、在派发时多一条否决线。但请记住它的边界：<b>它能否决一笔交易，却不能替你决定买多少，更不能替你止损。</b>先看趋势与硬否决，再打分（含筹码），最后看量能与枢轴——顺序不能乱。</div>
 
 <!-- ================= 23 结论 ================= -->
 <div class="sec" id="sec23"><span class="num">23</span><h2>结论与批判性提醒</h2><span class="tag">结论置底</span></div>
@@ -1105,7 +1117,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 
 
 <div class="foot">
-<b>来源与口径</b>：Mark Minervini《股票魔法师》I / II（电子工业出版社中译本）、第三册中文版存在《趋势交易圆桌访谈》(2021) 与《股市赢家路线图》两种说法，另有《股票魔法师 IV：赢家法则》(2022, ISBN 9787121437229)；延伸书单版本信息含欧奈尔《笑傲股市》(机械工业出版社 2018 第 4 版典藏版, ISBN 9787111597667) 等，均以实体书版权页为准。方法论整理参考 OneTrend Trading Library、MarketSmith HK 趋势模型说明、ProfitVision Lab 的 CANSLIM×SEPA 与 VCP 解析、OP 投资理财学院体系对照、腾讯新闻与雪球的经典书评。J Law 的方法论与业绩数据来自星岛头条 2026-11-15、三立新闻、微信公众号 Words of Rizdom 访谈整理、Yahoo 新闻、明报财经 2026-04-06、信报月刊，均为媒体报道非一手著作，细节需核实原文。第 19 章赛事交易员资料来自 WCTC 官方档案（2026-11-29 读取）、Business Wire 2026-02-02 公告（Martin Luk）、Unger Academy 方法论页与七禾网访谈、Complete Trader's Edge 与 trading-tournaments.com（Schwartz 三种冲突口径）、腾讯新闻 2026-03-30 访谈（Valentini）、维基条目与华盛通 / 财富号报道（Zanger），来源层级不一，已在正文逐条标注。第 21 章风险控制中的四道防线、五条硬红线、注意事项、下单签字条为全书的体系化整合；第 22 章筹码结构为国内行情软件工具向 SEPA 供需框架的本土化映射，非原著指标，阈值均为经验值。其中熔断层级已逐条标注"原生 / 整合"性质，整合部分不是任何交易员的原始规则。所有数字均为书中或整理资料中的经验阈值，非实时行情，不同版本存在细微口径差异。<br>
+<b>来源与口径</b>：Mark Minervini《股票魔法师》I / II（电子工业出版社中译本）、第三册中文版存在《趋势交易圆桌访谈》(2021) 与《股市赢家路线图》两种说法，另有《股票魔法师 IV：赢家法则》(2022, ISBN 9787121437229)；延伸书单版本信息含欧奈尔《笑傲股市》(机械工业出版社 2018 第 4 版典藏版, ISBN 9787111597667) 等，均以实体书版权页为准。方法论整理参考 OneTrend Trading Library、MarketSmith HK 趋势模型说明、ProfitVision Lab 的 CANSLIM×SEPA 与 VCP 解析、OP 投资理财学院体系对照、腾讯新闻与雪球的经典书评。J Law 的方法论与业绩数据来自星岛头条 2026-11-15、三立新闻、微信公众号 Words of Rizdom 访谈整理、Yahoo 新闻、明报财经 2026-04-06、信报月刊，均为媒体报道非一手著作，细节需核实原文。第 19 章赛事交易员资料来自 WCTC 官方档案（2026-11-29 读取）、Business Wire 2026-02-02 公告（Martin Luk）、Unger Academy 方法论页与七禾网访谈、Complete Trader's Edge 与 trading-tournaments.com（Schwartz 三种冲突口径）、腾讯新闻 2026-03-30 访谈（Valentini）、维基条目与华盛通 / 财富号报道（Zanger），来源层级不一，已在正文逐条标注。第 21 章风险控制中的四道防线、五条硬红线、注意事项、下单签字条为全书的体系化整合；第 22 章筹码结构为国内行情软件工具向 SEPA 供需框架的本土化映射，非原著指标，阈值均为经验值；第 22 章已升格为选股评分卡 15 分、买点三门槛与 S3 派发否决，仍不参与仓位计算、不替代止损。其中熔断层级已逐条标注"原生 / 整合"性质，整合部分不是任何交易员的原始规则。所有数字均为书中或整理资料中的经验阈值，非实时行情，不同版本存在细微口径差异。<br>
 <b>业绩口径提醒</b>：米勒维尼 1997 年 USIC 155%、J Law 2024 年 353.9% / 2025 年 252.3% 均为个人历史比赛纪录；J Law 本人承认市况配合、"好彩"占很大成分，且比赛环境允许杠杆与做空。这些数字不是可复制的收益率承诺。<br>
 <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br>
 本页为本地单文件 HTML，图表库走 CDN（断网时图 1–5 不显示，文字与表格已完整兜底）；勾选状态保存在浏览器 localStorage；支持打印（打印时隐藏侧栏与按钮，保留勾选痕迹）。
