@@ -225,7 +225,8 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <a href="#sec19"><span>19</span>赛事交易员策略</a>
 <a href="#sec20"><span>20</span>落地操作手册</a>
 <a href="#sec21"><span>21</span>风险控制说明</a>
-<a href="#sec22"><span>22</span>结论与批判</a>
+<a href="#sec22"><span>22</span>筹码结构</a>
+<a href="#sec23"><span>23</span>结论与批判</a>
 </nav>
 <div class="side-rule"></div>
 <div class="side-block">
@@ -237,6 +238,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <div class="row"><span>硬止损</span><b>7–8% / 5%</b></div>
 <div class="row"><span>盈亏比</span><b>3R / 4–5R</b></div>
 <div class="row"><span>延伸书单</span><b>11 本</b></div>
+<div class="row"><span>筹码结构</span><b>辅助层</b></div>
 <div class="row"><span>赛事交易员</span><b>8 位</b></div>
 <div class="row"><span>风控防线</span><b>4 道</b></div>
 </div>
@@ -247,9 +249,9 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <main class="content">
 
 <header class="masthead">
-<div class="eyebrow">读书笔记 · 交易体系拆解 · 可勾选执行清单 · 赛事交易员方法论 · 落地手册 · 风险控制</div>
+<div class="eyebrow">读书笔记 · 交易体系拆解 · 可勾选执行清单 · 赛事交易员方法论 · 落地手册 · 风险控制 · 筹码结构</div>
 <h1>股票魔法师体系全书：逻辑主线 · 延伸书单 · 交易执行清单 · 赛事方法论 · 落地与风控</h1>
-<p class="meta">2026-12-01 &nbsp;·&nbsp; 2026-12-03 增补 &nbsp;·&nbsp; 米勒维尼 I / II / III + 11 本延伸书单 + J Law 组合执行 + USIC / WCTC 八位交易员 + 落地操作手册 + 风险控制 &nbsp;·&nbsp; 方法论与下单流程</p>
+<p class="meta">2026-12-01 &nbsp;·&nbsp; 2026-12-03 增补 &nbsp;·&nbsp; 米勒维尼 I / II / III + 11 本延伸书单 + J Law 组合执行 + USIC / WCTC 八位交易员 + 落地操作手册 + 风险控制 + 筹码结构 &nbsp;·&nbsp; 方法论与下单流程</p>
 </header>
 
 <div class="notice"><b>一句话总括：</b>在市场顺风时，用趋势模板从第二阶段上升趋势中筛出"基本面加速 + 机构增持 + 行业领先"的少数强势股，等它们在 VCP 枢轴点放量突破时以小止损介入，靠少数大涨股的 3:1 以上盈亏比驱动复利——这是第一册的方法论、第二册的执行算术、第三册的纪律共识。<br><b>版本提示（存在冲突，以实体书版权页为准）：</b>中文"第三册"至少有两种流通版本——①《趋势交易圆桌访谈》（四位交易员访谈录，2021）；②《股市赢家路线图》。米勒维尼体系真正的"第三支柱"是英文版《Mindset Secrets for Winning》(2019)，另有中文《股票魔法师 IV：赢家法则》(2022)。本次核查的不同资料对中文册次编号说法不一致，已在第 08 节并列辨析，不强行统一。</div>
@@ -1012,8 +1014,73 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 <div class="callout" style="margin-top:10px"><b>本章结论：</b>风控的本质不是预测风险，而是<b>限定单次损失</b>。四道防线是串联的——任何一道被绕过，剩下三道都会失效。所以最该防的不是行情，而是自己"这次不一样"的念头。</div>
 
 
-<!-- ================= 22 结论 ================= -->
-<div class="sec" id="sec22"><span class="num">22</span><h2>结论与批判性提醒</h2><span class="tag">结论置底</span></div>
+<!-- ================= 22 筹码结构 ================= -->
+<div class="sec" id="sec22"><span class="num">22</span><h2>筹码结构：SEPA 的成本视角</h2><span class="tag">本土化辅助层</span></div>
+
+<div class="notice"><b>先定性质：</b>筹码分布（获利盘 / 套牢盘 / 平均成本 / 密集峰）是<b>国内行情软件的本土化工具</b>，<b>不是米勒维尼原著指标</b>，也不在 SEPA 趋势模板 8 条强制条件里。它在原著中对应的概念是 CANSLIM 的 <b>S（Supply and Demand，供需）</b>与"I（机构认同）"——筹码图只是把"当前价位上谁在赚钱、谁被套住"可视化，是一个<b>辅助确认层</b>。本章全部阈值均为经验值，任何一条都不能单独触发买卖，也不能替代止损。</div>
+
+<div class="card"><div class="ct">22.1 四类读数与正确用法 <small>先看懂指标在算什么</small></div>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:18%">读数</th><th style="width:24%">含义</th><th style="width:34%">在 SEPA 框架里怎么用</th><th>误用红线</th></tr></thead>
+<tbody>
+<tr><td><b>获利比例</b><br>获利盘 %</td><td>当前价之下的持仓成本占比，软件按历史成交量与价格分布估算</td><td>低位 &lt;20% 且趋势模板通过 → 浮筹出清的旁证；&gt;80% 且放量滞涨 → 派发预警。<b>只作旁证</b></td><td>高获利盘在主升浪可持续数月，<b>不是单独卖出信号</b></td></tr>
+<tr><td><b>密集峰 / 套牢峰</b></td><td>成本分布里成交量集中的价位带：低位单峰密集、上方多峰压制</td><td>第一阶段看低位单峰是否形成；第二阶段看上方套牢峰是否被突破消化；第三阶段看是否出现高位双峰</td><td>峰位是算法估算，不是真实持仓明细；别把"主力控盘"当事实</td></tr>
+<tr><td><b>90% 成本区间 / 集中度</b></td><td>覆盖 90% 筹码的价格宽度；集中度 =（上限−下限）/（上限+下限），越小越集中</td><td>经验参照：&lt;10% 高度集中、10–20% 中度、&gt;30% 发散；与 VCP 末次压缩共振时参考价值最高</td><td>不同软件算法与参数不同，跨软件数值<b>不可直接比较</b></td></tr>
+<tr><td><b>换手与成本迁移</b></td><td>突破日换手率、上涨过程中成本峰是否同步上移</td><td>放量突破枢轴时成本峰同步上移 = 换手充分、供给被吸收；价涨而峰位停滞 = 上涨缺乏承接</td><td>T+1 下当日图仅参考收盘数据；次新股 / 长期停牌 / 大宗减持会严重失真</td></tr>
+</tbody></table></div>
+<div class="mini"><b>一句话：</b>筹码回答"当前价位上谁在赚钱、谁被套住"，SEPA 回答"该不该买、买多少、何时走"。前者是体检报告，不是处方。</div>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="ct">22.2 四阶段 × 筹码形态映射 <small>只做交叉验证，不做独立信号</small></div>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:18%">生命周期</th><th style="width:30%">典型筹码形态</th><th style="width:30%">对应动作</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td><b>① 筑底</b></td><td>低位单峰密集、获利盘偏低（经验上 &lt;20%）、上方套牢峰尚未消化</td><td>只入观察池；等趋势模板 8 条 + VCP 结构，<b>不因"筹码集中"提前买</b></td><td>低位密集可以横盘很久甚至破位，"密集"不等于"马上启动"</td></tr>
+<tr><td><b>② 上升</b></td><td>成本峰随价格上移、获利盘中高位（经验 50–80%）、回踩不破平均成本线</td><td>配合枢轴放量突破执行买入；回踩缩量且成本峰上移则持有</td><td>仍以 5% 硬止损与枢轴规则为准，筹码不参与仓位计算</td></tr>
+<tr><td><b>③ 见顶</b></td><td>高位双峰 / 多峰发散、获利盘 &gt;85% 但价格滞涨、量增价平</td><td>启动进攻 / 防御卖出规则；筹码只提供"提前警觉"</td><td>必须等价格结构确认（跌破短均线 / 放量长阴），不看筹码直接卖</td></tr>
+<tr><td><b>④ 下跌</b></td><td>套牢峰层层压制、反弹到密集峰下沿即回落</td><td>不碰；趋势模板不过即自动排除</td><td>下跌中"获利盘低"不是吸筹信号，恰恰说明上方全是套牢盘</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="ct">22.3 三个辅助确认信号 <small>必须挂在主信号之后</small></div>
+<div class="flow">
+<div class="node"><div class="k">S1 · 洗盘确认</div><div class="t">浮筹清洗但趋势未坏</div><div class="d">VCP 末次压缩期，获利盘从高位回落而价格不破 50 日线 → 浮筹在换手，结构仍未破坏。主信号仍是"幅度递减 + 量能萎缩"。</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">S2 · 突破验证</div><div class="t">供给被吸收</div><div class="d">放量突破枢轴当日，获利盘上穿 70% 且量能 ≥1.5× 均量 → 突破有效性的旁证。获利盘是<b>结果</b>，放量突破才是<b>原因</b>。</div></div>
+<div class="arrow">→</div>
+<div class="node"><div class="k">S3 · 派发预警</div><div class="t">减仓的提前量</div><div class="d">连续 3–5 日量增价平 / 价跌，获利盘 &gt;85% 且成本峰上移停滞 → 减仓警觉；是否执行仍以价格跌破短均线为准。</div></div>
+</div>
+<div class="mini"><b>优先级：</b>价格结构 &gt; 成交量 &gt; 趋势模板 &gt; 筹码。任何一条筹码信号与主信号冲突时，<b>一律以主信号为准</b>。</div>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="ct">22.4 使用清单 <small>下单前逐项勾选</small></div>
+<label class="chk"><input type="checkbox"><span>先过趋势模板 8 条与 VCP 结构，<b>再</b>打开筹码图；顺序反了就是本末倒置</span></label>
+<label class="chk"><input type="checkbox"><span>全程使用同一软件、同一复权口径（建议前复权），除权日前后筹码数据不连续</span></label>
+<label class="chk"><input type="checkbox"><span>明确记录获利比例、90% 成本区间、峰位方向三项读数，但不把它们写进买入理由</span></label>
+<label class="chk"><input type="checkbox"><span>检查是否存在次新股、长期停牌、大宗减持、融券等失真因素；有则本层直接作废</span></label>
+<label class="chk"><input type="checkbox"><span>确认筹码信号没有覆盖止损与仓位公式：<b>仓位仍按 0.5% 风险预算反推</b></span></label>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="ct">22.5 程序化衔接：为什么不建议做硬过滤 <small>与现有选股脚本的关系</small></div>
+<div class="why">本地 <code>a_share_one_click.py</code> 与 <code>a_share_trend_screen.py</code> 只抓行情与财务，<b>不含筹码数据</b>。公开免费接口没有可靠的逐笔成本分布，筹码图是软件基于成交量与价格的<b>算法估算</b>（三角分布 / 衰减模型，各家参数不同），并非真实账户持仓。若强行程序化：① 需要 Level-2 逐笔或专用数据接口；② 阈值跨软件不可迁移；③ 估算误差在次新与除权股上最大，恰好是强势股最集中的区域。<b>结论：筹码留在人工复核层，不进入脚本硬过滤。</b></div>
+</div>
+
+<details style="margin-top:14px"><summary>反面声音：筹码分析最容易被误用的五个地方</summary>
+<ul>
+<li><b>把估算当事实</b>：筹码分布是按成交量与价格反推的统计模型，不是券商后台的真实持仓明细。"主力筹码锁定良好"无法证伪，不能作为持仓理由。</li>
+<li><b>高获利盘 = 见顶</b>：强势主升浪中获利盘长期维持在 85–95% 是常态；单凭这一读数卖出会系统性错过大段行情。</li>
+<li><b>低位密集 = 马上启动</b>：横盘数月甚至破位的例子很多；"密集"只说明成本趋同，不说明需求已经出现。</li>
+<li><b>跨软件比数值</b>：不同软件的分布算法、衰减系数、复权处理不同，同一只股票的获利比例可能相差十几个百分点，阈值不可照搬。</li>
+<li><b>用筹码替代止损</b>：筹码图在跳空、涨跌停与除权日会滞后或重置；T+1 下当日买入无法当日纠偏。止损永远来自价格与你写下的风险预算。</li>
+</ul>
+</details>
+
+<div class="callout" style="margin-top:14px"><b>责任边界说明：</b>本章为把国内行情软件的筹码工具映射到 SEPA 供需框架的<b>本土化整合</b>，<b>不是米勒维尼或任何原著交易员的原生规则</b>。所有数值（20% / 50–80% / 85% / 70% / 10–20% / 1.5× 均量）均为经验参照，未经统计检验，也不构成收益保证。筹码层不进入选股硬过滤、不参与仓位计算、不替代止损与熔断。</div>
+
+<div class="callout" style="margin-top:10px"><b>本章结论：</b>筹码图的唯一价值，是给"供需"两个字一张可视化的体检单。它能让你在枢轴突破时多一分把握、在滞涨时早一点警觉，但<b>永远不能替你下单，也不能替你止损</b>。顺序记住一句话：先看趋势与结构，再看量能，最后才看筹码。</div>
+
+<!-- ================= 23 结论 ================= -->
+<div class="sec" id="sec23"><span class="num">23</span><h2>结论与批判性提醒</h2><span class="tag">结论置底</span></div>
 
 <div class="item picked"><h3><span class="idx">✓</span>体系的三层递进</h3>
 <div class="why"><b>第一层（筛）</b>：趋势模板 + 基本面加速度 + 行业领先，把全市场压缩成小名单；<b>第二层（等）</b>：VCP 收缩到枢轴点，量能枯竭后放量突破；<b>第三层（管）</b>：仓位公式锁死单笔风险，进攻/防御卖出规则管理盈亏比，复盘例程保证执行一致。三册恰好对应这三层，缺一层系统就会失效。<b>延伸书单的价值</b>：欧奈尔补齐"选股标准"的源头，道格拉斯补齐"执行心理"的缺口，斯泰恩作为对照组揭示这套体系的集中度边界——读完 14 本（3 册 + 11 本）你会清楚知道这套方法<b>能做什么、不能做什么</b>。</div>
@@ -1038,7 +1105,7 @@ button:hover{border-color:var(--accent);color:var(--accent);background:var(--acc
 
 
 <div class="foot">
-<b>来源与口径</b>：Mark Minervini《股票魔法师》I / II（电子工业出版社中译本）、第三册中文版存在《趋势交易圆桌访谈》(2021) 与《股市赢家路线图》两种说法，另有《股票魔法师 IV：赢家法则》(2022, ISBN 9787121437229)；延伸书单版本信息含欧奈尔《笑傲股市》(机械工业出版社 2018 第 4 版典藏版, ISBN 9787111597667) 等，均以实体书版权页为准。方法论整理参考 OneTrend Trading Library、MarketSmith HK 趋势模型说明、ProfitVision Lab 的 CANSLIM×SEPA 与 VCP 解析、OP 投资理财学院体系对照、腾讯新闻与雪球的经典书评。J Law 的方法论与业绩数据来自星岛头条 2026-11-15、三立新闻、微信公众号 Words of Rizdom 访谈整理、Yahoo 新闻、明报财经 2026-04-06、信报月刊，均为媒体报道非一手著作，细节需核实原文。第 19 章赛事交易员资料来自 WCTC 官方档案（2026-11-29 读取）、Business Wire 2026-02-02 公告（Martin Luk）、Unger Academy 方法论页与七禾网访谈、Complete Trader's Edge 与 trading-tournaments.com（Schwartz 三种冲突口径）、腾讯新闻 2026-03-30 访谈（Valentini）、维基条目与华盛通 / 财富号报道（Zanger），来源层级不一，已在正文逐条标注。第 21 章风险控制中的四道防线、五条硬红线、注意事项、下单签字条为全书的体系化整合，其中熔断层级已逐条标注"原生 / 整合"性质，整合部分不是任何交易员的原始规则。所有数字均为书中或整理资料中的经验阈值，非实时行情，不同版本存在细微口径差异。<br>
+<b>来源与口径</b>：Mark Minervini《股票魔法师》I / II（电子工业出版社中译本）、第三册中文版存在《趋势交易圆桌访谈》(2021) 与《股市赢家路线图》两种说法，另有《股票魔法师 IV：赢家法则》(2022, ISBN 9787121437229)；延伸书单版本信息含欧奈尔《笑傲股市》(机械工业出版社 2018 第 4 版典藏版, ISBN 9787111597667) 等，均以实体书版权页为准。方法论整理参考 OneTrend Trading Library、MarketSmith HK 趋势模型说明、ProfitVision Lab 的 CANSLIM×SEPA 与 VCP 解析、OP 投资理财学院体系对照、腾讯新闻与雪球的经典书评。J Law 的方法论与业绩数据来自星岛头条 2026-11-15、三立新闻、微信公众号 Words of Rizdom 访谈整理、Yahoo 新闻、明报财经 2026-04-06、信报月刊，均为媒体报道非一手著作，细节需核实原文。第 19 章赛事交易员资料来自 WCTC 官方档案（2026-11-29 读取）、Business Wire 2026-02-02 公告（Martin Luk）、Unger Academy 方法论页与七禾网访谈、Complete Trader's Edge 与 trading-tournaments.com（Schwartz 三种冲突口径）、腾讯新闻 2026-03-30 访谈（Valentini）、维基条目与华盛通 / 财富号报道（Zanger），来源层级不一，已在正文逐条标注。第 21 章风险控制中的四道防线、五条硬红线、注意事项、下单签字条为全书的体系化整合；第 22 章筹码结构为国内行情软件工具向 SEPA 供需框架的本土化映射，非原著指标，阈值均为经验值。其中熔断层级已逐条标注"原生 / 整合"性质，整合部分不是任何交易员的原始规则。所有数字均为书中或整理资料中的经验阈值，非实时行情，不同版本存在细微口径差异。<br>
 <b>业绩口径提醒</b>：米勒维尼 1997 年 USIC 155%、J Law 2024 年 353.9% / 2025 年 252.3% 均为个人历史比赛纪录；J Law 本人承认市况配合、"好彩"占很大成分，且比赛环境允许杠杆与做空。这些数字不是可复制的收益率承诺。<br>
 <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br>
 本页为本地单文件 HTML，图表库走 CDN（断网时图 1–5 不显示，文字与表格已完整兜底）；勾选状态保存在浏览器 localStorage；支持打印（打印时隐藏侧栏与按钮，保留勾选痕迹）。
