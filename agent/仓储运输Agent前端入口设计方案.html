@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 作为 WMS/TMS 前端入口 · 界面设计方案 v2.0（通用业务版）</title>
+<!--
+  Agent 前端入口设计方案 v2.0 · 市场通用 WMS/TMS 业务版
+  外壳：双栏文档站主题（用户指定模板，CSS 主体与末尾 JS 保持不动）
+  10 张界面概念稿：纯 CSS 渲染，冷调低饱和单主色，无渐变无阴影无彩色分级色块
+  v2.0 相对 v1.1：去行业特化，主绳改为端到端履约链，能力边界改为按域分级
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2);margin:14px 0}
+.callout b{color:var(--accent)}
+.para{font-size:12.5px;color:var(--ink2);margin:0 0 14px;line-height:1.8}
+.para b{color:var(--ink);font-weight:600}
+.sub{font-size:12px;color:var(--ink3);margin:0 0 12px}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+/* ===== 方案专用：信息架构示意 ===== */
+.ia{display:grid;grid-template-columns:158px minmax(0,1fr) 178px;gap:8px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.ia>div{border:1px solid var(--accent-line);border-radius:5px;padding:12px 11px;background:var(--accent-soft)}
+.ia .k{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.ia .d{font-size:11px;color:var(--ink2);line-height:1.65}
+.ia .wide{background:var(--paper)}
+.ia .wide .k{color:var(--ink)}
+@media (max-width:900px){.ia{grid-template-columns:1fr}}
+
+/* ===== 方案专用：概念稿通用 ===== */
+.shot-wrap{margin-bottom:22px}
+.shot-cap{display:flex;align-items:baseline;gap:9px;margin:0 0 8px;flex-wrap:wrap}
+.shot-cap .no{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600}
+.shot-cap b{font-size:13.5px;font-weight:600}
+.shot-cap .tagx{font-size:10.5px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.shot{border:1px solid var(--line);border-radius:6px;background:var(--paper);overflow-x:auto}
+.shot-note{font-size:11.5px;color:var(--ink2);margin:8px 0 0;line-height:1.75}
+.shot-note b{color:var(--ink);font-weight:600}
+
+.m-top{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 12px;border-bottom:1px solid var(--line);background:#F7F9FA;font-size:10px;color:var(--ink2);white-space:nowrap}
+.m-top .lg{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--accent)}
+.m-top .sq{width:11px;height:11px;border-radius:3px;background:var(--accent);display:inline-block}
+.m-pc{display:grid;grid-template-columns:148px minmax(0,1fr) 182px;min-width:730px}
+.m-col{border-right:1px solid var(--line2);padding:10px 11px;font-size:10px;line-height:1.55;color:var(--ink2)}
+.m-col:last-child{border-right:none}
+.m-h{font-size:9.5px;font-weight:600;letter-spacing:.07em;color:var(--ink3);margin:0 0 8px}
+.m-task{padding:6px 7px;border:1px solid var(--line2);border-radius:4px;margin-bottom:5px;font-size:9.5px;color:var(--ink2)}
+.m-task.on{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.m-task b{display:block;font-weight:600;color:var(--ink);font-size:10px}
+.m-task.on b{color:var(--accent)}
+.m-msg{margin-bottom:8px;font-size:10px;line-height:1.6}
+.m-usr{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:5px;padding:7px 9px;color:var(--ink)}
+.m-agt{color:var(--ink2)}
+.m-agt .who{font-size:9px;font-weight:600;color:var(--accent);letter-spacing:.05em;margin-bottom:3px}
+.m-card{border:1px solid var(--line);border-radius:5px;padding:9px 10px;margin-bottom:8px}
+.m-card .ct{font-size:10px;font-weight:600;color:var(--ink);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-card .cs{font-size:9px;color:var(--ink3);font-weight:400;white-space:nowrap}
+.m-step{display:flex;gap:7px;padding:4px 0;font-size:9.5px;color:var(--ink2);border-bottom:1px dashed var(--line2);align-items:flex-start}
+.m-step:last-child{border-bottom:none}
+.m-step .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--accent-line);flex:0 0 auto;margin-top:2px}
+.m-step.done .dot{background:var(--accent);border-color:var(--accent)}
+.m-step.run .dot{border-color:var(--accent);border-style:dashed}
+.m-step b{color:var(--ink);font-weight:600}
+.m-step .sys{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--ink3);white-space:nowrap}
+table.m-tbl{width:100%;min-width:0;border-collapse:collapse;font-size:9px}
+.m-tbl th,.m-tbl td{border-bottom:1px solid var(--line2);padding:4px 5px;text-align:left;color:var(--ink2);white-space:nowrap}
+.m-tbl th{color:var(--ink3);font-weight:600;background:#F7F9FA}
+.m-tbl tr:last-child td{border-bottom:none}
+.m-kv{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line2);font-size:9.5px}
+.m-kv:last-child{border-bottom:none}
+.m-kv b{color:var(--ink);font-weight:600;text-align:right}
+.m-pill{display:inline-block;font-size:8.5px;padding:1px 6px;border:1px solid var(--accent-line);border-radius:3px;color:var(--accent);background:var(--accent-soft)}
+.m-btn{display:inline-block;font-size:9px;padding:4px 9px;border:1px solid var(--accent-line);border-radius:4px;color:var(--accent);background:var(--paper)}
+.m-btn.solid{background:var(--accent);color:#fff;border-color:var(--accent)}
+.m-line{height:1px;background:var(--line2);margin:8px 0}
+.m-mini{font-size:9px;color:var(--ink3);line-height:1.6}
+.m-flag{display:inline-block;font-size:8px;font-family:var(--mono);border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--ink2);margin-right:3px}
+
+/* 单据流 */
+.m-flow{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap}
+.m-doc{flex:1;min-width:82px;border:1px solid var(--line);border-radius:4px;padding:6px 7px;background:var(--paper)}
+.m-doc .n{font-size:9px;font-weight:600;color:var(--ink);line-height:1.4}
+.m-doc .s{font-size:8px;color:var(--ink3);font-family:var(--mono);margin-top:2px}
+.m-doc.done{border-color:var(--accent-line);background:var(--accent-soft)}
+.m-doc.cur{border-color:var(--accent);border-width:1.5px}
+.m-arrow{display:flex;align-items:center;font-size:10px;color:var(--ink3)}
+
+/* v2.0 新增：执行域标签、影响预览确认卡、在途轨迹、UOM 换算 */
+.m-domain{display:inline-block;font-size:8px;padding:0 5px;border-radius:3px;border:1px solid var(--accent-line);color:var(--accent);background:var(--accent-soft);white-space:nowrap}
+.m-domain.hold{border-style:dashed;background:var(--paper);color:var(--ink2)}
+.m-domain.man{background:#F7F9FA;border-color:var(--line);color:var(--ink2)}
+.m-conf{border:1.5px solid var(--accent);border-radius:5px;overflow:hidden;margin-bottom:8px}
+.m-conf .ch{background:var(--accent);color:#fff;font-size:9.5px;font-weight:600;padding:5px 9px;display:flex;justify-content:space-between;gap:6px}
+.m-conf .cb{padding:8px 9px;font-size:9px;color:var(--ink2);line-height:1.65}
+.m-conf .cf{display:flex;gap:5px;padding:0 9px 9px;flex-wrap:wrap}
+.m-track{display:flex;margin:10px 0;position:relative}
+.m-track::before{content:"";position:absolute;top:4px;left:6%;right:6%;height:1px;background:var(--line2)}
+.m-node{flex:1;text-align:center;font-size:8.5px;color:var(--ink2);position:relative;padding-top:15px;z-index:1;line-height:1.4}
+.m-node::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;border:1.5px solid var(--accent-line);background:var(--paper)}
+.m-node.done::before{background:var(--accent);border-color:var(--accent)}
+.m-node.cur::before{border-color:var(--accent);border-style:dashed}
+.m-node b{display:block;font-weight:600;color:var(--ink);font-size:8.5px}
+.m-uom{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:9px;color:var(--ink2);margin-top:8px}
+.m-uom .u{border:1px solid var(--accent-line);border-radius:4px;background:var(--accent-soft);padding:4px 8px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.m-uom .x{font-family:var(--mono);color:var(--ink3)}
+
+/* 业务视图：全宽 */
+.m-view{padding:12px 13px;min-width:700px}
+.m-viewbar{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap}
+.m-viewbar .vt{font-size:10px;font-weight:600;color:var(--ink);margin-right:8px}
+.m-viewbar .vb{font-size:9px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--ink2)}
+.m-viewbar .vb.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.m-viewbar .vr{margin-left:auto;font-size:9px;color:var(--ink3);font-family:var(--mono)}
+
+/* 货位图 */
+.m-zone{margin-bottom:11px}
+.m-zone .zh{display:flex;justify-content:space-between;font-size:9.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.m-zone .zh span{font-weight:400;color:var(--ink3)}
+.m-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.m-cell{position:relative;aspect-ratio:1.35/1;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-family:var(--mono);color:var(--ink3);background:var(--paper)}
+.m-cell.empty{border-style:dashed;background:#F7F9FA;color:var(--ink3)}
+.m-cell.frozen{background:var(--accent);border-color:var(--accent);color:#fff}
+.m-cell.diff{border:2px double var(--accent);font-weight:700;color:var(--accent)}
+.m-cell.cur{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.m-cell .mk{position:absolute;top:0;right:2px;font-size:6.5px;line-height:1.2}
+.m-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:8.5px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.m-legend i{display:inline-block;width:10px;height:10px;border:1px solid var(--line);border-radius:2px;vertical-align:-1px;margin-right:4px}
+.m-legend i.e{border-style:dashed;background:#F7F9FA}
+.m-legend i.f{background:var(--accent);border-color:var(--accent)}
+.m-legend i.d{border:2px double var(--accent)}
+.m-legend i.c{background:var(--accent-soft);border-color:var(--accent)}
+
+/* 数量换算与汇总 */
+.m-conv{font-size:9px;color:var(--ink2);line-height:1.7;border-top:1px dashed var(--line2);padding-top:8px;margin-top:4px}
+.m-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.m-sum{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:9px;color:var(--ink2)}
+.m-sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.m-rolebar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:4px;padding:6px 9px;font-size:9px;color:var(--accent);margin-bottom:10px}
+
+/* PDA 概念稿 */
+.m-pda{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:16px;background:#F7F9FA}
+.m-phone{width:216px;border:1px solid var(--accent-line);border-radius:14px;background:var(--paper);overflow:hidden}
+.m-stat{display:flex;justify-content:space-between;padding:5px 11px;font-size:8.5px;color:var(--ink3);border-bottom:1px solid var(--line2)}
+.m-phead{display:flex;align-items:center;gap:6px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:10px;font-weight:600;color:var(--accent)}
+.m-phead .sq{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.m-pbody{padding:11px;min-height:278px;font-size:9.5px;line-height:1.6;color:var(--ink2)}
+.m-pfoot{border-top:1px solid var(--line);padding:9px 11px;display:flex;gap:6px;align-items:center}
+.m-input{flex:1;border:1px solid var(--line);border-radius:4px;padding:5px 7px;font-size:9px;color:var(--ink3);background:var(--paper)}
+.m-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:30px;margin:7px 0}
+.m-wave i{display:block;width:2px;background:var(--accent-line);border-radius:1px}
+.m-tk{border:1px solid var(--line);border-radius:5px;padding:8px 9px;margin-bottom:7px}
+.m-tk.on{border-color:var(--accent-line);background:var(--accent-soft)}
+.m-tk .t{font-size:10px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.m-tk .s{font-size:9px;color:var(--ink2)}
+.m-bar{height:5px;background:var(--line2);border-radius:3px;overflow:hidden;margin-top:6px}
+.m-bar i{display:block;height:100%;background:var(--accent)}
+.m-blind{background:var(--paper);border:1px dashed var(--accent-line);border-radius:4px;padding:6px 7px;font-size:8.5px;color:var(--accent);line-height:1.5;margin-top:7px}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button{display:none!important}
+  .item,details,.stat,.table-wrap,.shot-wrap,.ia{break-inside:avoid}
+  .shot{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">Agent 前端入口设计</div><div class="s">WMS / TMS · 通用业务版 v2.0</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#sec1" class="on"><span>01</span>设计立场与版本校准</a>
+<a href="#sec2"><span>02</span>通用业务对象字典</a>
+<a href="#sec3"><span>03</span>信息架构</a>
+<a href="#sec4"><span>04</span>按域分级与状态机</a>
+<a href="#sec5"><span>05</span>端到端单据流</a>
+<a href="#sec6"><span>06</span>PC 工作台概念稿</a>
+<a href="#sec7"><span>07</span>业务视图概念稿</a>
+<a href="#sec8"><span>08</span>PDA 现场端概念稿</a>
+<a href="#sec9"><span>09</span>信任机制</a>
+<a href="#sec10"><span>10</span>交互规范</a>
+<a href="#sec11"><span>11</span>落地路径与风险</a>
+<a href="#sec12"><span>12</span>附录 · 行业特化映射</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>唯一入口</span><b>1</b></div>
+<div class="row"><span>业务域</span><b>2</b></div>
+<div class="row"><span>界面概念稿</span><b>10</b></div>
+<div class="row"><span>业务对象类</span><b>8</b></div>
+<div class="row"><span>执行域</span><b>3</b></div>
+</div>
+<div class="side-status">v2.0 已去除单一行业字段，改以市场通用 WMS/TMS 履约链为主绳；能力边界由「全权自动」调整为「按域分级」。</div>
+<div class="side-foot">单文件 HTML · 零外部资源<br>10 张概念稿均为纯 CSS 渲染<br>可离线转发 / 可打印</div>
+</aside>
+
+<main class="content">
+
+<div class="masthead">
+<div class="eyebrow">CONCEPT / INTERACTION DESIGN</div>
+<h1>Agent 作为 WMS / TMS 前端入口</h1>
+<p class="meta">界面设计方案 v2.0 · 市场通用业务版 · 端到端履约链 · 12 章 / 10 稿</p>
+</div>
+
+<div class="notice"><b>这一版改了什么。</b>v1.1 是长在单一行业工厂仓盘点业务上的方案：码垛折算、行业专属盘点策略、瓶箱托盘互转、盲盘角色分离，全是行业专属对象。<b>v2.0 整体重画为市场通用的 WMS/TMS</b>——面向 3PL、电商 DC、制造仓、零售配送中心这类多货主、多仓、跨企业协同场景；主绳换成 <b>ASN 收货 → 上架 → 库存 → 订单 → 波次 → 拣货复核 → 发运 → 在途 → POD → 运费结算</b>；能力边界从「全权自动执行、不做事前确认卡」改为<b>按域分级</b>：WMS 库内动作自动执行，TMS 涉及外部承运商、费用、客户的动作先出影响预览确认卡。原行业字段没有丢弃，收进第 12 章「行业特化映射」作为可扩展层。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">1</div><div class="l">唯一作业入口</div></div>
+<div class="stat"><div class="n">2</div><div class="l">业务域 WMS + TMS</div></div>
+<div class="stat"><div class="n">10</div><div class="l">界面概念稿</div></div>
+<div class="stat"><div class="n">8</div><div class="l">通用业务对象类</div></div>
+<div class="stat"><div class="n">3</div><div class="l">执行域（自动/确认/人工）</div></div>
+</div>
+
+<div class="toolbar"><div class="lead">主绳 <b>端到端履约链</b> · 边界 <b>按域分级</b> · 视角 <b>多货主 / 多仓 / 跨企业</b></div><div class="spacer"></div><span class="m-domain">自动域</span><span class="m-domain hold">确认域</span><span class="m-domain man">人工域</span></div>
+
+<!-- ============ 01 ============ -->
+<div class="sec" id="sec1"><span class="num">01</span><h2>设计立场与版本校准</h2><span class="tag">为什么这样设计</span></div>
+
+<p class="para">这套方案要回答的不是「对话框长什么样」，而是：<b>当 WMS/TMS 那套几十个菜单被一个 Agent 入口取代后，调度员、收货员、拣货员、司机、客服怎么知道自己在哪里、能做什么、做错了怎么收回来</b>。答案仍然不是把表单搬进聊天窗，而是用三栏重建定位感、用四类固定卡片重建信息结构、用业务视图承住真实的仓库与运输对象、用分层信任重建控制感。</p>
+
+<p class="para">v2.0 的立场变化在于：通用 WMS/TMS 大多是<b>多货主、多仓、跨企业</b>系统，一个动作经常越过企业边界（推送运单给承运商、确认运费、客户签收、提交对账单）。这类外部副作用一旦发生就无法用数据库事务撤销，因此「全权自动执行」不再是可信的默认设定。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:15%">维度</th><th style="width:40%">v1.1（单一行业特化）</th><th>v2.0（市场通用）</th></tr></thead>
+<tbody>
+<tr><td><b>主绳</b></td><td>盘点单为轴，界面围绕实盘录入与差异复盘</td><td>端到端履约链：ASN → 收货 → 上架 → 库存 → 订单 → 波次 → 拣货复核 → 发运 → 在途 → POD → 结算</td></tr>
+<tr><td><b>货主与组织</b></td><td>单一货主、单工厂仓</td><td>多货主 / 多仓 / 多 DC，数据隔离与作用域切换是界面一等公民</td></tr>
+<tr><td><b>计量口径</b></td><td>长×宽×高 + 尾托 + 零星箱 + 零星瓶/钢桶折算</td><td>包装层级 UOM 换算：EA / 箱 / 托，含换算率与计费重量</td></tr>
+<tr><td><b>空间对象</b></td><td>库区 / 货架层 / 库位</td><td>库区 / 巷道 / 货架层 / 库位 / 月台 / 集货区 / 装车口</td></tr>
+<tr><td><b>盘点策略</b></td><td>飞行盘点、关闭库存核对、抽盘/不抽盘</td><td>循环盘点、动碰盘点、ABC 分类盘点、全盘；冻结与解冻是可配置开关</td></tr>
+<tr><td><b>数量口径</b></td><td>快照数量 / 盘点数量 / 差异数量 + 塑箱 / 整箱</td><td>账面量 / 可用量 / 锁定量 / 在途量 / 实盘量 / 差异量 / 合格量 / 拒收量</td></tr>
+<tr><td><b>人员与权限</b></td><td>盲盘三权分立（点数人不可见账面数）</td><td>RBAC 角色 + 多货主数据隔离 + 按角色裁剪表格列；复核签字仍为人工节点</td></tr>
+<tr><td><b>能力边界</b></td><td>全权自动执行，刻意不做事前确认卡</td><td>按域分级：WMS 库内自动域 / TMS 外部动作确认域 / 权责节点人工域</td></tr>
+<tr><td><b>TMS 深度</b></td><td>配载、派车、在途节点</td><td>承运商比价 → 配载 → 运单 → 轨迹节点 → 异常 → POD 回单 → 运费结算 → 对账</td></tr>
+<tr><td><b>示例数据</b></td><td>单一工厂仓、单一货主名称、行业码垛规格与专属库位编码</td><td>DC-SH01 华东配送中心、货主 A/B/C、SKU-100238、A-03-02-05、WAVE-261211-07</td></tr>
+</tbody></table></div>
+
+<div class="callout"><b>一句结论。</b>把业务抽象到「行业无关的最大公约数」，界面才可能同时服务 3PL、电商 DC 和制造仓。行业专属字段不是被删掉，而是从<b>界面层下沉到配置层</b>——映射关系见第 12 章。</div>
+
+<!-- ============ 02 ============ -->
+<div class="sec" id="sec2"><span class="num">02</span><h2>通用业务对象字典</h2><span class="tag">8 类 / 行业无关</span></div>
+
+<p class="para">下面 8 类是跨行业 WMS/TMS 的公共骨架。概念稿里出现的每一个字段都能回溯到这张表；<b>表里没有的字段不进界面</b>，这是通用版与 v1.1 最实质的区别。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:13%">类别</th><th style="width:37%">对象</th><th style="width:32%">关键字段</th><th>界面承载</th></tr></thead>
+<tbody>
+<tr><td><b>1 单据</b></td><td>ASN 到货通知、收货单、上架单、出库订单 SO、波次、拣货任务、复核单、发运交接单、运单 Waybill、POD 回单、库存调整单、运费对账单</td><td>单号、货主、仓库、状态、来源单据、创建时间、操作人</td><td>中栏单据流卡 / 时间线每步带单号</td></tr>
+<tr><td><b>2 空间</b></td><td>仓库 / DC、库区、巷道、货架层、库位、月台、集货区、装车口</td><td>编码、类型、容量、状态（空/占用/锁定/冻结）、温层、ABC 分区</td><td>稿 06 货位图 / 右栏作用域</td></tr>
+<tr><td><b>3 物料</b></td><td>SKU、货主、批次 / 效期、序列号 SN、条码、包装层级、ABC 分类</td><td>SKU 编码、品名、规格、批次号、生产/失效日期、条码、单位换算率</td><td>稿 05 收货行 / 稿 07 拣货行</td></tr>
+<tr><td><b>4 数量口径</b></td><td>订购量、应收、实收、合格、拒收、账面、可用、锁定、在途、实盘、差异、计费重量</td><td>数值 + 单位（EA / 箱 / 托 / kg / 方）</td><td>各稿结果表 / 汇总条</td></tr>
+<tr><td><b>5 人员权限</b></td><td>收货员、上架员、拣货员、复核员、打包员、调度、司机、客服、货主管理员</td><td>角色、货主数据域、仓库数据域、可见列、可写动作</td><td>角色条 / 列裁剪 / 确认域审批人</td></tr>
+<tr><td><b>6 控制策略</b></td><td>上架策略、波次策略、拣货路径、FIFO / FEFO、越库、SN 强校验、允许负库存、部分发运、承运商比价规则</td><td>开关值、优先级、适用范围（货主 / 仓 / SKU 类）</td><td>右栏作用面板 / 策略配置层</td></tr>
+<tr><td><b>7 TMS 对象</b></td><td>订单池、承运商、运力 / 车辆、配载方案、路线站点、在途节点、电子围栏、运输异常、运费、POD、对账单</td><td>运单号、承运商、车牌、计费重量、报价 / 实收、节点时间、异常类型、回单附件</td><td>稿 03 在途 / 稿 08 结算</td></tr>
+<tr><td><b>8 指标</b></td><td>库存准确率、拣货准确率、订单满足率、OTD 准时交付率、收货及时率、运费差异率</td><td>当前值、目标值、统计窗口</td><td>稿 03 右栏 / 执行摘要</td></tr>
+</tbody></table></div>
+
+<details><summary>为什么不含行业专属字段（展开看取舍）</summary><ul>
+<li>效期、SN、温层、批次是<b>可选开关</b>而非必备字段：医药与食品强制、五金与 3C 可关闭。界面用「策略已启用」标签表达，不写死在表头。</li>
+<li>计费重量、抛重、附加费属于 TMS 通用计费对象，但具体价目表属于承运商合同，放进配置层。</li>
+<li>行业特有能力（如码垛折算、瓶箱托盘互转、危化品分类、保税账册）统一走第 12 章的扩展映射，不污染通用骨架。</li>
+</ul></details>
+
+<!-- ============ 03 ============ -->
+<div class="sec" id="sec3"><span class="num">03</span><h2>信息架构</h2><span class="tag">PC 三栏 + PDA 一屏一决策</span></div>
+
+<p class="para">菜单消失后，界面靠<b>「作用域 + 当前意图 + 影响面」</b>三件事重建定位感。PC 是宽屏三栏；PDA 不是压缩版 PC，一屏只承载一个决策。</p>
+
+<div class="ia">
+<div><div class="k">左 · 意图流</div><div class="d">按时间而非按模块排列。每条是一个意图组（IG），不按「入库 / 出库 / 运输」分菜单。<br>显示：意图摘要、状态、发起人、货主域、时间。</div></div>
+<div class="wide"><div class="k">中 · 工作区</div><div class="d">一条意图纵向长成完整叙事：意图气泡（槽位可点改）→ 编排时间线（每步带单号、执行域标签、子系统）→ 结果表 / 业务视图 → 执行摘要。<br>杜绝「什么都用气泡说」。</div></div>
+<div><div class="k">右 · 作用面板</div><div class="d">当前作用域（货主 / 仓 / 时间窗 / 策略开关）＋ 影响预览 ＋ 确认卡 ＋ 回滚入口。<br>替代菜单提供「我现在在哪、这一动作会动到谁」。</div></div>
+</div>
+
+<div class="table-wrap" style="margin-top:14px"><table>
+<thead><tr><th style="width:24%">菜单消失后的功能路径</th><th style="width:38%">替代设计</th><th>适用</th></tr></thead>
+<tbody>
+<tr><td><b>全局指令</b></td><td>顶部唯一输入框，直接说意图，如「把货主 A 今天到仓的 ASN 收完并安排明天发华东 4 个门店」</td><td>调度员、仓库主管</td></tr>
+<tr><td><b>上下文推荐</b></td><td>Agent 依据当前单据状态给出 2~3 个下一步意图，一键采纳</td><td>所有角色，降低指令门槛</td></tr>
+<tr><td><b>收藏意图</b></td><td>把高频意图（晨间收货汇总、日终对账）存为可复用模板</td><td>例行动作</td></tr>
+<tr><td><b>@ 引用单据</b></td><td>@ASN-261211-0031 把作用域钉死到具体单据，避免多货主下歧义</td><td>异常干预、精确操作</td></tr>
+</tbody></table></div>
+
+<p class="para" style="margin-top:14px"><b>多货主是通用版的第一约束。</b>右栏作用域必须常驻显示「货主 / 仓 / 时间窗」，任何写操作的作用范围都要在影响预览里点名；跨货主动作默认拒绝，需显式指定。这一点在 v1.1 单货主场景里完全不存在。</p>
+
+<!-- ============ 04 ============ -->
+<div class="sec" id="sec4"><span class="num">04</span><h2>按域分级与状态机</h2><span class="tag">v2.0 核心变化</span></div>
+
+<p class="para">把「Agent 能不能自动做」拆成三个域，是通用版最实质的设计决策。判据只有一条：<b>动作失败或需撤销时，副作用是否仍留在本系统边界内</b>。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:14%">执行域</th><th style="width:30%">典型动作</th><th style="width:26%">执行方式</th><th>界面层</th></tr></thead>
+<tbody>
+<tr><td><b>自动域</b><br><span class="m-domain">WMS 库内</span></td><td>生成波次、分配上架库位、锁定 / 释放库存、生成拣货任务、生成库存调整单、下发 PDA 任务、标记循环盘点</td><td>解析后直接执行，事后给执行摘要；短时窗口内可自动回滚</td><td>无确认卡；时间线标「自动」，结果表即时刷新</td></tr>
+<tr><td><b>确认域</b><br><span class="m-domain hold">TMS 外部副作用</span></td><td>派车并推送运单给承运商、改派 / 取消运单、确认运费与附加费、提交对账单、客户签收确认、向货主推送异常通知</td><td>先出<b>影响预览确认卡</b>，人确认后执行；确认卡写明受影响单、外部方、金额、不可回滚点</td><td>右栏确认卡（稿 01 / 稿 08）；未确认前时间线保持 pending</td></tr>
+<tr><td><b>人工域</b><br><span class="m-domain man">权责节点</span></td><td>货权转移、差异过账、赔付与索赔、财务确认、复核签字、合同价变更</td><td>Agent 只生成待办与材料，无权代签代办</td><td>待办卡 + 责任人 + 材料清单，无自动执行按钮</td></tr>
+</tbody></table></div>
+
+<p class="sub" style="margin-top:16px">状态机（一条意图从解析到收口）</p>
+<pre>意图输入 → 槽位补全 / 作用域消歧 → 影响预览
+        ├─ 自动域  → 直接执行 ─────────────┐
+        ├─ 确认域  → 待批确认卡 → 人确认 → 执行 ├→ 执行摘要 → 可回滚窗口 → 关闭回滚
+        └─ 人工域  → 转待办（不进入执行链）──┘
+异常分支：槽位缺失 → 追问一条；校验失败 → 定位到字段；外部拒绝 → 补偿单 + 人工接管</pre>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:20%">状态</th><th style="width:44%">界面文案示例</th><th>用户可做什么</th></tr></thead>
+<tbody>
+<tr><td>解析中</td><td>正在识别货主 A 的 3 张 ASN 与次日 42 张订单…</td><td>等待 / 中断</td></tr>
+<tr><td>待补全</td><td>「明天发华东 4 个门店」需要指定承运商范围，用默认比价规则吗？</td><td>补槽位 / 采纳推荐</td></tr>
+<tr><td>待确认</td><td>派车将向承运商 A 推送 3 张运单、涉及 12 家门店、运费 ¥4,860，接单后不可自动撤回</td><td>确认 / 改配载 / 转人工</td></tr>
+<tr><td>执行中</td><td>已完成 5/9 步，当前在上架库位分配</td><td>查看时间线</td></tr>
+<tr><td>部分成功</td><td>8 步成功、1 步被承运商拒载，已生成补偿单</td><td>逐条查看 / 重试 / 接管</td></tr>
+<tr><td>可回滚</td><td>库内动作可在 09:41 前一键回滚（剩余 12 分钟）</td><td>一键回滚 / 查看回滚链</td></tr>
+<tr><td>已收口</td><td>意图组 IG-2071 已归档，WMS 段可回滚、TMS 段已关闭自动回滚</td><td>查看审计链 / 导出</td></tr>
+</tbody></table></div>
+
+<div class="callout"><b>为什么不是「全部自动」也不是「全部确认」。</b>库内动作每步等人确认，Agent 就退化成更啰嗦的表单；而派车、运费、签收这类动作一发出去就落在别人系统里，事后摘要再详细也收不回来。按域分级把确认成本<b>只花在不可逆的那一步</b>。</div>
+
+<!-- ============ 05 ============ -->
+<div class="sec" id="sec5"><span class="num">05</span><h2>端到端单据流与状态流转</h2><span class="tag">主绳</span></div>
+
+<p class="para">概念稿里的每一步都对应下面这条链上的一个单据状态变化。Agent 的价值不是替用户填表，而是<b>把跨系统的单据状态推进串成一条可解释的线</b>。</p>
+
+<div class="shot" style="margin-bottom:14px"><div class="m-view" style="min-width:0"><div class="m-flow">
+<div class="m-doc done"><div class="n">ASN 到货通知</div><div class="s">ASN-261211-0031</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">收货单</div><div class="s">RCV-0031</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">上架单</div><div class="s">PUT-0148</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">库存 / 批次</div><div class="s">LOT-2611-038</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">出库订单 SO</div><div class="s">SO-261211-0142</div></div><div class="m-arrow">›</div>
+<div class="m-doc cur"><div class="n">波次</div><div class="s">WAVE-261211-07</div></div>
+</div><div class="m-flow" style="margin-top:6px">
+<div class="m-doc cur"><div class="n">拣货任务</div><div class="s">PK-07-018</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">复核 / 打包</div><div class="s">QC-07-018</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">发运交接单</div><div class="s">SHIP-0142</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">运单 Waybill</div><div class="s">WB-8812</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">在途 / 异常</div><div class="s">TRACK</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">POD 回单</div><div class="s">POD-8812</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">运费对账单</div><div class="s">STMT-2611</div></div>
+</div></div></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:19%">单据</th><th style="width:22%">主要状态</th><th style="width:27%">Agent 可写范围</th><th>自动回滚</th></tr></thead>
+<tbody>
+<tr><td>ASN / 收货单</td><td>已预约 → 收货中 → 已质检 → 已收货</td><td>自动域：生成任务、回填实收、标拒收</td><td>可（短时窗口）</td></tr>
+<tr><td>上架单 / 库存</td><td>待上架 → 已分配 → 已上架 → 可用</td><td>自动域：分配库位、锁定 / 释放、写调整单</td><td>可（库存账内）</td></tr>
+<tr><td>波次 / 拣货任务</td><td>待生成 → 已下发 → 拣货中 → 已复核</td><td>自动域：生成波次、下发 PDA、回写差异</td><td>可（未交接前）</td></tr>
+<tr><td>复核签字</td><td>待复核 → 已复核</td><td><b>人工域</b>：Agent 无权代签</td><td>不适用</td></tr>
+<tr><td>发运交接单</td><td>待交接 → 已装车 → 已发运</td><td>自动域（库内段）→ 确认域（外部段）</td><td>装车前可；发运后关闭</td></tr>
+<tr><td>运单 / 在途</td><td>已创建 → 承运商已接单 → 提货 → 在途 → 签收</td><td>确认域：派车、改派、异常通知</td><td><b>承运商接单即关闭</b></td></tr>
+<tr><td>POD / 对账单</td><td>待回单 → 已归档 → 对账中 → 已结算</td><td>确认域提交；结算为人工域</td><td>不可</td></tr>
+</tbody></table></div>
+
+<div class="callout"><b>必须点破的边界。</b>跨 WMS/TMS 的回滚<b>不是数据库事务 undo</b>，而是逆序生成补偿单：取消运单 → 撤回发运交接 → 冲销复核 → 作废拣货任务 → 释放库存锁定 → 撤回上架 → 冲销收货。车辆发车、承运商接单、客户签收等外部副作用一旦发生，自动回滚关闭，强制转人工补偿与协商。</div>
+
+<!-- ============ 06 ============ -->
+<div class="sec" id="sec6"><span class="num">06</span><h2>PC 工作台概念稿</h2><span class="tag">稿 01 – 04</span></div>
+
+<!-- 稿 01 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 01</span><b>一句话跨域编排 · 确认卡首次出现</b><span class="tagx">PC · 调度员视角</span><span class="tagx">意图组 IG-2071</span></div>
+<div class="shot">
+<div class="m-top"><div class="lg"><span class="sq"></span>履约工作台 · DC-SH01 华东配送中心</div><div>作用域：货主 A / 今日 08:00–20:00　·　IG-2071　·　9 步</div></div>
+<div class="m-pc">
+<div class="m-col">
+<div class="m-h">意图流 · 按时间</div>
+<div class="m-task on"><b>收完 3 张 ASN 并安排明日发运</b>09:12 · 货主 A · 进行中</div>
+<div class="m-task"><b>今日循环盘点 A 区</b>08:40 · 货主 A · 已完成</div>
+<div class="m-task"><b>11 月运费对账</b>08:05 · 全部货主 · 待确认</div>
+<div class="m-task"><b>货主 B 越库到货</b>昨日 16:20 · 已归档</div>
+<div class="m-line"></div>
+<div class="m-h">上下文推荐</div>
+<div class="m-mini">· 追加「含空库位复核」<br>· 查看 A 区盘点差异<br>· 切换货主 B 作用域</div>
+</div>
+
+<div class="m-col">
+<div class="m-msg m-usr">把货主 A 今天到仓的 3 张 ASN 收完，并安排明天发华东 4 个门店<span class="m-flag" style="margin-left:5px">IG-2071</span></div>
+<div class="m-agt"><div class="who">AGENT · 已解析 4 个槽位</div>货主 A · DC-SH01 · 到货日 12-11 · 目的门店 4 家（默认比价规则）</div>
+
+<div class="m-card" style="margin-top:8px"><div class="ct">单据流 <span class="cs">WMS → TMS</span></div>
+<div class="m-flow">
+<div class="m-doc done"><div class="n">ASN ×3</div><div class="s">已创建</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">收货 / 上架</div><div class="s">进行中</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">SO ×42</div><div class="s">已汇总</div></div><div class="m-arrow">›</div>
+<div class="m-doc cur"><div class="n">波次 07</div><div class="s">待生成</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">运单 ×3</div><div class="s">待派车</div></div>
+</div></div>
+
+<div class="m-card"><div class="ct">编排时间线 <span class="cs">8 自动 / 1 待确认</span></div>
+<div class="m-step done"><span class="dot"></span><span><b>校验 3 张 ASN 预约与月台</b><br>ASN-0031/0032/0033 · 月台 D2–D4</span><span class="sys">WMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>生成收货任务与质检规则</b><br>RCV-0031 · 批次/效期校验已启用</span><span class="sys">WMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>分配上架库位</b><br>A-03-02-05 等 12 个库位 · FEFO</span><span class="sys">WMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>汇总次日待发订单</b><br>SO ×42 · 4 家门店 · 1,284 EA</span><span class="sys">OMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>生成波次并锁定库存</b><br>WAVE-261211-07 · 锁定 1,284 EA</span><span class="sys">WMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>下发拣货 / 复核任务</b><br>PK-07-018 → PDA ×6</span><span class="sys">WMS <span class="m-domain">自动</span></span></div>
+<div class="m-step done"><span class="dot"></span><span><b>承运商比价与配载</b><br>承运商 A ¥4,860 / B ¥5,240 / C ¥5,610</span><span class="sys">TMS <span class="m-domain">自动</span></span></div>
+<div class="m-step run"><span class="dot"></span><span><b>派车并推送运单</b><br>待确认 · 确认卡在右栏</span><span class="sys">TMS <span class="m-domain hold">待确认</span></span></div>
+<div class="m-step"><span class="dot"></span><span><b>生成执行摘要</b><br>待上一步完成后触发</span><span class="sys">—</span></div>
+</div>
+
+<div class="m-card"><div class="ct">配载结果 <span class="cs">3 台车 / 12 家门店</span></div>
+<table class="m-tbl"><thead><tr><th>运单</th><th>承运商</th><th>门店</th><th>件数</th><th>计费重</th><th>运费</th></tr></thead><tbody>
+<tr><td>WB-8812</td><td>承运商 A</td><td>门店 01–05</td><td>568 EA</td><td>1.42 t</td><td>¥1,980</td></tr>
+<tr><td>WB-8813</td><td>承运商 A</td><td>门店 06–09</td><td>412 EA</td><td>1.06 t</td><td>¥1,640</td></tr>
+<tr><td>WB-8814</td><td>承运商 A</td><td>门店 10–12</td><td>304 EA</td><td>0.81 t</td><td>¥1,240</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="m-col">
+<div class="m-h">作用面板</div>
+<div class="m-card"><div class="ct">当前作用域</div>
+<div class="m-kv"><span>货主</span><b>货主 A（日化）</b></div>
+<div class="m-kv"><span>仓库</span><b>DC-SH01</b></div>
+<div class="m-kv"><span>时间窗</span><b>12-11 08:00–20:00</b></div>
+<div class="m-kv"><span>策略</span><b>FEFO / 摘果</b></div>
+<div class="m-kv"><span>数据域</span><b>仅货主 A</b></div>
+</div>
+
+<div class="m-conf"><div class="ch"><span>待确认 · 外部动作</span><span>确认域</span></div>
+<div class="cb"><b>派车并推送 3 张运单给承运商 A</b><br><br>
+受影响单据：WB-8812 / 8813 / 8814<br>
+外部接收方：承运商 A、12 家收货门店<br>
+费用影响：运费合计 ¥4,860（含附加费 ¥180）<br>
+涉及库存：1,284 EA 已锁定，发运后转在途<br>
+<div style="margin-top:6px;border-top:1px dashed var(--line2);padding-top:6px"><b>不可回滚点</b>：承运商接单后关闭自动回滚，改派需人工补偿。</div></div>
+<div class="cf"><span class="m-btn solid">确认派车</span><span class="m-btn">改配载</span><span class="m-btn">转人工</span></div></div>
+
+<div class="m-card"><div class="ct">影响预览 · 数量</div>
+<div class="m-kv"><span>可用量变化</span><b>−1,284 EA</b></div>
+<div class="m-kv"><span>在途量变化</span><b>+1,284 EA</b></div>
+<div class="m-kv"><span>相关门店</span><b>12</b></div>
+<div class="m-kv"><span>触发通知</span><b>3 类</b></div>
+</div>
+<div class="m-mini">回滚入口：确认后生成，库内段可回滚 15 分钟。</div>
+</div>
+</div></div>
+<p class="shot-note"><b>这一稿是通用版的定调稿。</b>时间线每一步都带单号、子系统与执行域标签；WMS 七步连跑不打断，到 TMS 派车这一步才出现确认卡——确认成本只花在越过企业边界的那一次。右栏作用域常驻，是多货主场景的硬约束。</p>
+</div>
+
+<!-- 稿 02 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 02</span><b>执行摘要与回滚链</b><span class="tagx">PC · 写操作之后</span><span class="tagx">自动段 / 关闭段分离</span></div>
+<div class="shot">
+<div class="m-top"><div class="lg"><span class="sq"></span>执行摘要 · IG-2071</div><div>执行主体 AGENT / 人工 · 09:26 收口</div></div>
+<div class="m-pc">
+<div class="m-col">
+<div class="m-h">意图组</div>
+<div class="m-task on"><b>收完 3 张 ASN 并安排明日发运</b>9 步已收口</div>
+<div class="m-task"><b>今日循环盘点 A 区</b>可回滚窗口已关闭</div>
+<div class="m-task"><b>11 月运费对账</b>待人工确认</div>
+<div class="m-line"></div>
+<div class="m-h">审计要素</div>
+<div class="m-mini">发起人：调度员 陈<br>执行主体：AGENT<br>意图原文：完整留存<br>意图组：IG-2071<br>作用域：货主 A / DC-SH01</div>
+</div>
+<div class="m-col">
+<div class="m-card"><div class="ct">执行摘要 <span class="cs">8 成功 / 0 失败 / 1 已批</span></div>
+<table class="m-tbl"><thead><tr><th>步骤</th><th>结果</th><th>单据</th><th>执行域</th><th>可回滚</th></tr></thead><tbody>
+<tr><td>ASN 校验</td><td>成功</td><td>ASN-0031…</td><td>自动</td><td>是</td></tr>
+<tr><td>收货 / 质检</td><td>成功</td><td>RCV-0031</td><td>自动</td><td>是</td></tr>
+<tr><td>上架分配</td><td>成功</td><td>PUT-0148</td><td>自动</td><td>是</td></tr>
+<tr><td>订单汇总</td><td>成功</td><td>SO ×42</td><td>自动</td><td>是</td></tr>
+<tr><td>波次 / 锁定</td><td>成功</td><td>WAVE-07</td><td>自动</td><td>是</td></tr>
+<tr><td>下发 PDA</td><td>成功</td><td>PK-07-018</td><td>自动</td><td>是</td></tr>
+<tr><td>承运商比价</td><td>成功</td><td>QUOTE-3</td><td>自动</td><td>是</td></tr>
+<tr><td>派车推运单</td><td>已批 · 成功</td><td>WB-8812…</td><td>确认</td><td><b>否</b></td></tr>
+</tbody></table>
+<div class="m-sum"><span>自动域 <b>7 步</b></span><span>确认域 <b>1 步</b></span><span>人工域 <b>0 步</b></span><span>耗时 <b>3.4 s</b></span></div>
+</div>
+<div class="m-card"><div class="ct">回滚链预览 <span class="cs">逆序补偿单，非事务 undo</span></div>
+<div class="m-step done"><span class="dot"></span><span>撤回发运交接 SHIP-0142</span><span class="sys">01</span></div>
+<div class="m-step done"><span class="dot"></span><span>冲销复核 QC-07-018</span><span class="sys">02</span></div>
+<div class="m-step done"><span class="dot"></span><span>作废拣货任务 PK-07-018</span><span class="sys">03</span></div>
+<div class="m-step done"><span class="dot"></span><span>释放库存锁定 1,284 EA</span><span class="sys">04</span></div>
+<div class="m-step done"><span class="dot"></span><span>撤回上架 PUT-0148 / 冲销收货 RCV-0031</span><span class="sys">05</span></div>
+<div class="m-line"></div>
+<div class="m-mini">外部段（WB-8812/8813/8814）已在承运商接单时关闭自动回滚；如需改派，走人工补偿单并与承运商协商。</div>
+</div>
+</div>
+<div class="m-col">
+<div class="m-h">控制与追溯</div>
+<div class="m-card"><div class="ct">回滚窗口</div>
+<div class="m-kv"><span>库内段</span><b>剩余 12 分钟</b></div>
+<div class="m-kv"><span>外部段</span><b>已关闭</b></div>
+<div class="m-kv"><span>一键回滚范围</span><b>7 步</b></div>
+<div style="margin-top:7px"><span class="m-btn solid">回滚库内段</span></div>
+</div>
+<div class="m-card"><div class="ct">可追溯链</div>
+<div class="m-mini">发起人 + 执行主体 + 意图原文 + 单号 + 时间戳 + 意图组 ID，逐步落审计日志；外部动作额外记录确认人与确认时刻。</div>
+</div>
+<div class="m-card"><div class="ct">人工待办</div>
+<div class="m-mini">· 复核签字（QC-07-018）<br>· 11 月对账单 STMT-2611 财务确认</div>
+</div>
+</div>
+</div></div>
+<p class="shot-note"><b>控制感来自「写完之后」，不是「写之前」。</b>但通用版必须把回滚链拆成两段：库内七步可一键逆序补偿，外部运单段在接单时即关闭。这张表也是评审时最容易被追问「跨系统怎么撤销」的答案。</p>
+</div>
+
+<!-- 稿 03 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 03</span><b>全域作业看板 · 在途跟踪 · 运费结算</b><span class="tagx">PC · 调度中心</span><span class="tagx">TMS 补齐</span></div>
+<div class="shot">
+<div class="m-top"><div class="lg"><span class="sq"></span>履约控制塔 · DC-SH01 / 华东</div><div>12-11 10:40 · 全部货主 · 刷新间隔 30 s</div></div>
+<div class="m-pc">
+<div class="m-col">
+<div class="m-h">今日作业池</div>
+<div class="m-task on"><b>收货</b>18 / 22 单 · 月台 D2 占用</div>
+<div class="m-task"><b>上架</b>16 / 18 · 待上架 2</div>
+<div class="m-task"><b>波次</b>7 个 · 拣货中 3</div>
+<div class="m-task"><b>复核打包</b>142 / 186 件</div>
+<div class="m-task"><b>发运交接</b>11 / 14 车</div>
+<div class="m-line"></div>
+<div class="m-h">待处理意图</div>
+<div class="m-mini">· 11 月运费对账（待确认）<br>· 货主 C 越库到货 14:00<br>· A 区循环盘点差异 3 项</div>
+</div>
+<div class="m-col">
+<div class="m-card"><div class="ct">在途运单 WB-8812 <span class="cs">承运商 A · 门店 01–05</span></div>
+<div class="m-track">
+<div class="m-node done"><b>已接单</b>09:26</div>
+<div class="m-node done"><b>已提货</b>10:02</div>
+<div class="m-node cur"><b>干线在途</b>预计 13:40</div>
+<div class="m-node"><b>到达门店</b>—</div>
+<div class="m-node"><b>签收回单</b>—</div>
+</div>
+<div class="m-mini">电子围栏：G60 松江段 · 最近节点 10:31 · 无异常</div>
+</div>
+<div class="m-card"><div class="ct">运费与 POD 结算 <span class="cs">STMT-2611 · 11 月</span></div>
+<table class="m-tbl"><thead><tr><th>运单</th><th>门店</th><th>计费重</th><th>报价</th><th>实收</th><th>差异</th><th>POD</th></tr></thead><tbody>
+<tr><td>WB-8721</td><td>门店 01–03</td><td>1.38 t</td><td>¥1,920</td><td>¥1,920</td><td>—</td><td>已归档</td></tr>
+<tr><td>WB-8733</td><td>门店 04–08</td><td>2.10 t</td><td>¥2,640</td><td>¥2,780</td><td>+¥140</td><td>待补回单</td></tr>
+<tr><td>WB-8746</td><td>门店 09–12</td><td>1.74 t</td><td>¥2,180</td><td>¥2,180</td><td>—</td><td>已归档</td></tr>
+</tbody></table>
+<div class="m-sum"><span>运费合计 <b>¥6,880</b></span><span>差异 <b>+¥140</b></span><span>待确认 <b>1 笔</b></span><span>对账状态 <b>对账中</b></span></div>
+</div>
+<div class="m-conf"><div class="ch"><span>待确认 · 向承运商提交对账单</span><span>确认域</span></div>
+<div class="cb">STMT-2611 含 3 笔运单、差异 ¥140（抛重调整），提交后需承运商回签；提交动作不可自动撤回。</div>
+<div class="cf"><span class="m-btn solid">提交对账</span><span class="m-btn">查看差异明细</span><span class="m-btn">转财务</span></div></div>
+</div>
+<div class="m-col">
+<div class="m-h">指标与预警</div>
+<div class="m-card"><div class="ct">今日指标</div>
+<div class="m-kv"><span>库存准确率</span><b>99.62%</b></div>
+<div class="m-kv"><span>拣货准确率</span><b>99.41%</b></div>
+<div class="m-kv"><span>订单满足率</span><b>98.80%</b></div>
+<div class="m-kv"><span>OTD 准时率</span><b>96.30%</b></div>
+<div class="m-kv"><span>运费差异率</span><b>2.03%</b></div>
+</div>
+<div class="m-card"><div class="ct">OTD 预警</div>
+<div class="m-mini">· WB-8814 预计晚点 25 min（G60 拥堵）<br>· 门店 09 卸货月台排队<br>· 货主 C 越库到货与月台 D4 冲突</div>
+<div style="margin-top:7px"><span class="m-btn">生成改派建议</span></div>
+</div>
+<div class="m-mini">跨域提示：改派属确认域，需影响预览后再推给承运商。</div>
+</div>
+</div></div>
+<p class="shot-note"><b>TMS 不再是「派车 + 在途」四个字。</b>通用版补齐承运商比价、配载、电子围栏与轨迹节点、抛重/附加费差异、POD 回单归档、运费对账单。OTD 预警与运费差异是调度中心每天真正盯的两类数。</p>
+</div>
+
+<!-- 稿 04 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 04</span><b>异常与人工接管</b><span class="tagx">PC · 异常池</span><span class="tagx">三域分流</span></div>
+<div class="shot">
+<div class="m-top"><div class="lg"><span class="sq"></span>异常池 · DC-SH01</div><div>12-11 · 8 项待处理 · 2 项需人工接管</div></div>
+<div class="m-pc">
+<div class="m-col">
+<div class="m-h">异常分类</div>
+<div class="m-task on"><b>入库 / 质检</b>3 项</div>
+<div class="m-task"><b>库内 / 盘点</b>2 项</div>
+<div class="m-task"><b>出库 / 复核</b>1 项</div>
+<div class="m-task"><b>运输 / 签收</b>2 项</div>
+<div class="m-line"></div>
+<div class="m-h">接管规则</div>
+<div class="m-mini">自动域异常 → Agent 生成补偿单<br>确认域异常 → 先停外部动作<br>人工域异常 → 转待办 + 定责</div>
+</div>
+<div class="m-col">
+<div class="m-card"><div class="ct">异常清单 <span class="cs">按域分流</span></div>
+<table class="m-tbl"><thead><tr><th>异常</th><th>单据</th><th>对象</th><th>处置</th><th>域</th></tr></thead><tbody>
+<tr><td>ASN 短少 6 箱</td><td>ASN-0032</td><td>SKU-204517</td><td>生成拒收/差异单</td><td><span class="m-domain">自动</span></td></tr>
+<tr><td>批次效期不符</td><td>RCV-0031</td><td>LOT-2611-038</td><td>冻结批次待判</td><td><span class="m-domain">自动</span></td></tr>
+<tr><td>序列号重复</td><td>RCV-0033</td><td>SN 强校验</td><td>阻断上架</td><td><span class="m-domain">自动</span></td></tr>
+<tr><td>账实不符 −3 EA</td><td>CYC-A03</td><td>A-03-02-05</td><td>生成调整单待复核</td><td><span class="m-domain man">人工</span></td></tr>
+<tr><td>拣货差异 +2 EA</td><td>PK-07-018</td><td>SKU-100238</td><td>回写复核差异</td><td><span class="m-domain">自动</span></td></tr>
+<tr><td>承运商拒载</td><td>WB-8814</td><td>承运商 A</td><td>停推送 / 改派建议</td><td><span class="m-domain hold">确认</span></td></tr>
+<tr><td>在途破损 2 件</td><td>WB-8721</td><td>POD-8721</td><td>拍照留证 / 转赔付</td><td><span class="m-domain man">人工</span></td></tr>
+<tr><td>客户拒收</td><td>SO-0142</td><td>门店 09</td><td>退货入库待办</td><td><span class="m-domain man">人工</span></td></tr>
+</tbody></table>
+</div>
+<div class="m-card"><div class="ct">Agent 处置说明 <span class="cs">WB-8814 拒载</span></div>
+<div class="m-mini">已停止向承运商推送剩余 1 张运单；比价次优承运商 B（+¥380 / 晚 40 min）。改派会改动外部运单与费用，因此停在确认卡，不自动执行。</div>
+<div style="margin-top:7px"><span class="m-btn">查看影响预览</span> <span class="m-btn">生成补偿单</span></div>
+</div>
+</div>
+<div class="m-col">
+<div class="m-h">人工接管台</div>
+<div class="m-card"><div class="ct">待办 · 2 项</div>
+<div class="m-kv"><span>账实差异过账</span><b>复核员</b></div>
+<div class="m-kv"><span>破损赔付</span><b>客服 + 财务</b></div>
+</div>
+<div class="m-card"><div class="ct">权责边界</div>
+<div class="m-mini">复核签字、货权转移、赔付与索赔、财务确认属人工域。Agent 只准备材料与单据，不代签、不代办。</div>
+</div>
+<div class="m-card"><div class="ct">证据链</div>
+<div class="m-mini">异常照片、PDA 扫码记录、轨迹节点、承运商回执、意图原文统一挂到意图组 ID 下。</div>
+</div>
+</div>
+</div></div>
+<p class="shot-note"><b>异常不是一律自动修。</b>清单按三个域分流出不同处置：库内差异自动出补偿单，外部动作异常先停推送，权责类异常直接转待办。这是「按域分级」在失败路径上的一致性体现。</p>
+</div>
+
+<!-- ============ 07 ============ -->
+<div class="sec" id="sec7"><span class="num">07</span><h2>业务视图概念稿</h2><span class="tag">稿 05 – 08</span></div>
+
+<p class="para">四张视图都是「结果表」的展开态，不是新页面。它们承住通用 WMS/TMS 最有辨识度的四组对象：<b>收货上架、库存货位、波次复核、运费结算</b>。这是通用 Copilot 界面永远画不出来、而仓库调度员一眼能认出的部分。</p>
+
+<!-- 稿 05 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 05</span><b>ASN 收货与上架视图</b><span class="tagx">业务视图 · WMS 入库</span><span class="tagx">多货主 / 批次效期 / UOM</span></div>
+<div class="shot"><div class="m-top"><div class="lg"><span class="sq"></span>收货工作台 · ASN-261211-0031</div><div>货主 A（日化） · DC-SH01 · 月台 D2 · 收货中</div></div>
+<div class="m-view">
+<div class="m-viewbar"><span class="vt">ASN-261211-0031 · 收货行</span><span class="vb on">全部</span><span class="vb">待质检</span><span class="vb">已拒收</span><span class="vb">批次 / 效期</span><span class="vb">SN 校验</span><span class="vr">FEFO 已启用 · 上架策略：就近空位</span></div>
+<div class="m-rolebar">收货员视图：显示应收量；质检完成前不显示合格/拒收判定结果，避免先入为主。 <span class="m-pill">角色列裁剪</span> <span class="m-pill">货主 A 数据域</span></div>
+<table class="m-tbl" style="font-size:9.5px"><thead><tr><th>行</th><th>SKU</th><th>品名</th><th>应收</th><th>实收</th><th>合格</th><th>拒收</th><th>批次</th><th>效期</th><th>SN</th><th>建议库位</th><th>状态</th></tr></thead><tbody>
+<tr><td>01</td><td>SKU-204517</td><td>洗衣液 2L</td><td>12 托</td><td>12 托</td><td>12 托</td><td>—</td><td>LOT-2611-038</td><td>2027-05-31</td><td>免检</td><td>A-03-02-05</td><td>待上架</td></tr>
+<tr><td>02</td><td>SKU-100238</td><td>便携充电器</td><td>48 箱</td><td>42 箱</td><td>42 箱</td><td>6 箱</td><td>LOT-2611-041</td><td>—</td><td>逐件</td><td>B-01-04-02</td><td>短少待判</td></tr>
+<tr><td>03</td><td>SKU-309882</td><td>螺栓 M8</td><td>20 箱</td><td>20 箱</td><td>20 箱</td><td>—</td><td>LOT-2610-117</td><td>—</td><td>免检</td><td>C-02-01-08</td><td>已上架</td></tr>
+</tbody></table>
+<div class="m-sum"><span>应收 <b>3 行 / 1,152 EA</b></span><span>实收 <b>1,098 EA</b></span><span>合格 <b>1,098 EA</b></span><span>拒收 <b>54 EA</b></span><span>待上架 <b>2 行</b></span></div>
+<div class="m-card" style="margin-top:10px"><div class="ct">包装层级换算 <span class="cs">UOM · 行业无关</span></div>
+<div class="m-uom"><span class="u">1 托 = 48 箱</span><span class="x">×</span><span class="u">1 箱 = 12 EA</span><span class="x">=</span><span class="u">1 托 = 576 EA</span><span class="x">→</span><span>实收 12 托 + 42 箱 = 7,416 EA（行 01 + 02）</span></div>
+<div class="m-conv">换算率取自 SKU 包装档案，界面只显示换算结果与依据，不把任何行业专属计量（码垛长宽高、尾托、零星瓶）写进表头。计费重量另按 TMS 抛重规则计算，与库存单位分离。</div>
+<div class="m-meta"><span class="m-flag">FEFO</span><span class="m-flag">SN 强校验</span><span class="m-flag">越库关闭</span><span class="m-flag">允许负库存 否</span><span class="m-flag">质检规则 Q-03</span></div>
+</div>
+</div></div>
+<p class="shot-note"><b>收货行是通用 WMS 的第一张脸。</b>应收/实收/合格/拒收、批次效期、SN 校验、建议库位、上架策略全部到位；UOM 换算把「托/箱/EA」讲清楚，替代了 v1.1 的行业码垛折算。效期与 SN 是策略开关，不是写死字段。</p>
+</div>
+
+<!-- 稿 06 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 06</span><b>库存货位图与循环盘点</b><span class="tagx">业务视图 · WMS 库存</span><span class="tagx">空间对象</span></div>
+<div class="shot"><div class="m-top"><div class="lg"><span class="sq"></span>库存视图 · DC-SH01</div><div>货主 A / B / C 分色域不适用 · 以边框与线型区分状态</div></div>
+<div class="m-view">
+<div class="m-viewbar"><span class="vt">库区 A · 巷道 03 · 层 02</span><span class="vb on">货位图</span><span class="vb">批次视图</span><span class="vb">循环盘点</span><span class="vb">锁定明细</span><span class="vr">盘点周期 CYC-A03 · 动碰 + ABC</span></div>
+<div class="m-zone"><div class="zh"><span>A 区 / 03 巷道 / 02 层</span><span>占用 17 / 20 · 空位 2 · 锁定 1</span></div>
+<div class="m-grid">
+<div class="m-cell cur">0201<span class="mk">A</span></div><div class="m-cell">0202</div><div class="m-cell">0203</div><div class="m-cell frozen">0204</div><div class="m-cell">0205</div>
+<div class="m-cell">0206</div><div class="m-cell diff">0207</div><div class="m-cell empty">0208</div><div class="m-cell">0209</div><div class="m-cell">0210</div>
+<div class="m-cell">0211</div><div class="m-cell">0212</div><div class="m-cell empty">0213</div><div class="m-cell">0214</div><div class="m-cell">0215</div>
+<div class="m-cell">0216</div><div class="m-cell">0217</div><div class="m-cell">0218</div><div class="m-cell">0219</div><div class="m-cell">0220</div>
+</div></div>
+<div class="m-zone"><div class="zh"><span>B 区 / 01 巷道 / 04 层</span><span>占用 14 / 20 · 待移 2</span></div>
+<div class="m-grid">
+<div class="m-cell">0401</div><div class="m-cell">0402</div><div class="m-cell empty">0403</div><div class="m-cell">0404</div><div class="m-cell">0405</div>
+<div class="m-cell diff">0406</div><div class="m-cell">0407</div><div class="m-cell">0408</div><div class="m-cell">0409</div><div class="m-cell empty">0410</div>
+<div class="m-cell">0411</div><div class="m-cell frozen">0412</div><div class="m-cell">0413</div><div class="m-cell">0414</div><div class="m-cell">0415</div>
+<div class="m-cell">0416</div><div class="m-cell">0417</div><div class="m-cell empty">0418</div><div class="m-cell">0419</div><div class="m-cell">0420</div>
+</div></div>
+<div class="m-legend"><span><i class="e"></i>空库位（虚线）</span><span><i class="f"></i>冻结 / 锁定（实心）</span><span><i class="d"></i>账实不符（双线）</span><span><i class="c"></i>当前作业库位</span><span>注：不使用彩色分级，状态只靠线型与填充表达</span></div>
+<div class="m-card" style="margin-top:10px"><div class="ct">货位明细 <span class="cs">含数量口径</span></div>
+<table class="m-tbl" style="font-size:9.5px"><thead><tr><th>库位</th><th>SKU</th><th>批次</th><th>货主</th><th>账面</th><th>可用</th><th>锁定</th><th>在途</th><th>盘点标记</th><th>状态</th></tr></thead><tbody>
+<tr><td>A-03-02-01</td><td>SKU-204517</td><td>LOT-2611-038</td><td>货主 A</td><td>576 EA</td><td>492 EA</td><td>84 EA</td><td>—</td><td>ABC-A / 动碰</td><td>当前作业</td></tr>
+<tr><td>A-03-02-04</td><td>SKU-100238</td><td>LOT-2611-041</td><td>货主 A</td><td>240 EA</td><td>0 EA</td><td>240 EA</td><td>—</td><td>质检冻结</td><td>锁定</td></tr>
+<tr><td>A-03-02-07</td><td>SKU-309882</td><td>LOT-2610-117</td><td>货主 C</td><td>144 EA</td><td>141 EA</td><td>—</td><td>—</td><td>循环盘点</td><td>差异 −3 EA</td></tr>
+<tr><td>B-01-04-06</td><td>SKU-204517</td><td>LOT-2611-038</td><td>货主 A</td><td>288 EA</td><td>288 EA</td><td>—</td><td>96 EA</td><td>—</td><td>待移库</td></tr>
+</tbody></table>
+<div class="m-sum"><span>账面 <b>1,248 EA</b></span><span>可用 <b>921 EA</b></span><span>锁定 <b>324 EA</b></span><span>在途 <b>96 EA</b></span><span>差异 <b>−3 EA</b></span></div>
+</div>
+</div></div>
+<p class="shot-note"><b>库位只是编码时，界面就不像仓库。</b>库区/巷道/层/位四级一屏可见，空位、冻结、账实不符、当前作业四种状态靠线型区分；账面/可用/锁定/在途/实盘/差异六个数并列。循环盘点在这里只是策略标记，不再是整套界面的主轴。</p>
+</div>
+
+<!-- 稿 07 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 07</span><b>波次拣货与复核视图</b><span class="tagx">业务视图 · WMS 出库</span><span class="tagx">角色列裁剪</span></div>
+<div class="shot"><div class="m-top"><div class="lg"><span class="sq"></span>出库工作台 · WAVE-261211-07</div><div>货主 A · 摘果式 · 42 张 SO · 4 家门店</div></div>
+<div class="m-view">
+<div class="m-viewbar"><span class="vt">WAVE-261211-07</span><span class="vb on">拣货任务</span><span class="vb">复核打包</span><span class="vb">差异明细</span><span class="vb">发运交接</span><span class="vr">策略：就近路径 / 整托优先 / FEFO</span></div>
+<div class="m-rolebar">拣货员视图不加载订购量与账面量，只给库位、SKU 与应拣量；复核员视图才展开账实对照。 <span class="m-pill">防先入为主</span> <span class="m-pill">按角色裁剪列</span></div>
+<div class="m-flow" style="margin-bottom:10px">
+<div class="m-doc done"><div class="n">SO ×42</div><div class="s">已汇总</div></div><div class="m-arrow">›</div>
+<div class="m-doc done"><div class="n">波次 07</div><div class="s">已生成</div></div><div class="m-arrow">›</div>
+<div class="m-doc cur"><div class="n">PK-07-018</div><div class="s">拣货中</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">QC-07-018</div><div class="s">待复核</div></div><div class="m-arrow">›</div>
+<div class="m-doc"><div class="n">SHIP-0142</div><div class="s">待交接</div></div>
+</div>
+<table class="m-tbl" style="font-size:9.5px"><thead><tr><th>任务</th><th>SKU</th><th>库位</th><th>批次</th><th>应拣</th><th>实拣</th><th>差异</th><th>UOM</th><th>复核状态</th><th>复核人</th><th>交接</th></tr></thead><tbody>
+<tr><td>PK-07-018-01</td><td>SKU-204517</td><td>A-03-02-01</td><td>LOT-2611-038</td><td>84 EA</td><td>84 EA</td><td>—</td><td>7 箱</td><td>已复核</td><td>复核员 04</td><td>待装车</td></tr>
+<tr><td>PK-07-018-02</td><td>SKU-100238</td><td>B-01-04-02</td><td>LOT-2611-041</td><td>240 EA</td><td>242 EA</td><td>+2 EA</td><td>20 箱 + 2 EA</td><td>差异待判</td><td>—</td><td>暂缓</td></tr>
+<tr><td>PK-07-018-03</td><td>SKU-309882</td><td>C-02-01-08</td><td>LOT-2610-117</td><td>144 EA</td><td>144 EA</td><td>—</td><td>12 箱</td><td>已复核</td><td>复核员 04</td><td>待装车</td></tr>
+<tr><td>PK-07-018-04</td><td>SKU-204517</td><td>A-03-02-05</td><td>LOT-2611-038</td><td>96 EA</td><td>96 EA</td><td>—</td><td>8 箱</td><td>待复核</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<div class="m-sum"><span>任务 <b>18 / 24</b></span><span>应拣 <b>1,284 EA</b></span><span>实拣 <b>1,142 EA</b></span><span>差异 <b>+2 EA</b></span><span>待复核 <b>6</b></span></div>
+<div class="m-card" style="margin-top:10px"><div class="ct">单位与交接口径 <span class="cs">WMS → TMS 交界</span></div>
+<div class="m-uom"><span class="u">EA</span><span class="x">→</span><span class="u">箱（12 EA / 箱）</span><span class="x">→</span><span class="u">托（48 箱 / 托）</span><span class="x">→</span><span class="u">计费重量 / 抛重</span></div>
+<div class="m-conv">库存按 EA 记账、拣货按箱作业、发运按托交接、TMS 按计费重量结算——四种单位在界面上显式换算，避免跨系统口径错配。复核签字属人工域，Agent 只回写差异，不代签。</div>
+<div class="m-meta"><span class="m-flag">摘果式</span><span class="m-flag">整托优先</span><span class="m-flag">部分发运 否</span><span class="m-flag">越库 关</span><span class="m-flag">允许负库存 否</span></div>
+</div>
+</div></div>
+<p class="shot-note"><b>出库段是 WMS 与 TMS 的咬合处。</b>四种单位（EA / 箱 / 托 / 计费重量）显式换算，把跨系统口径错配这个最常见的线上事故摆到界面上。角色列裁剪保留为通用能力，但不再绑定某个行业的盲盘规则。</p>
+</div>
+
+<!-- 稿 08 -->
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 08</span><b>运费 / POD / 结算对照视图</b><span class="tagx">业务视图 · TMS</span><span class="tagx">确认域落点</span></div>
+<div class="shot"><div class="m-top"><div class="lg"><span class="sq"></span>结算工作台 · STMT-2611</div><div>2026-11 · 承运商 A · 3 笔运单 · 对账中</div></div>
+<div class="m-view">
+<div class="m-viewbar"><span class="vt">STMT-2611 对账单</span><span class="vb on">运费明细</span><span class="vb">POD 回单</span><span class="vb">差异与附加费</span><span class="vb">在途节点</span><span class="vr">结算确认属人工域 · 提交对账属确认域</span></div>
+<div class="m-rolebar">运费差异需客服核实后由财务确认；Agent 可生成差异说明与材料，但无权提交结算结果。 <span class="m-pill">人工域</span> <span class="m-pill">外部方：承运商 A</span></div>
+<table class="m-tbl" style="font-size:9.5px"><thead><tr><th>运单</th><th>门店</th><th>车牌</th><th>计费重</th><th>抛重</th><th>报价</th><th>附加费</th><th>实收</th><th>差异</th><th>POD</th><th>回单</th></tr></thead><tbody>
+<tr><td>WB-8721</td><td>门店 01–03</td><td>沪A·**218</td><td>1.38 t</td><td>1.38 t</td><td>¥1,920</td><td>—</td><td>¥1,920</td><td>—</td><td>已签收</td><td>已归档</td></tr>
+<tr><td>WB-8733</td><td>门店 04–08</td><td>沪A·**604</td><td>2.10 t</td><td>2.24 t</td><td>¥2,640</td><td>¥140</td><td>¥2,780</td><td>+¥140</td><td>已签收</td><td>待补影像</td></tr>
+<tr><td>WB-8746</td><td>门店 09–12</td><td>沪A·**337</td><td>1.74 t</td><td>1.74 t</td><td>¥2,180</td><td>—</td><td>¥2,180</td><td>—</td><td>已签收</td><td>已归档</td></tr>
+</tbody></table>
+<div class="m-sum"><span>报价合计 <b>¥6,740</b></span><span>实收合计 <b>¥6,880</b></span><span>差异 <b>+¥140</b></span><span>运费差异率 <b>2.03%</b></span><span>POD 归档 <b>2 / 3</b></span></div>
+<div class="m-card" style="margin-top:10px"><div class="ct">在途节点回溯 · WB-8733 <span class="cs">差异来源定位</span></div>
+<div class="m-track">
+<div class="m-node done"><b>已接单</b>11-08 09:12</div>
+<div class="m-node done"><b>已提货</b>11-08 10:40</div>
+<div class="m-node done"><b>干线在途</b>11-08 14:05</div>
+<div class="m-node done"><b>到达门店</b>11-09 08:22</div>
+<div class="m-node done"><b>签收回单</b>11-09 09:16</div>
+</div>
+<div class="m-mini">抛重复核：2.10 t → 2.24 t（体积折算），触发附加费 ¥140；回单影像待补，暂不放行结算。</div>
+</div>
+<div class="m-conf" style="margin-top:10px"><div class="ch"><span>待确认 · 向承运商提交对账单</span><span>确认域</span></div>
+<div class="cb">提交后 STMT-2611 状态转「待承运商回签」，外部方将收到金额与差异明细。影响：3 笔运单、¥6,880、1 笔待补回单。<b>不可自动撤回</b>，撤回需人工发起并留痕。</div>
+<div class="cf"><span class="m-btn solid">提交对账</span><span class="m-btn">补回单影像</span><span class="m-btn">转财务</span></div></div>
+</div></div>
+<p class="shot-note"><b>通用 TMS 的辨识度在结算，不在派车。</b>计费重与抛重、报价/附加费/实收差异、POD 回单归档、在途节点回溯、对账单提交——这五件是 3PL 与货主每月真正对的东西，也是外部副作用最密集、最该落在确认域的地方。</p>
+</div>
+
+<!-- ============ 08 ============ -->
+<div class="sec" id="sec8"><span class="num">08</span><h2>PDA 现场端概念稿</h2><span class="tag">稿 09 – 10</span></div>
+
+<p class="para">PDA 不是压缩版 PC：<b>一屏只承载一个决策</b>，语音与扫码直接转成槽位写入，任务卡只给进度和一个主操作。两端共享同一意图组 ID，弱网本地缓存 + 幂等回写。</p>
+
+<div class="shot-wrap">
+<div class="shot-cap"><span class="no">稿 09</span><b>现场扫码 / 语音录入</b><span class="tagx">PDA · 收货员</span><span class="no" style="margin-left:16px">稿 10</span><b>任务卡与异常上报</b><span class="tagx">PDA · 拣货员</span></div>
+<div class="shot"><div class="m-pda">
+<div class="m-phone">
+<div class="m-stat"><span>09:14</span><span>DC-SH01 · 在线</span></div>
+<div class="m-phead"><span class="sq"></span>收货 · ASN-261211-0031</div>
+<div class="m-pbody">
+<div class="m-h">语音 / 扫码转槽位</div>
+<div class="m-wave"><i style="height:8px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:17px"></i><i style="height:26px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:7px"></i></div>
+<div class="m-tk on"><div class="t">已识别指令</div><div class="s">「扫 SKU-100238，收 42 箱，批次 LOT-2611-041」</div></div>
+<div class="m-card" style="padding:8px 9px"><div class="ct" style="margin-bottom:5px">槽位核对</div>
+<div class="m-kv"><span>SKU</span><b>SKU-100238</b></div>
+<div class="m-kv"><span>实收</span><b>42 箱 / 504 EA</b></div>
+<div class="m-kv"><span>批次</span><b>LOT-2611-041</b></div>
+<div class="m-kv"><span>效期</span><b>—</b></div>
+<div class="m-kv"><span>SN 校验</span><b>逐件 · 待扫</b></div>
+<div class="m-kv"><span>月台</span><b>D2</b></div>
+</div>
+<div class="m-blind">收货员视图不显示合格 / 拒收判定，质检结论由 QC 端回填。货主 A 数据域已锁定。</div>
+<div class="m-mini" style="margin-top:8px">弱网：本地缓存 3 条待回写，恢复后按幂等键提交。</div>
+</div>
+<div class="m-pfoot"><span class="m-input">扫码 / 语音输入…</span><span class="m-btn solid">确认收货</span></div>
+</div>
+
+<div class="m-phone">
+<div class="m-stat"><span>10:22</span><span>DC-SH01 · 弱网缓存</span></div>
+<div class="m-phead"><span class="sq"></span>拣货 · PK-07-018</div>
+<div class="m-pbody">
+<div class="m-h">当前任务 18 / 24</div>
+<div class="m-tk on"><div class="t">A-03-02-01 → SKU-204517</div><div class="s">应拣 84 EA（7 箱）· 批次 LOT-2611-038</div><div class="m-bar"><i style="width:72%"></i></div></div>
+<div class="m-tk"><div class="t">B-01-04-02 → SKU-100238</div><div class="s">应拣 240 EA · 下一站</div></div>
+<div class="m-tk"><div class="t">C-02-01-08 → SKU-309882</div><div class="s">应拣 144 EA · 待拣</div></div>
+<div class="m-h" style="margin-top:10px">异常上报</div>
+<div class="m-card" style="padding:8px 9px"><div class="ct" style="margin-bottom:5px">B-01-04-02 实拣 242 EA</div>
+<div class="m-kv"><span>差异</span><b>+2 EA</b></div>
+<div class="m-kv"><span>类型</span><b>多拣 / 混批</b></div>
+<div class="m-kv"><span>证据</span><b>照片 ×2</b></div>
+<div class="m-kv"><span>处置</span><b>转复核待判</b></div>
+</div>
+<div class="m-blind">异常只上报，不自动改账；账实调整需复核签字（人工域）。</div>
+</div>
+<div class="m-pfoot"><span class="m-input">扫库位 / 报异常…</span><span class="m-btn solid">上报</span></div>
+</div>
+</div></div>
+<p class="shot-note"><b>现场端只做两件事：把实物动作写进系统、把不一致报上去。</b>盲拣与角色列裁剪从 PC 延续到 PDA；弱网缓存与幂等回写是仓库现场（金属货架、月台、冷库）网络的必备设计。</p>
+</div>
+
+<!-- ============ 09 ============ -->
+<div class="sec" id="sec9"><span class="num">09</span><h2>信任机制</h2><span class="tag">四层</span></div>
+
+<p class="para">按域分级之后，信任不再只靠「事后摘要 + 回滚」，而是四层：<b>可解释、可预览、可追溯、可回滚</b>。第二层是 v2.0 新增的，专门覆盖外部动作。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:15%">层</th><th style="width:42%">界面承担</th><th>解决什么</th></tr></thead>
+<tbody>
+<tr><td><b>可解释</b></td><td>意图拆成立即可见的编排时间线，每步带单号、子系统、执行域标签</td><td>「Agent 到底打算做什么」</td></tr>
+<tr><td><b>可预览</b></td><td>确认域的影响预览卡：受影响单据、外部接收方、费用、库存变化、不可回滚点</td><td>「越过企业边界前，代价是什么」</td></tr>
+<tr><td><b>可追溯</b></td><td>发起人 + 执行主体 AGENT/人工 + 意图原文 + 单号 + 时间戳 + 意图组 ID；外部动作额外记确认人与确认时刻</td><td>「出事找谁、依据是什么」</td></tr>
+<tr><td><b>可回滚</b></td><td>执行摘要 + 一键回滚 + 回滚链预览；仅自动域在短时窗口内可回滚</td><td>「做错了怎么收回来」</td></tr>
+</tbody></table></div>
+
+<p class="sub" style="margin-top:16px">自动回滚关闭清单（触发即关闭，转人工补偿）</p>
+<div class="table-wrap"><table>
+<thead><tr><th style="width:30%">触发点</th><th style="width:34%">为什么不可自动撤销</th><th>替代处置</th></tr></thead>
+<tbody>
+<tr><td>承运商接单</td><td>运单已落到外部 TMS，车辆与运力被占用</td><td>取消运单补偿单 + 协商</td></tr>
+<tr><td>车辆发车 / 提货</td><td>实物已离库，库存账与实物分离</td><td>退货入库 + 冲销交接</td></tr>
+<tr><td>客户签收 / POD 归档</td><td>货权转移完成，涉及外部确认</td><td>拒收 / 退货流程，人工域</td></tr>
+<tr><td>对账单提交 / 财务结算</td><td>金额进入外部对账与合同流程</td><td>红冲 / 下期调整，人工域</td></tr>
+<tr><td>复核签字 / 差异过账</td><td>权责节点，系统不得代签</td><td>反审核，需责任人办理</td></tr>
+</tbody></table></div>
+
+<div class="callout"><b>汇报时最容易被追问的一句。</b>「Agent 全权执行还合规吗？」——通用版已经不是全权：库内可自动，外部要确认，权责节点只能人工。跨系统回滚是逆序补偿单而非事务 undo，外部副作用发生后一律关闭自动回滚。这三句写进了 04、05、09 三章与稿 01、02、08。</div>
+
+<!-- ============ 10 ============ -->
+<div class="sec" id="sec10"><span class="num">10</span><h2>对话式交互规范</h2><span class="tag">可落地文案与槽位</span></div>
+
+<p class="para">通用场景下最容易翻车的是<b>多货主歧义</b>与<b>单位歧义</b>。指令语法必须能钉死作用域，槽位必须能落到 02 章的对象字典上。</p>
+
+<pre>指令语法
+  动作 + 对象 + 作用域 + 约束
+  ┌─────────────────────────────────────────────────────────────┐
+  │ 把 @货主A 今天到仓的 3 张 ASN 收完，明天发华东 4 个门店       │
+  │ 用 FEFO、走承运商比价，运费超过 5000 先问我                   │
+  └─────────────────────────────────────────────────────────────┘
+  @ 单据引用  ·  / 模板  ·  > 追问  ·  ! 中断</pre>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:22%">槽位</th><th style="width:30%">映射到业务对象</th><th>缺失时行为</th></tr></thead>
+<tbody>
+<tr><td>货主 / 仓库</td><td>02 类 5 权限 · 数据域</td><td>必问，跨货主默认拒绝，不接受「全部」作为写操作作用域</td></tr>
+<tr><td>时间窗</td><td>单据创建 / 到货 / 发运日期</td><td>默认当日，意图中明示「明天」则取次日</td></tr>
+<tr><td>SKU / 批次</td><td>02 类 3 物料</td><td>追问一条；支持扫码与语音直接写入</td></tr>
+<tr><td>数量 + 单位</td><td>02 类 4 数量口径 / UOM</td><td>必须带单位（EA / 箱 / 托），否则追问；界面同步显示换算结果</td></tr>
+<tr><td>承运商 / 门店</td><td>02 类 7 TMS 对象</td><td>未指定则走比价规则，但结果仍进确认域</td></tr>
+<tr><td>策略开关</td><td>02 类 6 控制策略</td><td>沿用当前作用域配置，右栏可点改</td></tr>
+</tbody></table></div>
+
+<details><summary>文案规范（展开看 7 条）</summary><ul>
+<li>一句一动作，不堆叠多个意图；确需跨域时由 Agent 拆成时间线，不要求用户一次说全。</li>
+<li>数字必须带单位与作用域，例如「1,284 EA」不写成「1284」。</li>
+<li>执行域用标签明示（自动 / 待确认 / 人工），不靠颜色，也不用「已处理」这种含糊词。</li>
+<li>失败要逐条给原因与可操作出口（重试 / 改配载 / 转人工），不整批回滚、不笼统报「失败」。</li>
+<li>确认卡必须写「不可回滚点」，不能只写「确定要继续吗」。</li>
+<li>角色差异用文字说明（如「复核员视图才显示账实对照」），不依赖隐含权限。</li>
+<li>不承诺「自动修复」外部副作用；一律用「生成补偿单 / 转人工协商」。</li>
+</ul></details>
+
+<!-- ============ 11 ============ -->
+<div class="sec" id="sec11"><span class="num">11</span><h2>落地路径与风险</h2><span class="tag">三期 / 6 项</span></div>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:14%">阶段</th><th style="width:36%">范围</th><th style="width:26%">能力边界</th><th>验收口径</th></tr></thead>
+<tbody>
+<tr><td><b>一期</b><br>只读 + 视图</td><td>接入单据、库存、运单、轨迹查询；上线 4 张业务视图稿（收货 / 货位 / 波次 / 结算）与全域看板</td><td>不写任何业务数据</td><td>查询结果与源系统一致；多货主隔离零串数</td></tr>
+<tr><td><b>二期</b><br>自动域</td><td>开放 WMS 库内写：波次生成、库位分配、库存锁定、任务下发、调整单</td><td>仅自动域，短时可回滚</td><td>回滚链 100% 可逆；审计链完整</td></tr>
+<tr><td><b>三期</b><br>确认域 + TMS</td><td>派车、改派、对账提交、异常通知；接入承运商与货主外部通道</td><td>确认域必须经确认卡；权责节点留人工</td><td>外部动作零误发；不可回滚点全部显式告知</td></tr>
+</tbody></table></div>
+
+<div class="table-wrap" style="margin-top:14px"><table>
+<thead><tr><th style="width:24%">风险</th><th style="width:38%">表现</th><th>应对</th></tr></thead>
+<tbody>
+<tr><td>多货主串数</td><td>意图里没点名货主，Agent 把动作作用到错误货主的库存上</td><td>作用域常驻右栏；写操作强制货主槽位；跨货主默认拒绝</td></tr>
+<tr><td>单位口径错配</td><td>库存 EA、拣货箱、发运托、TMS 计费重，跨系统数量对不上</td><td>显式 UOM 换算卡；接口统一带单位字段；换算率集中配置</td></tr>
+<tr><td>外部副作用误发</td><td>派车 / 对账推给外部方后无法撤回</td><td>确认域拦截 + 影响预览 + 不可回滚点告知 + 幂等键</td></tr>
+<tr><td>权责节点被代签</td><td>Agent 替复核员签字、替财务确认结算</td><td>人工域硬编码为待办，接口层拒绝 AGENT 主体写签字字段</td></tr>
+<tr><td>回滚被误认为事务</td><td>以为跨系统能 undo，实际已发车</td><td>回滚链写成逆序补偿单；外部触发点关闭自动回滚并显式提示</td></tr>
+<tr><td>现场弱网丢数据</td><td>PDA 在冷库 / 金属货架区断网，扫码记录丢失</td><td>本地缓存 + 幂等回写 + 冲突提示，恢复后按意图组 ID 补提</td></tr>
+</tbody></table></div>
+
+<!-- ============ 12 ============ -->
+<div class="sec" id="sec12"><span class="num">12</span><h2>附录 · 行业特化映射</h2><span class="tag">通用抽象的可扩展层</span></div>
+
+<p class="para">通用化不是把行业字段删掉，而是<b>把它们从界面层下沉到配置层</b>。下表说明单一行业（v1.1 那套啤酒工厂仓盘点）的字段如何映射回 v2.0 的通用对象，以及以什么方式挂回去。任何行业都可以照这个模式做扩展包，而不必改动通用骨架。</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th style="width:30%">行业特化字段</th><th style="width:28%">映射到通用对象</th><th style="width:20%">挂回方式</th><th>是否进通用界面</th></tr></thead>
+<tbody>
+<tr><td>长×宽×高 + 尾托 + 零星箱 + 零星瓶/钢桶 → 实盘数</td><td>UOM 换算 / 数量口径</td><td>自定义计量模板（SKU 包装档案 + 折算公式）</td><td>否，作为扩展视图</td></tr>
+<tr><td>托盘码垛规格 TP128 / 每托箱数</td><td>包装层级 / UOM 换算率</td><td>SKU 包装档案扩展字段</td><td>否，换算率进配置</td></tr>
+<tr><td>塑箱 / 整箱 / 零星瓶 / 钢桶</td><td>UOM 层级（EA / 箱 / 托）</td><td>单位字典 + 换算规则</td><td>否</td></tr>
+<tr><td>瓶源等级 / 追溯等级</td><td>批次属性 / 序列号 SN</td><td>批次自定义属性</td><td>否</td></tr>
+<tr><td>飞行盘点 / 关闭库存核对 / 抽盘·不抽盘</td><td>盘点策略 / 冻结开关</td><td>策略配置层（货主 / 仓 / SKU 类维度）</td><td>开关状态可见，字段不写死</td></tr>
+<tr><td>快照数量 / 盘点数量 / 差异数量</td><td>账面 / 实盘 / 差异</td><td>直接对应</td><td>是（稿 06）</td></tr>
+<tr><td>盲盘三权分立（点数人不可见账面数）</td><td>RBAC 角色 + 按角色裁剪列</td><td>角色模板 + 列可见性配置</td><td>机制进通用界面（稿 05 / 07）</td></tr>
+<tr><td>排除未完工 / 打卡库位 / 包含空库位</td><td>控制策略开关</td><td>策略配置层</td><td>开关进右栏作用面板</td></tr>
+<tr><td>库区 / 货架层 / 库位</td><td>空间对象（库区 / 巷道 / 层 / 位）</td><td>直接对应，补巷道与月台层级</td><td>是（稿 06）</td></tr>
+<tr><td>监盘员 / 点数人 / 盘点小组</td><td>人员角色 + 货主数据域</td><td>角色字典扩展</td><td>是（角色条）</td></tr>
+</tbody></table></div>
+
+<div class="callout"><b>扩展层三条规则。</b>① 通用骨架只承载 8 类对象，行业字段不进表头；② 行业差异一律走「策略配置 / 自定义属性 / 计量模板 / 角色模板」四类载体；③ 需要专属界面时，以「扩展视图」形式挂到结果表下方，不改写三栏信息架构。这样一套 Agent 入口可以同时服务多个行业客户，而每个客户看到的仍是自己熟悉的字段。</div>
+
+<div class="callout"><b>整份方案的结论。</b>把 Agent 作为 WMS/TMS 前端入口，真正新的只有三件东西：<b>右栏的作用面板</b>（替代菜单提供定位感）、<b>写操作之后的执行摘要</b>（替代全量确认提供控制感）、<b>越过企业边界前的影响预览确认卡</b>（通用多货主、跨企业场景下新增的一层）。其余都是把市场上已有的 WMS/TMS 业务对象重新摆位——只是这次摆的是收货、上架、波次、复核、发运、在途、结算，而不是某一家工厂的盘点单。</div>
+
+<div class="foot">口径与来源：业务对象与单据链取自市场通用 WMS / TMS 的公共能力模型（ASN 收货、上架与批次、库存与循环盘点、波次与拣货复核、发运交接、运单与轨迹、POD 回单、运费对账），不引用任何单一企业系统的字段；示例单号、SKU、库位与金额为设计示意数据。v2.0 相对 v1.1 的校准点见 01 节对照表，行业字段回收方式见 12 节。<br>本页为本地单文件 HTML，零依赖、零外部资源，10 张概念稿以纯 CSS 渲染，可打印、可离线转发。<code>agent-wms-tms-frontend-design.html</code></div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+</script>
+</body>
+</html>
