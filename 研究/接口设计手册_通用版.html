@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>接口设计手册（通用版）· 契约规范与注意事项</title>
+<!--
+  双栏文档站主题（2026-11-10 用户指定）：冷调低饱和 / 全无衬线 / 单主色 / 细边框 / 无渐变无阴影
+  本页为通用接口设计手册，不绑定任何具体业务系统。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tbody tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+td code{font-size:11px}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2);margin-bottom:12px}
+.callout b{color:var(--accent)}
+
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.links a{font-size:11.5px;padding:5px 11px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--accent);text-decoration:none}
+.links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.content a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+.content a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .nav a{flex:0 0 auto;border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.to-top{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+  .sec{break-after:avoid}
+  .pick,.pick input{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">接口设计手册</div><div class="s">通用版 · 契约规范</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#sec1" class="on"><span>01</span>定位与文档体系</a>
+<a href="#sec2"><span>02</span>标准骨架 12 块</a>
+<a href="#sec3"><span>03</span>六条铁律</a>
+<a href="#sec4"><span>04</span>风格选型对照</a>
+<a href="#sec5"><span>05</span>契约与数据口径</a>
+<a href="#sec6"><span>06</span>幂等、重试与一致性</a>
+<a href="#sec7"><span>07</span>查询、限流与演进</a>
+<a href="#sec8"><span>08</span>安全 OWASP 对照</a>
+<a href="#sec9"><span>09</span>可观测、对账与验收</a>
+<a href="#sec10"><span>10</span>常见反模式速查</a>
+<a href="#sec11"><span>11</span>评审检查单</a>
+<a href="#sec12"><span>12</span>术语与权威来源</a>
+<a href="#sec13"><span>13</span>阅读地图与角色路径</a>
+<a href="#sec14"><span>14</span>接口形态选型</a>
+<a href="#sec15"><span>15</span>HTTP 方法与状态码</a>
+<a href="#sec16"><span>16</span>三种分页方案对比</a>
+<a href="#sec17"><span>17</span>幂等实现骨架</a>
+<a href="#sec18"><span>18</span>重试退避与抖动</a>
+<a href="#sec19"><span>19</span>版本化与破变检测</a>
+<a href="#sec20"><span>20</span>契约测试与 CI 门禁</a>
+<a href="#sec21"><span>21</span>报文样例库</a>
+<a href="#sec22"><span>22</span>面向 Agent 消费</a>
+<a href="#sec23"><span>23</span>阈值与争议裁定速查</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>章节</span><b>23</b></div>
+<div class="row"><span>通用铁律</span><b>6</b></div>
+<div class="row"><span>形态选型</span><b>6 类</b></div>
+<div class="row"><span>OWASP 风险项</span><b>10</b></div>
+<div class="row"><span>检查单条目</span><b>12</b></div>
+<div class="row"><span>对照表 / 代码块</span><b>27 / 12</b></div>
+</div>
+<div class="side-status">通用规范 · 不绑定任何业务系统<br>条款为「应有」判据，落地时按场景裁剪</div>
+<div class="side-foot">依据：<a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener">OpenAPI 3.1</a> / RFC 9110 / <a href="https://www.rfc-editor.org/rfc/rfc9457" target="_blank" rel="noopener">RFC 9457</a><br><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Top 10 2023</a> / Google AIP / Microsoft / Zalando<br>整理日期 2026-12-14</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow">工程规范 · 通用版 · 中文整理</div>
+<h1>接口设计手册：契约规范与注意事项</h1>
+<p class="meta">2026-12-14 &nbsp;·&nbsp; 适用范围：跨系统 HTTP/JSON 类接口 &nbsp;·&nbsp; 组织级设计规范 + 单接口规格书</p>
+</header>
+
+<div class="notice"><b>这份手册不绑定任何具体业务系统。</b><br>内容按「组织级通用规范（法）」与「单接口字段规格书（合同）」两层组织，对照表与检查单可直接用于评审。条款是「应有」判据，落地时按场景裁剪；<b>风格三件套（分页 / 错误体 / 版本策略）必须成套选定</b>，从不同指南各抄一条会得到互相矛盾的 API。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">23</div><div class="l">手册章节</div></div>
+<div class="stat"><div class="n">6</div><div class="l">通用铁律</div></div>
+<div class="stat"><div class="n">6</div><div class="l">接口形态</div></div>
+<div class="stat"><div class="n">10</div><div class="l">OWASP 风险项</div></div>
+<div class="stat"><div class="n">12</div><div class="l">评审检查项</div></div>
+</div>
+
+<div class="links">
+<a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener">OpenAPI 3.1</a>
+<a href="https://www.rfc-editor.org/rfc/rfc9457" target="_blank" rel="noopener">RFC 9457 Problem Details</a>
+<a href="https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-08" target="_blank" rel="noopener">IETF Idempotency-Key draft</a>
+<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Top 10 2023</a>
+<a href="https://google.aip.dev/" target="_blank" rel="noopener">Google AIP</a>
+<a href="https://github.com/microsoft/api-guidelines" target="_blank" rel="noopener">Microsoft REST Guidelines</a>
+<a href="https://opensource.zalando.com/restful-api-guidelines/" target="_blank" rel="noopener">Zalando Guidelines</a>
+</div>
+
+<div class="toolbar"><span class="lead">评审检查单进度：<b id="doneNum">0</b> / 12 项</span><span class="spacer"></span><button type="button" id="resetBtn">清空勾选</button></div>
+
+<div class="sec" id="sec1"><span class="num">01</span><h2>定位与文档体系</h2><span class="tag">两层文档</span></div>
+
+<div class="why">接口问题大多不是编码问题，而是契约缺失。先分清两层文档各自管什么，再谈字段与协议。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">层</th><th style="width:28%">产物</th><th style="width:22%">性质</th><th>判据（合格线）</th></tr></thead>
+<tbody>
+<tr><td><b>通用设计规范（法）</b></td><td>一份组织级 API Style Guide</td><td>契约层，所有接口必须遵守</td><td>有仲裁人、有 lint/CI 强制、年度复审、含适用边界</td></tr>
+<tr><td><b>接口规格书（合同）</b></td><td>每接口一份 OpenAPI 3.1 描述 + 字段表</td><td>执行层，双方签字才进开发</td><td>字段 8 要素齐全、≥3 个真实报文样例（含 1 个错误样例）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>API First 是共同起点。</b>Zalando 把「先出 OpenAPI 规格再写代码」列为 MUST；Google AIP 同为资源导向设计。<a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener">OpenAPI 3.1</a> 根对象必填 <code>openapi</code> + <code>info</code>，且 <code>paths</code> / <code>components</code> / <code>webhooks</code> 至少其一，已对齐 JSON Schema 2020-12。</div>
+
+<div class="sec" id="sec2"><span class="num">02</span><h2>手册标准骨架（12 块）</h2><span class="tag">缺一即靠猜</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:6%">#</th><th style="width:28%">章节</th><th>必写内容</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>文档控制</b></td><td>文档编码、作者、版本、审批者、变更记录、审阅与分发</td></tr>
+<tr><td>2</td><td><b>概述与术语</b></td><td>需求背景、适用范围、名词术语表（消除同名异义）</td></tr>
+<tr><td>3</td><td><b>接口元信息</b></td><td>接口编码、请求地址、方法、方向、频率、同步方式、调用链路、操作类型</td></tr>
+<tr><td>4</td><td><b>报文示例</b></td><td>请求/响应完整示例 ≥3 个，含 1 个错误样例</td></tr>
+<tr><td>5</td><td><b>鉴权与限流</b></td><td>鉴权方式、scope/白名单、失败响应、QPS 上限与 429 行为</td></tr>
+<tr><td>6</td><td><b>处理逻辑与字段表</b></td><td>分步处理逻辑、请求参数表、响应字段表、状态迁移表</td></tr>
+<tr><td>7</td><td><b>失败处理机制</b></td><td>错误码分层、校验失败、依赖失败、重试与死信归属</td></tr>
+<tr><td>8</td><td><b>数据字典与依赖</b></td><td>依赖表/服务清单、关键字段映射、枚举值集清单</td></tr>
+<tr><td>9</td><td><b>边界条件</b></td><td>数组上限、空结果语义、开关字段行为、必填为空、单批上限±1</td></tr>
+<tr><td>10</td><td><b>测试要点</b></td><td>按功能 / 异常 / 边界 / 并发 / 性能五类，含重复提交、乱序、并发同键</td></tr>
+<tr><td>11</td><td><b>未决与已结问题</b></td><td>问题、影响、建议、负责人、目标日期，闭环跟踪</td></tr>
+<tr><td>12</td><td><b>SLA / 监控 / 变更</b></td><td>SLI 口径、告警阈值、留痕策略、版本兼容与下线通知</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>字段表 8 要素，缺任一项退回：</b>字段名 / 类型 / 长度 / 必填 / 枚举格式 / 示例 / <b>是否参与幂等</b> / 说明。另附接口方向、幂等键声明、错误码表。</div>
+
+<div class="sec" id="sec3"><span class="num">03</span><h2>六条通用铁律</h2><span class="tag">先记这个</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:6%">#</th><th style="width:24%">铁律</th><th style="width:32%">一句话解释</th><th>违反的代价</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>契约先行</b></td><td>没有字段规格书不进开发，规格书是联调准入条件</td><td>只有「接口名+一句话」，开发只能猜字段</td></tr>
+<tr><td>2</td><td><b>责任方唯一</b></td><td>数据由业务源系统产生，执行方只回传结果</td><td>执行侧自行造单据，主数据/财务口径分裂</td></tr>
+<tr><td>3</td><td><b>幂等是义务</b></td><td>所有写入接口必须定义幂等键，无例外</td><td>网络抖动、连点、自动重试 → 重复入账</td></tr>
+<tr><td>4</td><td><b>留痕先行</b></td><td>报文原文入库在联调第一天就要有，不是出事后补</td><td>扯皮「错报文是谁发的」，无证据</td></tr>
+<tr><td>5</td><td><b>超时 ≠ 失败</b></td><td>超时后结果未知，只能靠查询/幂等兜底</td><td>当失败重发，一笔业务记两次</td></tr>
+<tr><td>6</td><td><b>增量必有确认</b></td><td>拉走 ≠ 处理成功，水位按「已确认」推进</td><td>消费方一次处理失败，这批数据永久丢失</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sec" id="sec4"><span class="num">04</span><h2>风格选型：三大公开指南对照</h2><span class="tag">成套选定</span></div>
+
+<div class="why">三家的资源观一致，但下列五件事的做法彼此不兼容。<b>分页、错误体、版本策略必须成套选定</b>，并用 Spectral 之类规则集在 CI 里 lint OpenAPI。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:20%">维度</th><th style="width:27%">Google AIP</th><th style="width:26%">Microsoft REST</th><th>Zalando</th></tr></thead>
+<tbody>
+<tr><td><b>分页</b></td><td><code>page_token</code> / <code>next_page_token</code></td><td><code>nextLink</code></td><td>游标式 cursor-based</td></tr>
+<tr><td><b>错误体</b></td><td><code>google.rpc.Status</code></td><td>自定义 <code>error</code> 对象</td><td><b>Problem Details（RFC 9457）</b></td></tr>
+<tr><td><b>版本策略</b></td><td>路径带 <code>v1</code></td><td><code>api-version</code> 查询参数</td><td>尽量不版本化，靠兼容演进 + media type</td></tr>
+<tr><td><b>长时操作</b></td><td>Operation 资源</td><td><code>Operation-Location</code> 头</td><td><code>202</code> + 状态资源</td></tr>
+<tr><td><b>自定义动作</b></td><td><code>:verb</code> 后缀</td><td>受 OData 影响</td><td>严格 REST</td></tr>
+<tr><td><b>总体风格</b></td><td>资源导向，自定义方法</td><td>REST + OData 影响</td><td>REST，强 JSON 规则，MUST/SHOULD/MAY 分级</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>落地方式值得照搬：</b>Zalando 用 MUST / SHOULD / MAY 标注条款强度，并把规则写进 Spectral 规则集在 CI 中自动检查 OpenAPI 描述；同时把「API as a Product」「API First」列为原则。有规范没自动化，规范会慢慢失效。</div>
+
+<div class="sec" id="sec5"><span class="num">05</span><h2>契约与数据口径</h2><span class="tag">最常打架</span></div>
+
+<details open><summary>5.1 HTTP 语义与状态码</summary><ul>
+<li><code>GET</code> / <code>PUT</code> / <code>DELETE</code> 天生幂等，<code>POST</code> 不是（RFC 9110）；幂等键正是为 <code>POST</code> / <code>PATCH</code> 补容错。</li>
+<li>状态码只用该用的：<code>200/201/202/204</code>、<code>401/403</code>、<b><code>429</code> + <code>Retry-After</code></b>、<code>5xx</code>。</li>
+<li>不要用 4xx 表达业务错误——网关层告警会与业务错混在一起；业务结果放到响应体的统一 <code>code</code>。</li>
+<li>统一成功码（如 <code>code=0</code>）全局唯一定义，禁止各接口自定义 <code>200</code> / <code>"0000"</code> / <code>"SUCCESS"</code>。</li>
+</ul></details>
+
+<details><summary>5.2 错误结构：RFC 9457 Problem Details</summary><ul>
+<li>2023-07 发布，废弃 RFC 7807；媒体类型 <code>application/problem+json</code>。</li>
+<li>标准成员：<code>type</code>（URI，标识问题类型）/ <code>title</code> / <code>status</code> / <code>detail</code> / <code>instance</code>；允许扩展成员。</li>
+<li><b>客户端 MUST 忽略不认识的扩展成员</b>——这条正是前向兼容的地基。</li>
+<li>问题类型可指定搭配 <code>Retry-After</code>；IANA 维护 HTTP Problem Types 注册表便于复用。</li>
+<li>问题详情是描述 HTTP 接口本身，不是底层实现的调试工具。</li>
+</ul></details>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:20%">口径</th><th style="width:42%">通用做法</th><th>为什么</th></tr></thead>
+<tbody>
+<tr><td><b>时间</b></td><td>跨时区用 RFC 3339 / ISO 8601 带时区；境内系统可统一 <code>yyyy-MM-dd HH:mm:ss</code> 但必须显式声明时区。以服务端/数据库时间为准，NTP 对齐</td><td>应用服务器时钟漂移会让水位、对账同时失准</td></tr>
+<tr><td><b>数值精度</b></td><td>JSON number 无精度规定；超过 2<sup>53</sup>−1 的整数、金额、高精度 decimal <b>一律字符串传输</b></td><td>经 IEEE 754 double 解析必丢精度；长整型主键是典型事故源</td></tr>
+<tr><td><b>空值三态</b></td><td><code>null</code>=未知 / <code>""</code>=明确为空 / 字段缺省=未采集，逐字段声明，禁止混用</td><td>不区分会让「没采集」被当成「是空值」写库</td></tr>
+<tr><td><b>命名与枚举</b></td><td>全栈统一一种 casing；枚举值大写；布尔用 <code>true/false</code>，禁 <code>0/1/"Y"</code>；规格书字段名 = 报文字段名 = 落库字段名</td><td>三处不一致是联调期最高频的返工原因</td></tr>
+<tr><td><b>长度与单位</b></td><td>编码类 varchar(60)、名称 255、备注 1000、数量 decimal(20,5)；数量禁传 null（无值传 0）+ <b>显式单位字段</b>；涉及换算时同时传两值，接收方校验自洽</td><td>编码规则一变就放不下；无单位的数量无法对账</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sec" id="sec6"><span class="num">06</span><h2>幂等、重试与一致性</h2><span class="tag">写入接口核心</span></div>
+
+<div class="why">IETF <a href="https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-08" target="_blank" rel="noopener">draft-ietf-httpapi-idempotency-key-header-08</a> 已把做法标准化：<code>Idempotency-Key</code> 是 Item Structured Header（RFC 9651），<b>键必须唯一且不得用于不同 payload</b>；服务端可用 <i>idempotency fingerprint</i> 校验同键同请求；缺键应回 <code>400</code>，同键不同 payload 应回 <code>422</code>（错误体用 RFC 9457）。</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">项</th><th>规定</th></tr></thead>
+<tbody>
+<tr><td><b>键定义</b></td><td>每个写接口在规格书声明（业务键组合，如 <code>单据号+行号</code>），供方建唯一约束</td></tr>
+<tr><td><b>重复提交</b></td><td>返回首次结果（含首次生成的资源 ID），HTTP 仍 200，标 <code>idempotentRepeat</code></td></tr>
+<tr><td><b>并发同键</b></td><td>不等待、直接返回首次结果，禁止排队阻塞</td></tr>
+<tr><td><b>保留期</b></td><td>≥ 90 天；清理以「对账连续零差异」为前提；可设基于时间的过期清理</td></tr>
+<tr><td><b>校验分层</b></td><td>① 格式（类型/长度/枚举）→ ② 主数据与引用存在性 → ③ 业务（状态机/数量自洽/权限）。<b>三层都在接口层</b>，不进服务层再报错</td></tr>
+<tr><td><b>状态机</b></td><td>声明合法迁移表，跳态报文直接拒收；默认整批拒收（返回逐条错误明细），部分成功须显式声明</td></tr>
+<tr><td><b>自动过账类</b></td><td>过账前必过三层校验，任一不过则挂起待人工确认，不自动入账</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">错误类别</th><th style="width:32%">例子</th><th>调用方动作</th></tr></thead>
+<tbody>
+<tr><td><b>系统错</b>（可重试）</td><td>超时、网络、数据库不可用、限流 429</td><td>退避重试</td></tr>
+<tr><td><b>业务错</b>（不可重试）</td><td>状态不符、数量超差、单据不存在</td><td>修数据后重新提交</td></tr>
+<tr><td><b>校验错</b>（不可重试）</td><td>必填缺失、类型错、枚举非法</td><td>修报文后重新提交</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>重试纪律：</b>仅对系统错、429、超时重试；指数退避 + 抖动（如 30s → 2min → 8min，共 3 次），之后进死信转人工，不再自动重试。<b>超时后先调查询接口确认结果，未查到才允许带同一幂等键重发。</b>错误码建议先登记后使用，CI 比对常量与登记表，防撞号。</div>
+
+<div class="sec" id="sec7"><span class="num">07</span><h2>查询、限流与兼容演进</h2><span class="tag">拉模式与生命周期</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">主题</th><th>规定</th></tr></thead>
+<tbody>
+<tr><td><b>分页</b></td><td>优先游标 / keyset；<code>ORDER BY</code> 必须含唯一键保证翻页稳定不重不漏；<code>pageSize</code> 必须有上限；响应带 <code>serverTime</code> / <code>nextPageToken</code>。offset 分页在数据变动时会漂移</td></tr>
+<tr><td><b>增量水位</b></td><td>水位 = 数据库时间 + <b>回退重叠窗口</b> + 幂等去重（防长事务漏数）；消费方 ACK 后供方才推进水位；无 ACK 时消费方自行重叠拉取</td></tr>
+<tr><td><b>反模式</b></td><td><b>定时全量拉取</b>——全量只允许出现在「首次初始化 / 基线同步」接口</td></tr>
+<tr><td><b>限流与熔断</b></td><td>每接口声明 QPS 上限，超出 429 + <code>Retry-After</code>；依赖故障时毫秒级快速失败，禁止让调用方干等到超时；高峰期可降级非关键查询保写入</td></tr>
+<tr><td><b>兼容演进</b></td><td>消费方<b>必须忽略未知字段</b>；新增字段=小版本（向后兼容），改语义/删字段=大版本；语义化版本；老版本保留期、下线提前通知、废弃台账写死</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>版本化能生效的前提就是「忽略未知字段」。</b>若消费方一遇未知字段就反序列化失败，供方每加一个字段都要通知全部消费方，任何版本策略都会退化成全量联调。</div>
+
+<div class="sec" id="sec8"><span class="num">08</span><h2>安全：OWASP API Security Top 10 (2023)</h2><span class="tag">逐条设计动作</span></div>
+
+<div class="why">来源：<a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023</a>。左列为风险名，右列把它翻译成设计评审时可直接检查的动作。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:30%">风险</th><th>设计时必须做的事</th></tr></thead>
+<tbody>
+<tr><td><b>API1</b> 对象级越权 BOLA</td><td>每个按 ID 取数的函数都做归属校验，别只验登录</td></tr>
+<tr><td><b>API2</b> 认证失效</td><td>token 生命周期、轮换、防爆破统一在网关</td></tr>
+<tr><td><b>API3</b> 属性级越权 BOPLA</td><td>响应按字段裁剪（防过度暴露），写入用白名单（防 mass assignment）；合并了 2019 版的过度数据暴露与批量赋值</td></tr>
+<tr><td><b>API4</b> 资源消耗无限制</td><td>QPS / 单批大小 / 分页上限 / 超时 / 文件大小，全部有硬上限</td></tr>
+<tr><td><b>API5</b> 功能级越权 BFLA</td><td>按 scope 分权限，管理端点与普通端点隔离</td></tr>
+<tr><td><b>API6</b> 敏感业务流无限制</td><td>关键流程加风控（防刷、防自动化批量），别只靠认证</td></tr>
+<tr><td><b>API7</b> SSRF</td><td>服务端发起的 URL 走白名单，禁用户可控任意域名</td></tr>
+<tr><td><b>API8</b> 安全配置错误</td><td>关调试端点、统一 CORS/安全头、配置即代码</td></tr>
+<tr><td><b>API9</b> 资产管理不当</td><td>API 清单 + 版本 + 环境 + owner，废弃版本必须下线</td></tr>
+<tr><td><b>API10</b> 第三方 API 不安全消费</td><td>外部数据按不可信输入处理，同样校验 / 脱敏 / 超时</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>配套基线：</b>每调用方独立账号（禁共用、禁用个人账号）、最小权限（接口账号无 DDL）、密钥只存配置中心或环境变量、双向 IP 白名单、留痕中密码/token/敏感字段脱敏后入库。</div>
+
+<div class="sec" id="sec9"><span class="num">09</span><h2>可观测、对账与验收</h2><span class="tag">上线门禁</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:24%">SLI（三个独立，分母互不掺和）</th><th style="width:36%">口径</th><th>建议告警阈值</th></tr></thead>
+<tbody>
+<tr><td><b>系统错率</b></td><td>系统错 / 总请求，<b>分母不含业务错</b></td><td>&gt; 1% 告警</td></tr>
+<tr><td><b>时延</b></td><td>P95 响应时间（查询与写入分别定）</td><td>按 SLA 声明</td></tr>
+<tr><td><b>死信增量</b></td><td>死信表新增记录数</td><td>&gt; 0 即告警</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>业务错不计入成功率分母。</b>它占比高说明数据质量差，应走差异清单治理；混进可用性告警的结果是天天误报，最后被人关掉。</div>
+
+<details><summary>留痕、对账、补偿与回切</summary><ul>
+<li><b>留痕表</b>：请求/响应原文、处理结果、重试次数、耗时，可按幂等键/业务单号回放；只存增量字段 + 报文 JSON，<b>不复制业务表全字段</b>；单字段 &gt; 64KB 截断入库，存 SHA256 摘要 + 外链。</li>
+<li><b>对账</b>：日对账（笔数 / 金额或数量合计 / 状态分布）+ 高危场景班次对账；固定格式 + checksum，不口头对账；差异清单有清零责任人。</li>
+<li><b>补偿</b>：必须备冲正（红冲）/ 补录 / 强制完成或取消三类接口，<b>没有补偿接口的对接不允许上线</b>。</li>
+<li><b>回切写死</b>：触发条件（差异率超阈且未清零 / 接口长时间不可用 / 错账已影响过账）、决策人、冻结自动处理转人工模式、恢复后按留痕回放补录 → 对账零差异 → 恢复链路。</li>
+<li><b>验收门禁</b>：开发准入=规格书双方签字；联调准入=环境与白名单验证 + Mock 与规格一致；验收准出=异常/边界/并发用例全过 + 对账连续零差异。</li>
+</ul></details>
+
+<div class="sec" id="sec10"><span class="num">10</span><h2>常见反模式速查</h2><span class="tag">评审拦截项</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:44%">反模式</th><th>后果 / 正确做法</th></tr></thead>
+<tbody>
+<tr><td>长整型主键裸传 JSON number</td><td>JS 侧必丢精度 → 改字符串传输</td></tr>
+<tr><td>两套响应结构靠「模式」隐式切换却不写映射</td><td>调用方无法预知该解析哪种结构 → 补模式-结构映射表</td></tr>
+<tr><td>查询无结果用 404，同时又「赋值 0 软失败 200」</td><td>错误处理分裂 → 统一 200 + 空列表，4xx 只给参数非法</td></tr>
+<tr><td>有 <code>page</code> 没 <code>pageSize</code> 却要判断末页</td><td><code>isLastPage</code> 无法稳定判断 → 补每页大小并设上限</td></tr>
+<tr><td>同义字段多命名（<code>remark</code>/<code>remarks</code>）</td><td>反序列化歧义 → 规格书=报文=落库三处一致</td></tr>
+<tr><td>事务日志表复制业务表全字段</td><td>表结构随业务漂移 → 只存增量 + 报文 JSON</td></tr>
+<tr><td>告警把业务错计入可用性分母</td><td>天天误报最后被关掉 → 三个独立 SLI</td></tr>
+<tr><td>数据字典联动时保留被联动控件值</td><td>多级筛选状态与旧值不一致 → 明确清空语义</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sec" id="sec11"><span class="num">11</span><h2>评审检查单（12 项逐项打勾）</h2><span class="tag">未勾完不通过评审</span></div>
+
+<div class="why">勾选状态自动保存在本机浏览器（localStorage），刷新或下次打开仍保留；进度显示在顶部工具条，「清空勾选」可重置。</div>
+
+<div class="item"><h3><span class="idx">01</span>规格书双方签字 <span class="note">契约层</span></h3><div class="why">字段 8 要素齐全，含 ≥3 个真实报文样例与 1 个错误样例。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">02</span>接口方向与流程图核对 <span class="note">契约层</span></h3><div class="why">推 / 拉方向、责任方唯一，清单标反是最常见的低级事故。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">03</span>幂等键 + 唯一约束 + 保留期 <span class="note">一致性</span></h3><div class="why">≥ 90 天，并发同键不等待直接返回首次结果。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">04</span>水位 + 重叠窗口 + ACK 机制 <span class="note">一致性</span></h3><div class="why">按「已确认」推进水位，无 ACK 时消费方自行重叠拉取。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">05</span>错误码已登记、分类明确 <span class="note">失败处理</span></h3><div class="why">系统错可重试 / 业务错与校验错不可重试；错误体遵循 RFC 9457 或统一结构。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">06</span>留痕表首日启用 <span class="note">可观测</span></h3><div class="why">大字段截断策略、脱敏范围、回放键已定。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">07</span>对账格式、频率与清零责任人 <span class="note">补偿</span></h3><div class="why">固定格式 + checksum，差异清单当日下发。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">08</span>补偿接口具备 <span class="note">补偿</span></h3><div class="why">冲正 / 补录 / 强制完成或取消三类齐备，否则不允许上线。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">09</span>最小权限 + 白名单验证 <span class="note">安全</span></h3><div class="why">独立账号、scope 分级、密钥不落日志、敏感字段脱敏。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">10</span>首次初始化 / 基线同步方案 <span class="note">拉模式</span></h3><div class="why">全量只出现在这里，后续一律增量。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">11</span>限流阈值与 429 行为双方确认 <span class="note">稳定性</span></h3><div class="why">QPS 上限、<code>Retry-After</code>、快速失败与降级优先级写进规格书。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+<div class="item"><h3><span class="idx">12</span>回切方案书面确认 <span class="note">应急</span></h3><div class="why">触发条件、决策人、冻结动作、恢复回放步骤全部写死，不许临场讨论。</div><div class="cmdrow"><label class="pick"><input type="checkbox" class="chk"> 已确认</label></div></div>
+
+<div class="sec" id="sec12"><span class="num">12</span><h2>术语与权威来源</h2><span class="tag">可查</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:26%">术语</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><b>API First</b></td><td>先产出机器可读的接口规格（OpenAPI），评审通过后再实现</td></tr>
+<tr><td><b>Problem Details</b></td><td>RFC 9457 定义的机器可读错误体，媒体类型 <code>application/problem+json</code></td></tr>
+<tr><td><b>Idempotency Key</b></td><td>客户端生成的唯一键，使非幂等方法可安全重试；配套 fingerprint 校验同键同 payload</td></tr>
+<tr><td><b>Fingerprint</b></td><td>请求内容的指纹，服务端用来判断同一幂等键是否被复用于不同请求</td></tr>
+<tr><td><b>Cursor / Keyset 分页</b></td><td>按排序键位置续拉，避免 offset 在数据变动时漂移</td></tr>
+<tr><td><b>水位（Watermark）</b></td><td>增量拉取的时间或主键位置；配合重叠窗口与幂等去重防漏数</td></tr>
+<tr><td><b>前向兼容</b></td><td>消费方忽略未知字段，使供方可在不升大版本的前提下加字段</td></tr>
+<tr><td><b>BOLA / BFLA / BOPLA</b></td><td>对象级 / 功能级 / 对象属性级授权失效，OWASP API1 / API5 / API3</td></tr>
+<tr><td><b>SLI / SLO</b></td><td>服务等级指标 / 目标；本手册要求三个独立 SLI，分母互不掺和</td></tr>
+<tr><td><b>死信表</b></td><td>重试耗尽后的落地点，转人工处理，不再自动重试</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre># 最小响应体骨架（示例，供规格书引用）
+# 注意：下面两段分属两套错误体系，一份规格书只能选其一，不可混用
+# 方案 A（统一 code 体系）：HTTP 恒 200，业务结果看 code
+{ "code": 0, "message": "OK", "data": { "bizId": "...", "idempotentRepeat": false } }
+
+# 方案 B（Problem Details 体系）：用 4xx/5xx 表达错误，Content-Type: application/problem+json
+HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json
+{
+  "type":   "https://developer.example.com/idempotency",
+  "title":  "Idempotency-Key is missing",
+  "status": 400,
+  "detail": "This operation requires a valid Idempotency-Key header."
+}</pre>
+
+<div class="sec" id="sec13"><span class="num">13</span><h2>阅读地图与角色路径</h2><span class="tag">按角色 / 按阶段</span></div>
+
+<div class="why">23 章不必顺序通读。这张地图把条款映射到「谁在什么阶段该看什么」，避免手册变成没人翻的存档。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:20%">角色</th><th style="width:32%">必读章节</th><th>关心的问题</th></tr></thead>
+<tbody>
+<tr><td><b>架构 / 技术负责人</b></td><td>01、03、04、14、19</td><td>选哪套风格、选哪种形态、版本策略怎么定、边界在哪</td></tr>
+<tr><td><b>后端开发</b></td><td>05、06、15、16、17、18</td><td>字段口径、幂等怎么落库、分页怎么写、重试怎么退避</td></tr>
+<tr><td><b>前端 / 消费方</b></td><td>05、07、15、16、21</td><td>怎么解析响应、怎么翻页、错误怎么分类处理</td></tr>
+<tr><td><b>测试 / 质量</b></td><td>02、09、10、20、21</td><td>用例分类、Mock 与规格一致、契约测试怎么进 CI</td></tr>
+<tr><td><b>安全 / 运维</b></td><td>08、09、18、23</td><td>权限模型、告警口径、限流阈值、回切条件</td></tr>
+<tr><td><b>评审 / 项目经理</b></td><td>01、02、03、09、11</td><td>门禁怎么卡、检查单怎么勾、上线准出条件</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:24%">项目阶段</th><th style="width:28%">动作</th><th>对应章节</th></tr></thead>
+<tbody>
+<tr><td>立项 / 选型</td><td>定风格三件套、定接口形态</td><td>04、14、19</td></tr>
+<tr><td>规格设计</td><td>产出 OpenAPI + 字段规格书 + 报文样例</td><td>02、05、21</td></tr>
+<tr><td>开发自测</td><td>实现幂等、分页、校验分层、错误码</td><td>06、15、16、17、18</td></tr>
+<tr><td>联调</td><td>Mock 对齐、留痕启用、异常/并发用例</td><td>09、20、21</td></tr>
+<tr><td>评审门禁</td><td>逐项勾检查单</td><td>11、23</td></tr>
+<tr><td>上线与运营</td><td>SLI 监控、对账、回切、年度复审</td><td>09、19、23</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sec" id="sec14"><span class="num">14</span><h2>接口形态选型</h2><span class="tag">6 类形态</span></div>
+
+<div class="why">「REST 还是 RPC」不是信仰问题，是约束匹配问题。六种形态在契约、实时性、幂等成本上差别很大，选错形态后面所有条款都会被扭曲。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:14%">形态</th><th style="width:22%">适用场景</th><th style="width:18%">契约载体</th><th style="width:18%">实时性 / 方向</th><th>主要代价</th></tr></thead>
+<tbody>
+<tr><td><b>REST / HTTP JSON</b></td><td>资源型 CRUD、对外开放、跨组织对接</td><td>OpenAPI 3.1</td><td>同步请求-响应，消费方发起</td><td>字段协商成本高；N+1 与过度获取</td></tr>
+<tr><td><b>GraphQL</b></td><td>多端聚合、字段按需取、前端自主拼装</td><td>Schema + SDL</td><td>同步，单端点</td><td>缓存与限流按查询复杂度而非 QPS；授权下沉到字段级</td></tr>
+<tr><td><b>gRPC / RPC</b></td><td>内部服务间高频调用、强类型、低延迟</td><td>Protobuf <code>.proto</code></td><td>同步 / 流式</td><td>浏览器与跨组织不友好；需网关做协议转换</td></tr>
+<tr><td><b>事件驱动 / 消息队列</b></td><td>状态广播、解耦、削峰、多消费方</td><td>事件 Schema（AsyncAPI / CloudEvents）</td><td>异步，供方推送</td><td>至少一次投递 → 消费方必须幂等；顺序与回溯复杂</td></tr>
+<tr><td><b>Webhook / 回调</b></td><td>供方主动通知外部系统、第三方集成</td><td>回调契约 + 签名</td><td>异步，供方推送</td><td>需重试队列、签名验真、投递可观测与死信</td></tr>
+<tr><td><b>文件批量 / ETL</b></td><td>初始化基线、日终对账、大批量数据交换</td><td>文件规格（CSV/Parquet + checksum）</td><td>定时批量</td><td>时延高；需文件命名、编码、完整性校验与重放机制</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>选型决策路径：</b>需要跨组织/对外开放 → REST；多端字段需求差异大 → GraphQL；内部高频强类型 → gRPC；一对多广播且可异步 → 事件驱动；对方是外部 SaaS 且只接受回调 → Webhook；数据量超单次接口上限或需日终比对 → 文件批量。<b>推模式（回传/事件）与拉模式（查询）两条腿覆盖绝大多数场景</b>，不为想象中的需求叠加新协议。</div>
+<div class="callout"><b>跨形态不变的三条：</b>① 任何形态都要有机器可读契约；② 任何写入路径都要有幂等键；③ 任何异步路径都要有投递记录 + 死信 + 补偿。形态换了这三条不换。</div>
+
+<div class="sec" id="sec15"><span class="num">15</span><h2>HTTP 方法与状态码速查</h2><span class="tag">RFC 9110</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:14%">方法</th><th style="width:12%">安全</th><th style="width:12%">幂等</th><th style="width:28%">典型用途</th><th>易错点</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code></td><td>是</td><td>是</td><td>查询、拉取</td><td>不要用 GET 带 body 做复杂查询；参数过长改 POST 查询并显式声明只读</td></tr>
+<tr><td><code>POST</code></td><td>否</td><td><b>否</b></td><td>创建、提交、动作类</td><td>必须有幂等键；勿用 POST 承担全部读写</td></tr>
+<tr><td><code>PUT</code></td><td>否</td><td>是</td><td>整体替换（资源 URI 由客户端给定）</td><td>语义是替换不是更新；部分字段缺失应按规格声明处理</td></tr>
+<tr><td><code>PATCH</code></td><td>否</td><td><b>否</b></td><td>局部更新</td><td>并发下需 ETag / <code>If-Match</code> 或幂等键防丢失更新</td></tr>
+<tr><td><code>DELETE</code></td><td>否</td><td>是</td><td>删除</td><td>重复删除应返回一致结果，不要第二次报 404 让调用方误判</td></tr>
+<tr><td><code>HEAD</code> / <code>OPTIONS</code></td><td>是</td><td>是</td><td>元信息 / CORS 预检</td><td>HEAD 响应不得带 body</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:14%">状态码</th><th style="width:30%">语义</th><th>在本手册中的用法</th></tr></thead>
+<tbody>
+<tr><td><code>200</code> / <code>201</code> / <code>202</code> / <code>204</code></td><td>成功 / 已创建 / 已受理 / 无内容</td><td><code>202</code> 必须配状态查询资源；<code>201</code> 带 <code>Location</code></td></tr>
+<tr><td><code>400</code> / <code>422</code></td><td>请求格式错 / 语义校验不通过</td><td><code>422</code> 用于同幂等键不同 payload、业务字段自洽失败</td></tr>
+<tr><td><code>401</code> / <code>403</code></td><td>未认证 / 无权限</td><td>仅这两个表达认证授权问题</td></tr>
+<tr><td><code>404</code></td><td>资源不存在</td><td><b>不用于「查询无结果」</b>——无结果返回 200 + 空列表</td></tr>
+<tr><td><code>409</code> / <code>412</code></td><td>状态冲突 / 前置条件失败</td><td>状态机跳态、ETag 不匹配时可用（须在规格书声明）</td></tr>
+<tr><td><b><code>429</code></b></td><td>限流</td><td><b>唯一允许表达「系统保护」的 4xx</b>，必带 <code>Retry-After</code></td></tr>
+<tr><td><code>500</code> / <code>502</code> / <code>503</code> / <code>504</code></td><td>未捕获异常 / 网关错 / 不可用 / 超时</td><td>归入「系统错」可重试；<code>503</code> 可带 <code>Retry-After</code></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>「安全」与「幂等」是两个独立概念：</b>安全 = 不修改服务端状态；幂等 = 重复执行效果与一次相同。<code>DELETE</code> 幂等但不安全，<code>POST</code> 既不幂等也不安全。混淆这两者会写出「GET 改数据」或「PUT 当 PATCH 用」的接口。</div>
+
+<div class="sec" id="sec16"><span class="num">16</span><h2>三种分页方案对比</h2><span class="tag">含 SQL 骨架</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:18%">方案</th><th style="width:24%">机制</th><th style="width:22%">优点</th><th style="width:20%">缺点</th><th>适用</th></tr></thead>
+<tbody>
+<tr><td><b>Offset 分页</b></td><td><code>LIMIT n OFFSET m</code></td><td>实现简单，可跳页，总数易得</td><td>深翻页慢；数据变动时重复/漏行</td><td>后台管理、静态小数据集</td></tr>
+<tr><td><b>Keyset / 游标</b></td><td><code>WHERE sort_key &gt; last_value ORDER BY sort_key LIMIT n</code></td><td>稳定、深翻页性能恒定</td><td>不能随意跳页；需唯一排序键</td><td><b>增量拉取、大数据量首选</b></td></tr>
+<tr><td><b>Page Token</b></td><td>服务端签发不透明 token（内部可封装 keyset 状态）</td><td>隐藏实现、可携带过滤条件快照、防篡改</td><td>token 需签名/过期策略；调试不直观</td><td>对外公开 API（Google AIP 用法）</td></tr>
+</tbody>
+</table>
+</div>
+<pre>-- Keyset 分页骨架：排序键必须唯一（复合键兜底）
+SELECT id, biz_code, updated_at, qty
+FROM   t_order
+WHERE  (updated_at, id) &gt; (:last_time, :last_id)   -- 复合游标，防同时间戳并列
+  AND  updated_at &lt; :server_time                    -- 上限固定，保证本批快照一致
+ORDER BY updated_at ASC, id ASC
+LIMIT  :page_size;                                  -- page_size 必须有上限
+
+-- 响应回传 nextCursor = 末行的 (updated_at, id)，调用方原样带回
+-- 增量水位口径：水位 = 数据库时间 - 重叠窗口；同批内按业务键幂等去重</pre>
+<div class="callout"><b>三条硬要求：</b>① <code>ORDER BY</code> 必须含唯一键（如 <code>id</code>），否则翻页顺序不稳定；② <code>pageSize</code> 必须有上限且响应带 <code>serverTime</code> / <code>nextCursor</code>；③ 增量水位要回退重叠窗口 + 幂等去重，防长事务导致漏数。</div>
+
+<div class="sec" id="sec17"><span class="num">17</span><h2>幂等实现骨架</h2><span class="tag">可直接改参数落地</span></div>
+
+<div class="why">幂等不是「加个唯一索引」就完事，它包含：键的归属、并发同键、结果回放、指纹校验、过期清理、查询确认六个环节。下面是与具体语言无关的实现骨架。</div>
+<pre>/* 1) 幂等记录表：唯一约束是最后防线 */
+CREATE TABLE api_idempotency (
+  idem_key        VARCHAR(128) PRIMARY KEY,   -- 客户端生成或业务键组合
+  fingerprint     CHAR(64)     NOT NULL,      -- SHA256(规范化后的请求体)
+  status          VARCHAR(16)  NOT NULL,      -- IN_PROGRESS / DONE / FAILED
+  response_json   TEXT,                       -- 首次成功结果，用于回放
+  biz_id          VARCHAR(64),                -- 首次产生的资源标识
+  created_at      DATETIME     NOT NULL,
+  expire_at       DATETIME     NOT NULL       -- 保留期 >= 90 天
+);
+
+/* 2) 服务端处理流程（伪码） */
+BEGIN;
+  row = SELECT ... WHERE idem_key = :key FOR UPDATE;   -- 或先 INSERT ... ON CONFLICT DO NOTHING
+  IF row EXISTS:
+      IF row.fingerprint != SHA256(canonical(body)): RETURN 422;  -- 同键不同 payload
+      IF row.status = 'DONE':   RETURN 200, row.response_json, idempotentRepeat=true;
+      IF row.status = 'IN_PROGRESS': RETURN 200, idempotentRepeat=true;  -- 不等待、不排队
+  ELSE:
+      INSERT (key, fingerprint, 'IN_PROGRESS', now(), now()+90d);
+  COMMIT;
+
+  /* 业务处理在事务外执行，三层校验全部在接口层完成 */
+  err = validate_format(body) || validate_refs(body) || validate_business(body);
+  IF err: UPDATE status='FAILED'; RETURN 业务错/校验错(不可重试);
+
+  result = do_business(body);      -- 内部写库仍需本地唯一约束兜底
+  UPDATE status='DONE', response_json=:result, biz_id=:id WHERE idem_key=:key;
+  RETURN 200, result, idempotentRepeat=false;
+
+/* 3) 调用方超时后的确认路径（铁律 5） */
+超时/系统错 → 先调 GET /resources/{bizId} 或 GET /idempotency/{key}/result
+            → 查到即视为成功；未查到才允许带「同一幂等键」重发</pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:24%">环节</th><th>易错点</th></tr></thead>
+<tbody>
+<tr><td><b>键的生成</b></td><td>必须由调用方生成并持久化，不能用「当前时间戳」或每次现算 UUID——重发时键变了幂等即失效</td></tr>
+<tr><td><b>规范化指纹</b></td><td>先做字段排序 / 去空白 / 统一数值格式再算 SHA256，否则同一语义请求因键序不同被判 422</td></tr>
+<tr><td><b>并发同键</b></td><td>第二个请求不等待、直接返回首次结果；用 <code>INSERT ... ON CONFLICT DO NOTHING</code> 抢占，别用长事务锁</td></tr>
+<tr><td><b>结果回放</b></td><td>回放的是<b>首次成功响应</b>（含首次生成的资源 ID），不是重新执行业务</td></tr>
+<tr><td><b>保留与清理</b></td><td>≥ 90 天；清理以「对账连续零差异」为前提，避免清理后旧重放穿透</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="sec" id="sec18"><span class="num">18</span><h2>重试退避与抖动</h2><span class="tag">预算与雪崩防护</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">抖动策略</th><th style="width:36%">取值方式</th><th>特点</th></tr></thead>
+<tbody>
+<tr><td>无抖动</td><td><code>base × 2^n</code></td><td>所有客户端同步重试 → <b>惊群</b>，故障恢复期二次打挂</td></tr>
+<tr><td>Full Jitter</td><td><code>random(0, base × 2^n)</code></td><td>分散最彻底，平均等待偏短</td></tr>
+<tr><td>Equal Jitter</td><td><code>cap/2 + random(0, cap/2)</code></td><td>兼顾下限与分散度</td></tr>
+<tr><td>Decorrelated</td><td><code>min(cap, random(base, prev × 3))</code></td><td>各客户端节奏彻底解耦，AWS 架构博客推荐</td></tr>
+</tbody>
+</table>
+</div>
+<pre>/* 退避预算示例：30s → 2min → 8min，共 3 次，带 cap 与 Full Jitter */
+cap_i = min(MAX_CAP, BASE * 2**i)          // BASE=30s, MAX_CAP=8min
+wait  = random(0, cap_i)                  // 抖动，避免同步重试
+重试仅允许：系统错 / 429 / 超时
+禁止重试：业务错、校验错、同键不同 payload 的 422
+3 次耗尽 → 写死信表 → 转人工，不再自动重试
+
+/* 超时预算（deadline propagation）：防止层层重试把总时延放大 */
+入口设定总 deadline（如 5s），沿调用链透传剩余时间；
+每一跳的重试次数 × 单跳超时 之和 不得超过剩余 deadline；
+下游已无预算时直接快速失败，不再发起重试。</pre>
+<div class="callout"><b>重试的三个前置条件：</b>① 操作有幂等键；② 错误分类明确（只重试系统错）；③ 有全局超时预算与死信出口。缺任何一条，重试都会把「偶发抖动」放大成「重复数据 + 雪崩」。</div>
+
+<div class="sec" id="sec19"><span class="num">19</span><h2>版本化与破变检测</h2><span class="tag">演进纪律</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:20%">策略</th><th style="width:26%">形式</th><th style="width:24%">优点</th><th>代价 / 代表</th></tr></thead>
+<tbody>
+<tr><td><b>路径版本</b></td><td><code>/api/v1/orders</code></td><td>直观、网关路由简单、缓存键清晰</td><td>URL 与资源身份耦合；Google AIP</td></tr>
+<tr><td><b>查询参数版本</b></td><td><code>?api-version=2026-01</code></td><td>URI 稳定，可按日期版本化</td><td>易被缓存/代理忽略；Microsoft</td></tr>
+<tr><td><b>请求头 / Media Type</b></td><td><code>Accept: application/vnd.x.v2+json</code></td><td>资源与表示分离，内容协商规范</td><td>调试与网关配置复杂；Zalando 倾向</td></tr>
+<tr><td><b>兼容演进（不升版）</b></td><td>只加字段、忽略未知字段</td><td>零迁移成本</td><td>要求消费方严格遵守前向兼容；Zalando 首选</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:26%">变更类型</th><th style="width:20%">兼容？</th><th>处理方式</th></tr></thead>
+<tbody>
+<tr><td>新增可选响应字段 / 可选请求字段</td><td><b>兼容</b></td><td>小版本；消费方忽略未知字段</td></tr>
+<tr><td>新增枚举值</td><td><b>条件兼容</b></td><td>消费方必须有 default 分支，否则视为破变</td></tr>
+<tr><td>新增必填请求字段、改字段类型/语义、改单位</td><td><b>破变</b></td><td>升大版本，老版本保留期写死</td></tr>
+<tr><td>删字段 / 删接口 / 改错误码语义</td><td><b>破变</b></td><td>大版本 + 提前书面通知 + 废弃台账</td></tr>
+<tr><td>放宽校验、放宽限流</td><td>兼容</td><td>小版本，但需回归性能评估</td></tr>
+<tr><td>收紧校验、收紧限流</td><td><b>破变</b></td><td>按破变流程处理，不可当作「修复」静默上线</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>破变检测自动化：</b>在 CI 中对比新旧 OpenAPI 描述（OpenAPI diff 类工具），把上表判为破变的变更直接卡住合并；同时维护 API 清单（版本 / 环境 / owner / 废弃日期），对应 OWASP API9「资产管理不当」。老版本保留期与下线提前通知必须写死在规范里，不能靠口头约定。</div>
+
+<div class="sec" id="sec20"><span class="num">20</span><h2>契约测试与 CI 门禁</h2><span class="tag">让规范自动生效</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:22%">层次</th><th style="width:26%">工具 / 手段</th><th>检查什么</th></tr></thead>
+<tbody>
+<tr><td><b>规格 lint</b></td><td>Spectral 规则集（extends <code>spectral:oas</code>）</td><td>命名 casing、字段必填、格式声明、版本号、错误体一致性</td></tr>
+<tr><td><b>破变检测</b></td><td>OpenAPI diff（新旧描述比对）</td><td>第 19 章判为破变的字段/枚举/必填变更</td></tr>
+<tr><td><b>契约测试</b></td><td>消费者驱动契约（Pact 类）</td><td>消费方期望的字段与交互是否被供方满足；供方改动不破坏已有消费者</td></tr>
+<tr><td><b>Mock 一致性</b></td><td>由 OpenAPI 生成 Mock Server</td><td>联调环境 Mock 与规格书逐字段一致，禁止手写 Mock 漂移</td></tr>
+<tr><td><b>错误码登记校验</b></td><td>常量与登记表自动比对</td><td>未登记的错误码出现在报文中 → 构建失败</td></tr>
+<tr><td><b>运行时验证</b></td><td>网关 / 中间件按 Schema 校验</td><td>请求与响应是否真的符合规格（含响应校验，常被漏掉）</td></tr>
+</tbody>
+</table>
+</div>
+<pre># .spectral.yaml（示意）
+extends: ["spectral:oas"]
+rules:
+  # 组织自定义规则：命名、必填描述、错误体统一、版本策略
+  operation-description: error
+  no-trailing-slash: error
+  # 自定义规则示例：所有响应必须声明 application/problem+json 错误体
+  # 所有 2xx 必须声明 schema；所有集合响应必须带分页字段
+
+# CI 门禁顺序（任一失败即阻断合并）
+1 规格 lint  →  2 破变 diff  →  3 契约测试  →  4 报文样例校验  →  5 错误码登记比对</pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:24%">用例分类</th><th>必测项</th></tr></thead>
+<tbody>
+<tr><td><b>功能</b></td><td>正常链路、每个状态迁移、每种查询模式与响应结构映射</td></tr>
+<tr><td><b>异常</b></td><td>超时、重复提交（幂等）、乱序、非法枚举、不存在的引用/主数据、依赖不可用</td></tr>
+<tr><td><b>边界</b></td><td>0 值、负数、超长字段、空列表、单批上限 ±1、深翻页</td></tr>
+<tr><td><b>并发</b></td><td>同一业务键并发提交（验证「不等待直接返回」）、水位推进与 ACK 竞态</td></tr>
+<tr><td><b>性能</b></td><td>峰值按日均 ×1.5 预估；单批上限的 P95；限流阈值下行为一致</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>关键判断：</b>有规范没自动化，规范会在第三个迭代开始失效。把条款写进 lint 规则、把检查单嵌进需求评审模板（未勾完不通过评审），才叫落地。</div>
+
+<div class="sec" id="sec21"><span class="num">21</span><h2>报文样例库</h2><span class="tag">7 个场景</span></div>
+
+<div class="why">规格书要求 ≥3 个真实报文样例（含 1 个错误样例）。下面给出 7 个可直接改字段复用的骨架，覆盖成功、幂等回放、校验错、业务错、限流、系统错、分页响应。</div>
+
+<div class="callout"><b>样例库按两套错误体系混排，取用时必须成套。</b>①②④⑦ 属「统一 code 体系」（HTTP 恒 200）；③⑤⑥ 的 4xx/5xx 属「Problem Details 体系」。一份规格书只能选一套，不得把两组样例同时抄进同一份合同——这正是第 04 章「分页、错误体、版本策略必须成套选定」在报文层的体现。</div>
+
+<details open><summary>① 写入成功（首次处理）</summary>
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "code": 0, "message": "OK",
+  "data": { "bizId": "ORD-20261214-0001", "idempotentRepeat": false } }</pre></details>
+
+<details><summary>② 幂等重复（回放首次结果，HTTP 仍 200）</summary>
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+Idempotency-Replayed: true
+
+{ "code": 0, "message": "OK",
+  "data": { "bizId": "ORD-20261214-0001", "idempotentRepeat": true } }
+# 注：Idempotency-Replayed 为自定义响应头；IETF 草案只规定请求头 Idempotency-Key，
+#     是否回传回放标识须双方写入规格书，不可假定对方实现。</pre></details>
+
+<details><summary>③ 校验错（RFC 9457，不可重试）</summary>
+<pre>HTTP/1.1 422 Unprocessable Content
+Content-Type: application/problem+json
+
+{
+  "type": "https://developer.example.com/problems/invalid-field",
+  "title": "Field validation failed",
+  "status": 422,
+  "detail": "qty must be a decimal string with explicit qtyUnit",
+  "instance": "/api/v1/orders/submit",
+  "errors": [ { "field": "qty", "code": "V-0102", "message": "数量须为字符串" } ]
+}
+# 注：errors 为扩展成员，客户端 MUST 忽略不认识的扩展。</pre></details>
+
+<details><summary>④ 业务错（不可重试，修数据后重新提交）</summary>
+<pre># 方案 A：统一 code 体系（HTTP 恒 200，业务结果看 code）
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "code": 10203, "message": "单据状态不符：当前已完成，不允许下发", "data": null }
+
+# 方案 B：Problem Details 体系（409 表达业务冲突）
+HTTP/1.1 409 Conflict
+Content-Type: application/problem+json
+
+{ "type": "https://developer.example.com/problems/invalid-state",
+  "title": "Invalid state transition", "status": 409,
+  "detail": "当前已完成，不允许下发" }
+
+# 二选一，不可混用；调用方按「不可重试」处理，修数据后重新提交</pre></details>
+
+<details><summary>⑤ 限流（唯一允许的系统保护型 4xx）</summary>
+<pre>HTTP/1.1 429 Too Many Requests
+Retry-After: 30
+Content-Type: application/problem+json
+
+{ "type": "about:blank", "title": "Too Many Requests", "status": 429,
+  "detail": "QPS 上限 50，请按 Retry-After 退避重试" }</pre></details>
+
+<details><summary>⑥ 系统错（可退避重试，快速失败）</summary>
+<pre>HTTP/1.1 503 Service Unavailable
+Retry-After: 30
+Content-Type: application/problem+json
+
+{ "type": "https://developer.example.com/problems/dependency-down",
+  "title": "Dependency unavailable", "status": 503,
+  "detail": "下游依赖故障，已快速失败；请按退避策略重试" }
+
+# 调用方：仅此类 + 429 + 超时重试；超时后先查结果再决定重发</pre></details>
+
+<details><summary>⑦ 分页查询成功（游标 + serverTime）</summary>
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{ "code": 0, "message": "OK",
+  "data": {
+    "serverTime": "2026-12-14 11:00:00",
+    "nextCursor": "2026-12-14 10:59:58|900123",
+    "isLastPage": false,
+    "list": [
+      { "id": "900123", "bizCode": "ORD-0001",
+        "qty": "120.00000", "qtyUnit": "BOX",
+        "updatedAt": "2026-12-14 10:59:58" }
+    ]
+  }
+}
+# 注：数量一律字符串；无结果时返回 200 + list: [] + isLastPage: true，不用 404。</pre></details>
+
+<div class="callout"><b>样例的两个作用常被低估：</b>一是作为契约测试与 Mock 的输入（样例必须能被 Schema 校验通过）；二是作为「三处命名一致」的核对基准（规格书字段名 = 报文字段名 = 落库字段名）。</div>
+
+<div class="sec" id="sec22"><span class="num">22</span><h2>面向 Agent 消费的接口</h2><span class="tag">AI 时代增量</span></div>
+
+<div class="why">当调用方从「确定性的程序」变成「会试探、会重试、会组合调用的模型」，契约的薄弱点会被放大。本章是把前述条款迁移到 Agent 场景的推演，不替代原文，也不改变任何一条基础纪律。</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:24%">Agent 消费者的特性</th><th style="width:32%">对接口设计的新要求</th><th>对应本手册条款</th></tr></thead>
+<tbody>
+<tr><td>会重复调用、会自行重试</td><td>幂等从「义务」升级为<b>默认前提</b>；所有写操作必须可安全重放</td><td>铁律 3、5 / 第 06、17 章</td></tr>
+<tr><td>靠契约文本理解工具</td><td>OpenAPI 描述要写清用途、边界、示例与失败含义，<b>机器可读优先于人类排版</b></td><td>第 01、02、20 章</td></tr>
+<tr><td>对格式负担敏感</td><td>参数命名贴近自然语义、减少不必要的转义与嵌套；防错设计（强制绝对路径等）比事后纠错便宜</td><td>第 05 章</td></tr>
+<tr><td>需要知道「下一步做什么」</td><td>错误信息要<b>可恢复</b>：区分「改报文重试」/「修数据后重提」/「不可重试」并给出动作，而非只给一个码</td><td>第 06、18、21 章</td></tr>
+<tr><td>会组合多接口完成目标</td><td>只读 / 写入接口显式分离；高风险操作要求确认；权限边界与停止条件在接口层而非提示词里</td><td>第 08、15 章</td></tr>
+<tr><td>输出要被程序继续消费</td><td>结构化响应 + 严格 Schema，禁止把关键状态藏在自然语言 <code>message</code> 里</td><td>第 05、20 章</td></tr>
+<tr><td>调用链需要复盘</td><td>留痕要能按会话 / 幂等键回放完整轨迹（transcript），含工具入参、结果、耗时与重试次数</td><td>第 09 章</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>明确不做：</b>① 不把自然语言当作接口契约（自然语言是交互层，契约仍是 Schema）；② 不把权限判断交给调用方自觉（后端权威校验不可省）；③ 不为 Agent 单独开一套无幂等、无留痕的「快捷通道」。Agent 只是新的消费者，不是豁免条款的理由。</div>
+
+<div class="sec" id="sec23"><span class="num">23</span><h2>阈值与争议裁定速查</h2><span class="tag">评审用</span></div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:34%">项</th><th style="width:24%">建议值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>幂等记录保留期</td><td>≥ 90 天</td><td>清理以对账连续零差异为前提</td></tr>
+<tr><td>分页单批上限</td><td>数百 ~ 数千行</td><td>「上限 ±1」必须有用例；深翻页用 keyset</td></tr>
+<tr><td>增量重叠窗口</td><td>分钟级（如 5 分钟）</td><td>按最长事务与主从延迟定，不是随便取</td></tr>
+<tr><td>重试次数 / 退避</td><td>3 次 / 30s → 2min → 8min + 抖动</td><td>耗尽进死信转人工</td></tr>
+<tr><td>大字段截断阈值</td><td>64KB</td><td>存 SHA256 摘要 + 外链</td></tr>
+<tr><td>单文件上限</td><td>10MB 量级</td><td>超限走文件服务器中转，接口只传文件 ID</td></tr>
+<tr><td>系统错率告警线</td><td>&gt; 1%</td><td>分母不含业务错</td></tr>
+<tr><td>老版本保留期 / 下线通知</td><td>≥ 3 个月 / 提前 1 个月</td><td>写死在规范里</td></tr>
+<tr><td>编码类字段长度预留</td><td>varchar(60)</td><td>防编码规则变更放不下</td></tr>
+<tr><td>回切触发</td><td>差异率 &gt; 0.5% 且未清零 / 长时间不可用 / 错账影响过账</td><td>决策人单方拍板，不搞委员会表决</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:40%">常见争议</th><th>裁定口径</th></tr></thead>
+<tbody>
+<tr><td>查询无结果返回 200 还是 404？</td><td><b>200 + 空列表 + isLastPage=true</b>；404 只表示资源本身不存在</td></tr>
+<tr><td>业务错误要不要用 4xx？</td><td>二选一且不混用：统一 <code>code</code> 体系（HTTP 200）或 Problem Details（<code>409</code> 等业务冲突）；网关告警口径随之对齐</td></tr>
+<tr><td>部分成功还是整批拒收？</td><td><b>默认整批拒收</b> + 逐条错误明细；部分成功须在规格书显式声明</td></tr>
+<tr><td>幂等键放 header 还是 body？</td><td>优先 <code>Idempotency-Key</code> 头（IETF 草案方向）；若用业务键组合则写进规格书并保证重发时不变</td></tr>
+<tr><td>新增字段要不要通知所有消费方？</td><td>不需要——前提是消费方<b>忽略未知字段</b>；做不到就别宣称兼容演进</td></tr>
+<tr><td>限流算不算业务错、进不进成功率？</td><td>429 属系统保护，归入系统错可重试；不进业务错治理清单</td></tr>
+<tr><td>超时后能不能直接重发？</td><td>不能。先调查询/幂等结果接口确认，未查到才允许带同一幂等键重发</td></tr>
+<tr><td>要不要上请求签名、nonce 防重放？</td><td>内网 + 白名单 + 独立账号 + mTLS 已覆盖时不必；出现公网开放对接再评估（适用边界，防过度设计）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><b>一句话收敛：</b>手册的价值不在条款数量，而在「风格三件套成套选定 + 六个口径写进规格 + 检查单与 lint 强制」。真正决定成败的仍是幂等键、超时语义、水位 ACK、数值字符串化、忽略未知字段、错误分类这六件事。</div>
+
+
+<div class="foot">来源：<br>
+· <a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener">OpenAPI Specification 3.1</a>（接口描述格式，对齐 JSON Schema 2020-12）<br>
+· RFC 9110（HTTP Semantics）、<a href="https://www.rfc-editor.org/rfc/rfc9457" target="_blank" rel="noopener">RFC 9457 Problem Details for HTTP APIs</a>（2023-07，废弃 7807）、RFC 9651（Structured Field Values）<br>
+· <a href="https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-08" target="_blank" rel="noopener">IETF draft-ietf-httpapi-idempotency-key-header-08</a>（Idempotency-Key 头字段，草案）<br>
+· <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 2023</a><br>
+· <a href="https://google.aip.dev/" target="_blank" rel="noopener">Google API Improvement Proposals</a> / <a href="https://github.com/microsoft/api-guidelines" target="_blank" rel="noopener">Microsoft REST API Guidelines</a> / <a href="https://opensource.zalando.com/restful-api-guidelines/" target="_blank" rel="noopener">Zalando RESTful API and Event Guidelines</a><br>
+本页为通用规范中文整理与解读（23 章：两层体系 + 骨架 + 六铁律 + 三大指南对照 + OWASP 对照 + 形态选型 + 协议/分页/幂等实现骨架 + 版本化与 CI 门禁 + 7 个报文样例 + Agent 消费约定 + 可勾选检查单 + 争议裁定速查），不绑定任何业务系统；第 13 章之后含基于工程实践的推演内容，已在对应章节标注，具体条款以原文为准。本地单文件 HTML，零依赖。</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+function initCheck(){
+  var KEY='api-handbook-checklist-v1';
+  var boxes=[].slice.call(document.querySelectorAll('.chk'));
+  var num=document.getElementById('doneNum');
+  var reset=document.getElementById('resetBtn');
+  function save(){
+    try{ localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked;}))); }catch(e){}
+  }
+  function sync(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    num.textContent=n;
+    boxes.forEach(function(b){ b.closest('.item').classList.toggle('picked',b.checked); });
+  }
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(Array.isArray(saved)){ boxes.forEach(function(b,i){ b.checked=!!saved[i]; }); }
+  }catch(e){}
+  boxes.forEach(function(b){b.addEventListener('change',function(){sync();save();});});
+  reset.addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;});
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    sync();
+  });
+  sync();
+}
+/* 打印前展开所有折叠区，避免打印稿丢内容；打印后还原原状态 */
+function initPrint(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    var ds=[].slice.call(document.querySelectorAll('details'));
+    opened=ds.filter(function(d){return d.open;});
+    ds.forEach(function(d){d.open=true;});
+  });
+  window.addEventListener('afterprint',function(){
+    document.querySelectorAll('details').forEach(function(d){d.open=false;});
+    opened.forEach(function(d){d.open=true;});
+  });
+}
+initNav();
+initTop();
+initCheck();
+initPrint();
+</script>
+</body>
+</html>
