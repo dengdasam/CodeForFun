@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通俗读物精选 40 本 · 分析字段与推荐说明</title>
+<!--
+  双栏文档站主题（2026-11-10 用户指定），沿用 双栏文档站主题模板.html 的配色/排版。
+  仅追加评分条、四维标签、优先级徽标、双列卡片等组件样式，未改动原有主题变量与布局。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+.sec-note{font-size:12px;color:var(--ink2);margin:0 0 18px;line-height:1.75}
+.sec-note b{color:var(--accent)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+/* 追加组件：书籍卡片 */
+.book{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:15px 18px 16px;margin-bottom:10px}
+.book h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.45}
+.book h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.book .sub{font-size:11.5px;color:var(--ink3);margin:-3px 0 10px}
+.book .sub b{font-weight:600;color:var(--ink2)}
+.dimrow{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.dim{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:2px 8px;background:#FBFDFD}
+.dim em{font-style:normal;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.barline{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2);margin:5px 0}
+.barline .lab{flex:0 0 58px;color:var(--ink3)}
+.barline .track{display:block;flex:1;height:4px;background:var(--line2);border-radius:3px;overflow:hidden}
+.barline .fill{display:block;height:100%;background:var(--accent);border-radius:3px}
+.barline .val{flex:0 0 28px;text-align:right;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.rec{font-size:12.5px;color:var(--ink2);margin:10px 0 0;line-height:1.7}
+.rec .lead{color:var(--ink3);font-size:11px;font-weight:600;letter-spacing:.04em;margin-right:5px}
+.warn{font-size:11.5px;color:var(--ink2);border-top:1px solid var(--line2);margin-top:10px;padding-top:8px}
+.warn .lead{color:var(--ink3);font-size:11px;font-weight:600;letter-spacing:.04em;margin-right:5px}
+.pri{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;border:1px solid var(--accent-line);border-radius:4px;padding:1px 7px;color:var(--accent);background:var(--accent-soft);margin-left:8px;vertical-align:1px}
+.pri.p1{border-color:var(--line);background:var(--paper);color:var(--ink2)}
+.pri.p2{border-color:var(--line2);background:#FAFBFC;color:var(--ink3)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards2 .book{margin-bottom:0}
+.cards2 .book h3{font-size:14px}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards2{grid-template-columns:1fr}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .book,details,.stat,.table-wrap{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">通俗读物精选</div><div class="s">40 本 · 分析与推荐 · 2026-12</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#sec1" class="on"><span>01</span>筛选口径</a>
+<a href="#sec2"><span>02</span>小说 12 本</a>
+<a href="#sec3"><span>03</span>非虚构 28 本</a>
+<a href="#sec4"><span>04</span>优先级与路径</a>
+<a href="#sec5"><span>05</span>避坑与数据口径</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>收录总数</span><b>40</b></div>
+<div class="row"><span>小说 / 非虚构</span><b>12 / 28</b></div>
+<div class="row"><span>9.0+ / 8.5–8.9</span><b>14 / 14</b></div>
+<div class="row"><span>P0 先读</span><b>9</b></div>
+</div>
+<div class="side-status">双维分数为编辑评估，非豆瓣评分；豆瓣分与人数另列，口径见第 05 节。</div>
+<div class="side-foot">数据来源：豆瓣榜单页、豆瓣 TOP250、中信书院书单、人民日报书单、光明网等<br>本地单文件 · 零依赖 · 可打印</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow">阅读指南 · 通俗读物专题 · 双维分析版</div>
+<h1>通俗读物精选 40 本</h1>
+<p class="meta">2026-12-21 &nbsp;·&nbsp; 小说 12 本 + 非虚构 28 本 &nbsp;·&nbsp; 每本附分析字段、适合谁读、优先级与避坑提醒</p>
+</header>
+
+<div class="notice"><b>这份文档解决一个问题：</b>"好看"和"文学性/知识性"是两把尺子，不能混为一谈。小说用 <b>好看度 / 文学性</b> 双维 + 语言·结构·思想·叙事四维拆解；非虚构用 <b>知识增量 / 可读性</b> 双维 + 品类标签。所有双维分数为<b>编辑评估（10 分制）</b>，与表中豆瓣评分无关，仅用于同批横向比较。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">40</div><div class="l">收录总数</div></div>
+<div class="stat"><div class="n">12</div><div class="l">好看小说</div></div>
+<div class="stat"><div class="n">28</div><div class="l">非虚构读物</div></div>
+<div class="stat"><div class="n">14</div><div class="l">豆瓣 9.0+</div></div>
+<div class="stat"><div class="n">9</div><div class="l">P0 先读</div></div>
+</div>
+
+<div class="sec" id="sec1"><span class="num">01</span><h2>筛选口径</h2><span class="tag">两套标准</span></div>
+<p class="sec-note">两批书用两把不同的尺子筛，字段因此也不同。下表是判定规则，具体到每本书的分数与来源见第 02、03 节。</p>
+<div class="table-wrap">
+<table>
+<tr><th style="width:16%">批次</th><th style="width:30%">筛选标准</th><th style="width:27%">分析字段</th><th>推荐说明</th></tr>
+<tr><td><b>小说 12 本</b><br>通俗好看 · 文学性佳</td><td>故事抓人、读起来不费劲，同时在语言/叙事/思想上站得住；已避开前面推过的《活着》《围城》《边城》《长日将尽》《丰乳肥臀》</td><td>好看度 / 文学性 双维编辑分；语言·结构·思想·叙事四维标记（强/中）；作者与体裁</td><td>适合谁读 + 为什么读、P0/P1/P2 优先级、避坑提醒</td></tr>
+<tr><td><b>非虚构 28 本</b><br>通俗读物 · 高分</td><td>豆瓣评分 ≥8.5 且人数 ≥2000；采用<b>单一来源达标即计入</b>口径；中外都要，覆盖历史/科普/社科/心理/随笔等</td><td>知识增量 / 可读性 双维编辑分；品类标签；豆瓣评分与人数、达标来源</td><td>适合谁读 + 为什么读、P0/P1/P2 优先级、避坑提醒</td></tr>
+</table>
+</div>
+<div class="callout" style="margin-top:10px"><b>分数性质提醒：</b>表内"好看度 / 文学性 / 知识增量 / 可读性"是我为横向比较打的编辑分，<b>不是豆瓣分</b>。豆瓣评分与评分人数单独列出，且同一本书因版本不同人数差异极大——口径详见第 05 节。</div>
+
+<div class="sec" id="sec2"><span class="num">02</span><h2>小说 12 本 · 好看与文学性并重</h2><span class="tag">双维 + 四维</span></div>
+<p class="sec-note">按<b>文学性</b>从高到低排列。四维标记（<b>强</b>/中）只标该项在该书中是否为突出优势，未标"强"不等于差。"避坑"一栏专指好看度与文学性落差较大的书。</p>
+
+<div class="book">
+<h3><span class="idx">01</span>许三观卖血记 <span class="pri">P0</span></h3>
+<div class="sub">余华 · 1995 · 长篇小说　|　文学性 <b>8.8</b> · 好看度 <b>9.0</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="dimrow"><span class="dim">叙事 <em>强</em> · 六次卖血的复沓递进</span><span class="dim">语言 <em>强</em> · 极简白话里的荒诞与温情</span><span class="dim">结构 中</span><span class="dim">思想 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想先建立"重复如何变成形式"这个认识的人。<span class="lead">为什么读</span>六次卖血各有惊险，但真正的文学性在于：每次卖血前喝水的动作、卖血后"一盘炒猪肝、二两黄酒"几乎原样复现，意义却一次次变形——从娶妻、到救子、到最后一次无人要他的血。同一场景反复，把一生压缩成一首回环的歌。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">02</span>一句顶一万句 <span class="pri">P0</span></h3>
+<div class="sub">刘震云 · 2009 · 长篇小说　|　文学性 <b>9.3</b> · 好看度 <b>8.8</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">9.3</span></div>
+<div class="dimrow"><span class="dim">语言 <em>强</em> · 绕口令式句式</span><span class="dim">思想 <em>强</em> · 存在性的孤独</span><span class="dim">叙事 中</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>对汉语本身感兴趣、想看"说话"怎么写成小说的人。<span class="lead">为什么读</span>全书都在讲"谁跟谁说得着"，却句句有钩子，像听评书。刘震云发明了一种绕口句式："不是因为 A，而是因为 B，其实是因为 C"——这种层层推进本身就是中国人际关系的语法：话绕着说，心隔着听。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">03</span>了不起的盖茨比 <span class="pri">P0</span></h3>
+<div class="sub">菲茨杰拉德 · 1925 · 长篇小说　|　文学性 <b>9.4</b> · 好看度 <b>8.5</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:94%"></span></span><span class="val">9.4</span></div>
+<div class="dimrow"><span class="dim">语言 <em>强</em> · 象征系统层层咬合</span><span class="dim">叙事 <em>强</em> · 尼克的旁观视角</span><span class="dim">思想 <em>强</em> · 美国梦的幻灭</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>时间有限但想读到文学密度最高的一本的人。<span class="lead">为什么读</span>篇幅极短，一场宴会一场梦，悬疑推进。东卵西卵的地理对立、灰烬谷的工业废墟、隔水的绿光、T.J. 艾克堡的眼睛——每个物象在不同章节反复出现并变形。最后一句把整本书的叙事时间收拢成一句。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">04</span>白鹿原 <span class="pri p1">P1</span></h3>
+<div class="sub">陈忠实 · 1993 · 长篇小说　|　文学性 <b>9.2</b> · 好看度 <b>8.5</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="dimrow"><span class="dim">结构 <em>强</em> · 史诗的多线编织</span><span class="dim">思想 <em>强</em> · 乡土伦理的崩解</span><span class="dim">语言 中</span><span class="dim">叙事 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想读一部乡土中国史诗、愿意花时间的人。<span class="lead">为什么读</span>白鹿两家争斗几十年，人物命运大开大合，一读进去停不下；以家族史写乡土中国的伦理崩解，人性的复杂不被简化。</p>
+<div class="warn"><span class="lead">避坑</span>文学性高于好看度，需要耐心——不是随手翻的书。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">05</span>妻妾成群 <span class="pri p1">P1</span></h3>
+<div class="sub">苏童 · 1984 · 中篇小说　|　文学性 <b>8.9</b> · 好看度 <b>9.0</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:89%"></span></span><span class="val">8.9</span></div>
+<div class="dimrow"><span class="dim">语言 <em>强</em> · 江南物象系统</span><span class="dim">叙事 <em>强</em> · 节制的留白</span><span class="dim">结构 中</span><span class="dim">思想 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>喜欢浓烈故事和细腻意象的人。<span class="lead">为什么读</span>深宅里的争风吃醋，《大红灯笼高高挂》原著。枯井、紫藤、灯笼构成一套江南物象系统；不写性而性在，留白比直白更有压迫感。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">06</span>推拿 <span class="pri p1">P1</span></h3>
+<div class="sub">毕飞宇 · 2008 · 长篇小说　|　文学性 <b>8.8</b> · 好看度 <b>8.7</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:87%"></span></span><span class="val">8.7</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="dimrow"><span class="dim">叙事 <em>强</em> · 以"看不见"重构感官秩序</span><span class="dim">思想 <em>强</em> · 被遮蔽身体里的尊严</span><span class="dim">语言 中</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想看题材新奇、叙事视角的伦理难点怎么被克服的人。<span class="lead">为什么读</span>盲人推拿师的世界，关系网层层展开。它把"看不见"变成一套感官秩序，而不是猎奇式的同情。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">07</span>尘埃落定 <span class="pri p1">P1</span></h3>
+<div class="sub">阿来 · 1998 · 长篇小说　|　文学性 <b>8.8</b> · 好看度 <b>9.0</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="dimrow"><span class="dim">叙事 <em>强</em> · 不可靠叙述者</span><span class="dim">结构 <em>强</em> · 以一人之痴写制度之崩</span><span class="dim">语言 中</span><span class="dim">思想 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>喜欢新鲜视角、不想看标准叙事的人。<span class="lead">为什么读</span>傻子少爷讲土司家族的灭亡，"傻"反而看见别人看不见的东西——不可靠叙述者的极致运用。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">08</span>月亮与六便士 <span class="pri p1">P1</span></h3>
+<div class="sub">毛姆 · 1919 · 长篇小说　|　文学性 <b>8.3</b> · 好看度 <b>9.2</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:83%"></span></span><span class="val">8.3</span></div>
+<div class="dimrow"><span class="dim">叙事 <em>强</em> · 视角反转</span><span class="dim">思想 <em>强</em> · 艺术与生活的代价</span><span class="dim">语言 中</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想看叙事视角诡计、又想要好读故事的人。<span class="lead">为什么读</span>一个中年人突然抛家弃业去画画，开篇就是钩子；叙述者与第一人称的反转，到最后才发现写的是谁。</p>
+<div class="warn"><span class="lead">避坑</span>好看度明显高于文学性——当作一个精彩故事读，别按经典文学的重量期待它。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">09</span>杀死一只知更鸟 <span class="pri">P0</span></h3>
+<div class="sub">哈珀·李 · 1960 · 长篇小说　|　文学性 <b>8.5</b> · 好看度 <b>9.0</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="dimrow"><span class="dim">叙事 <em>强</em> · 儿童视角与成人反思双层</span><span class="dim">思想 <em>强</em> · 偏见中的正义</span><span class="dim">语言 中</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解"体面"如何在偏见中保持的人，也适合亲子共读。<span class="lead">为什么读</span>小孩视角看父亲为黑人辩护，悬念与成长并进。那句"你永远不可能真正了解一个人，除非钻进他的 skin 里走一走"是全书的思想核心。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">10</span>霍乱时期的爱情 <span class="pri p1">P1</span></h3>
+<div class="sub">马尔克斯 · 1985 · 长篇小说　|　文学性 <b>8.7</b> · 好看度 <b>8.6</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:86%"></span></span><span class="val">8.6</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:87%"></span></span><span class="val">8.7</span></div>
+<div class="dimrow"><span class="dim">结构 <em>强</em> · 爱情的百科全书式分类学</span><span class="dim">语言 <em>强</em> · 收起魔幻后的写实笔力</span><span class="dim">叙事 中</span><span class="dim">思想 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想看爱情的所有形态如何被一一陈列的人。<span class="lead">为什么读</span>一场跨越半世纪的等待，把爱情写成百科全书式的分类学；马尔克斯收起魔幻后的写实笔力在这里达到极致。</p>
+<div class="warn"><span class="lead">避坑</span>节奏偏慢，需耐心；不适合想看强情节推进的读者。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">11</span>麦田里的守望者 <span class="pri p2">P2</span></h3>
+<div class="sub">塞林格 · 1951 · 长篇小说　|　文学性 <b>8.6</b> · 好看度 <b>9.2</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:86%"></span></span><span class="val">8.6</span></div>
+<div class="dimrow"><span class="dim">语言 <em>强</em> · 第一人称口语反讽语体</span><span class="dim">思想 <em>强</em> · 青春期的"虚伪"之辨</span><span class="dim">叙事 中</span><span class="dim">结构 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想找回青春期那种怀疑感的人。<span class="lead">为什么读</span>一个少年骂骂咧咧的五天，坏得可爱，读得飞快；脏话里的诚实把青少年的怀疑正当化。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">12</span>基督山伯爵 <span class="pri p2">P2</span></h3>
+<div class="sub">大仲马 · 1844 · 长篇小说　|　文学性 <b>7.5</b> · 好看度 <b>10.0</b></div>
+<div class="barline"><span class="lab">好看度</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">10</span></div>
+<div class="barline"><span class="lab">文学性</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">7.5</span></div>
+<div class="dimrow"><span class="dim">结构 <em>强</em> · 延时揭示的教科书</span><span class="dim">思想 中</span><span class="dim">语言 中</span><span class="dim">叙事 中</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想纯粹爽一把、看复仇故事天花板的人。<span class="lead">为什么读</span>越狱、宝藏、身份置换，爽到极致；文学性在于大仲马把"延时揭示"做成教科书——每一环都在读者最想知之处卡住、转到另一条线。今天所有爽文的节奏模板源头在此。</p>
+<div class="warn"><span class="lead">避坑</span>好看度满分但文学性只算中上——用通俗外壳包着精密结构，别按文学经典期待它的语言与思想。</div>
+</div>
+
+<div class="sec" id="sec3"><span class="num">03</span><h2>非虚构 28 本 · 知识增量与可读性</h2><span class="tag">双维 + 品类</span></div>
+<p class="sec-note">分两段：<b>9.0+ 原达标 14 本</b>（豆瓣≥9.0、人数≥2000）与 <b>8.5–8.9 新补进 14 本</b>（单源达标即计入）。双维分数为编辑评估，豆瓣评分与人数在副标题行列出。<b>P0/P1/P2</b> 为跨两段的统一优先级。</p>
+
+<div class="book">
+<h3><span class="idx">01</span>人类简史 <span class="pri">P0</span></h3>
+<div class="sub">尤瓦尔·赫拉利 · 历史 · 豆瓣 <b>9.1</b> / <b>21.8 万</b>人　|　知识增量 <b>9.2</b> · 可读性 <b>9.0</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想开眼界、愿意接受认知被重构的人。<span class="lead">为什么读</span>21.8 万人验证过的"认知重构"——把农业革命、科学革命、帝国与货币串成一个框架，读完看世界的方式会变。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">02</span>乡土中国 <span class="pri">P0</span></h3>
+<div class="sub">费孝通 · 社科 · 豆瓣 <b>9.2</b> / <b>2.4 万</b>人（上海人民出版社口径）　|　知识增量 <b>9.4</b> · 可读性 <b>8.8</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:94%"></span></span><span class="val">9.4</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解中国基层社会、时间不多的人。<span class="lead">为什么读</span>7 万字讲透差序格局，至今解释力不减——为什么中国人讲关系、讲圈子，这本书给了最清楚的解剖。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">03</span>上帝掷骰子吗 <span class="pri">P0</span></h3>
+<div class="sub">曹天元 · 科普 · 豆瓣 <b>9.2</b> / <b>1.6 万</b>人　|　知识增量 <b>9.2</b> · 可读性 <b>9.3</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">9.3</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想读懂量子力学但怕数学的人。<span class="lead">为什么读</span>国产科普的口碑天花板——把量子力学的百年争论写成有悬念的故事，知识密度和可读性同时拉满。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">04</span>最好的告别 <span class="pri">P0</span></h3>
+<div class="sub">阿图·葛文德 · 医学随笔 · 豆瓣 <b>9.0</b> / <b>1.5 万</b>人　|　知识增量 <b>9.0</b> · 可读性 <b>9.2</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<p class="rec"><span class="lead">适合谁读</span>30 岁后、开始面对父母衰老的人。<span class="lead">为什么读</span>衰老与死亡这个最被回避的话题，被写得清醒又温柔。它讨论的不是"怎么活得久"，而是"怎么活得像人"。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">05</span>枪炮、病菌与钢铁 <span class="pri">P0</span></h3>
+<div class="sub">贾雷德·戴蒙德 · 历史 · 豆瓣 <b>8.8 / 8.9</b> / <b>2.5 万</b>人（TOP250 口径，单源达标）　|　知识增量 <b>9.5</b> · 可读性 <b>8.5</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:95%"></span></span><span class="val">9.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解"为什么是欧洲征服美洲而不是反过来"的人。<span class="lead">为什么读</span>普利策奖作品，环境决定历史的经典框架；2.5 万人的评分是这批里人数最扎实的之一。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">06</span>万历十五年 <span class="pri p1">P1</span></h3>
+<div class="sub">黄仁宇 · 历史 · 豆瓣 <b>9.0</b> / <b>1.7 万</b>人　|　知识增量 <b>9.5</b> · 可读性 <b>8.2</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:95%"></span></span><span class="val">9.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:82%"></span></span><span class="val">8.2</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解制度为何失灵、从微观切口看大历史的人。<span class="lead">为什么读</span>从一个看似平淡的年份切进去，写出整个帝国的结构性困境——"大历史观"的代表作。</p>
+<div class="warn"><span class="lead">避坑</span>字数不多但信息密度高，不是轻松读物。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">07</span>邓小平时代 <span class="pri p1">P1</span></h3>
+<div class="sub">傅高义 · 历史 · 豆瓣 <b>9.1 / 8.8</b> / <b>2.2 万</b>人（单源达标即计入，按您的规则收）　|　知识增量 <b>9.3</b> · 可读性 <b>8.5</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">9.3</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解当代中国的来路的人。<span class="lead">为什么读</span>十年写成的传记式历史，材料扎实、叙事清晰；按您"单源达标即计入"的规则正式收入。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">08</span>明朝那些事儿 <span class="pri p1">P1</span></h3>
+<div class="sub">当年明月 · 历史 · 豆瓣 <b>9.2</b> / <b>4.9 万</b>人　|　知识增量 <b>8.0</b> · 可读性 <b>9.8</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">8.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:98%"></span></span><span class="val">9.8</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想轻松入门明史、先建立兴趣的人。<span class="lead">为什么读</span>把史书写成评书，可读性是这批里最高的；先它建立兴趣，再读《万历十五年》深化。</p>
+<div class="warn"><span class="lead">避坑</span>好看度远高于知识增量——是入门读物，不是史学著作。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">09</span>江城 <span class="pri p1">P1</span></h3>
+<div class="sub">彼得·海斯勒 · 历史·纪实 · 豆瓣 <b>9.0</b> / <b>3.4 万</b>人　|　知识增量 <b>8.5</b> · 可读性 <b>8.8</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想通过外国人的眼睛重新看中国小城的人。<span class="lead">为什么读</span>涪陵两年，一个外人看见了本地人看不见的东西——观察的陌生化让日常重新变得可写。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">10</span>寻路中国 <span class="pri p1">P1</span></h3>
+<div class="sub">彼得·海斯勒 · 历史·纪实 · 豆瓣 <b>9.0</b> / <b>2.8 万</b>人　|　知识增量 <b>8.5</b> · 可读性 <b>8.8</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想从公路和工厂看中国变化的人。<span class="lead">为什么读</span>沿着长城开车、在温州工厂打工，用行走串起转型期的中国——与《江城》是同一双眼睛的两个方向。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">11</span>浪潮之巅 <span class="pri p1">P1</span></h3>
+<div class="sub">吴军 · 科普·科技 · 豆瓣 <b>9.1</b> / <b>2.0 万</b>人　|　知识增量 <b>8.8</b> · 可读性 <b>9.0</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想理解硅谷产业史和技术公司兴衰逻辑的人。<span class="lead">为什么读</span>把 AT&T、IBM、英特尔、谷歌一串公司写成产业变迁的连续剧，案例清楚、判断有据。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">12</span>经济学原理 <span class="pri p1">P1</span></h3>
+<div class="sub">曼昆 · 科普·经济 · 豆瓣 <b>9.1</b> / <b>1.2 万</b>人　|　知识增量 <b>9.3</b> · 可读性 <b>8.5</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">9.3</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想系统建立经济学框架的人。<span class="lead">为什么读</span>十大原理开篇就把整个学科的地基铺好，例子贴近生活，是教材里少有的好读。</p>
+<div class="warn"><span class="lead">避坑</span>部头大、教材感强，适合分阶段读，不适合一口气啃。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">13</span>文学回忆录 <span class="pri p1">P1</span></h3>
+<div class="sub">木心 · 随笔·思想 · 豆瓣 <b>9.2</b> / <b>2.4 万</b>人　|　知识增量 <b>9.2</b> · 可读性 <b>8.8</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想获得一张中外文学地图、又想读漂亮中文的人。<span class="lead">为什么读</span>木心讲世界文学史的课堂记录，判断犀利、语言讲究——文学史本身就是文学作品。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">14</span>我的精神家园 <span class="pri p2">P2</span></h3>
+<div class="sub">王小波 · 随笔·思想 · 豆瓣 <b>9.1</b> / <b>2.2 万</b>人　|　知识增量 <b>8.5</b> · 可读性 <b>9.3</b></div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:93%"></span></span><span class="val">9.3</span></div>
+<p class="rec"><span class="lead">适合谁读</span>想读机智随笔、喜欢反讽的人。<span class="lead">为什么读</span>把常识讲得有趣，把有趣讲成见识——王小波式说理的最佳入口。</p>
+</div>
+
+<div class="cards2">
+
+<div class="book">
+<h3><span class="idx">15</span>时间简史 <span class="pri p2">P2</span></h3>
+<div class="sub">霍金 · 科普 · 豆瓣 <b>8.9</b> / <b>10 万+</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:75%"></span></span><span class="val">7.5</span></div>
+<p class="rec"><span class="lead">适合谁</span>想一窥宇宙论的人。<span class="lead">为什么</span>名气最大的科普书，提供了宏观图景。</p>
+<div class="warn"><span class="lead">避坑</span>名气大但真读起来费劲，入门更推荐《上帝掷骰子吗》。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">16</span>万物简史 <span class="pri p2">P2</span></h3>
+<div class="sub">比尔·布莱森 · 科普 · 豆瓣 <b>8.7</b> / 大样本</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<p class="rec"><span class="lead">适合谁</span>想轻松通览科学史的人。<span class="lead">为什么</span>把宇宙大爆炸到人类出现写成一部有幽默感的通史。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">17</span>自私的基因 <span class="pri p2">P2</span></h3>
+<div class="sub">道金斯 · 科普 · 豆瓣 <b>8.5–8.7</b> / <b>1.2 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:82%"></span></span><span class="val">8.2</span></div>
+<p class="rec"><span class="lead">适合谁</span>想理解进化论底层逻辑的人。<span class="lead">为什么</span>"基因视角"彻底改写看生物行为的方式。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">18</span>失控 <span class="pri p2">P2</span></h3>
+<div class="sub">凯文·凯利 · 科普 · 豆瓣 <b>8.7</b> / <b>1.2 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:78%"></span></span><span class="val">7.8</span></div>
+<p class="rec"><span class="lead">适合谁</span>对科技哲学、系统论感兴趣的人。<span class="lead">为什么</span>预言了网络化时代的许多趋势。</p>
+<div class="warn"><span class="lead">避坑</span>烧脑，需要背景知识。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">19</span>基因传 <span class="pri p1">P1</span></h3>
+<div class="sub">悉达多·穆克吉 · 科普 · 豆瓣 <b>8.7</b> / <b>3,174</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:87%"></span></span><span class="val">8.7</span></div>
+<p class="rec"><span class="lead">适合谁</span>想系统了解基因科学史的人。<span class="lead">为什么</span>兼具科学史与伦理反思，叙事清晰。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">20</span>爱的艺术 <span class="pri p1">P1</span></h3>
+<div class="sub">弗洛姆 · 心理 · 豆瓣 <b>8.8</b> / <b>2.5 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁</span>想理解"爱是一种能力"的人。<span class="lead">为什么</span>篇幅薄、论断锋利，把爱从情感变成可分析的课题。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">21</span>娱乐至死 <span class="pri p1">P1</span></h3>
+<div class="sub">波兹曼 · 社科 · 豆瓣 <b>8.5</b> / <b>1.3 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁</span>想理解媒介如何塑造思维的人。<span class="lead">为什么</span>短小锋利，读短视频时代更觉预言精准。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">22</span>看见 <span class="pri p1">P1</span></h3>
+<div class="sub">柴静 · 纪实 · 豆瓣 <b>8.8</b> / 大样本（TOP500）</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:92%"></span></span><span class="val">9.2</span></div>
+<p class="rec"><span class="lead">适合谁</span>想看记录如何影响公共议题的人。<span class="lead">为什么</span>记者的自我反思与具体的人和事交织，可读性强。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">23</span>巨流河 <span class="pri p1">P1</span></h3>
+<div class="sub">齐邦媛 · 回忆录 · 豆瓣 <b>8.7</b> / 大样本（TOP500）</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<p class="rec"><span class="lead">适合谁</span>想读跨越数十年的家族与时代记忆的人。<span class="lead">为什么</span>以个人命运承载大历史，克制而有分量。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">24</span>心理学与生活 <span class="pri p2">P2</span></h3>
+<div class="sub">津巴多 · 心理 · 豆瓣 <b>8.7</b> / 大样本</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">8.0</span></div>
+<p class="rec"><span class="lead">适合谁</span>想要完整心理学教材的人。<span class="lead">为什么</span>体系最全的心理学入门书之一。</p>
+<div class="warn"><span class="lead">避坑</span>大部头教材，当工具书分阶段读。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">25</span>光荣与梦想 <span class="pri p2">P2</span></h3>
+<div class="sub">曼彻斯特 · 历史 · 豆瓣 <b>8.7</b> / <b>3,793</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:88%"></span></span><span class="val">8.8</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:85%"></span></span><span class="val">8.5</span></div>
+<p class="rec"><span class="lead">适合谁</span>想了解二十世纪美国社会变迁的人。<span class="lead">为什么</span>以编年体写的时代全景，材料丰富。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">26</span>论中国 <span class="pri p2">P2</span></h3>
+<div class="sub">基辛格 · 历史·国际关系 · 豆瓣 <b>8.6</b> / <b>9,729</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:83%"></span></span><span class="val">8.3</span></div>
+<p class="rec"><span class="lead">适合谁</span>想从外部视角看中国外交传统的人。<span class="lead">为什么</span>独特的参与者视角，提供不同于内部叙述的解释框架。</p>
+</div>
+
+<div class="book">
+<h3><span class="idx">27</span>全球通史 <span class="pri p2">P2</span></h3>
+<div class="sub">斯塔夫里阿诺斯 · 历史 · 豆瓣 <b>9.2</b> / <b>1.1 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">8.0</span></div>
+<p class="rec"><span class="lead">适合谁</span>想要完整世界史框架的人。<span class="lead">为什么</span>全球视角而非欧洲中心，框架宏大。</p>
+<div class="warn"><span class="lead">避坑</span>大部头，适合作为案头参考。</div>
+</div>
+
+<div class="book">
+<h3><span class="idx">28</span>社会心理学 <span class="pri p2">P2</span></h3>
+<div class="sub">戴维·迈尔斯 · 心理·社科 · 豆瓣 <b>9.0</b> / <b>1.2 万</b>人</div>
+<div class="barline"><span class="lab">知识增量</span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val">9.0</span></div>
+<div class="barline"><span class="lab">可读性</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">8.0</span></div>
+<p class="rec"><span class="lead">适合谁</span>想系统理解人与社会关系的人。<span class="lead">为什么</span>体系完整、证据扎实。</p>
+<div class="warn"><span class="lead">避坑</span>教材体量，宜参照阅读而非通读。</div>
+</div>
+
+</div><!-- /cards2 -->
+
+<div class="sec" id="sec4"><span class="num">04</span><h2>优先级与阅读路径</h2><span class="tag">P0 / P1 / P2</span></div>
+<p class="sec-note"><b>P0</b> = 先读，综合价值最高、门槛适中；<b>P1</b> = 第二梯队，按兴趣补；<b>P2</b> = 特定需求或需耐心，按需取。优先级是综合"双维分数 × 人数扎实度 × 阅读门槛"给出的编辑判断。</p>
+<div class="table-wrap">
+<table>
+<tr><th style="width:10%">优先级</th><th style="width:44%">小说</th><th>非虚构</th></tr>
+<tr><td><b>P0</b><br>先读 9 本</td><td>许三观卖血记、一句顶一万句、了不起的盖茨比、杀死一只知更鸟</td><td>人类简史、乡土中国、上帝掷骰子吗、最好的告别、枪炮病菌与钢铁</td></tr>
+<tr><td><b>P1</b><br>第二梯队</td><td>白鹿原、妻妾成群、推拿、尘埃落定、月亮与六便士、霍乱时期的爱情</td><td>万历十五年、邓小平时代、明朝那些事儿、江城、寻路中国、浪潮之巅、经济学原理、文学回忆录、基因传、爱的艺术、娱乐至死、看见、巨流河</td></tr>
+<tr><td><b>P2</b><br>按需 / 需耐心</td><td>麦田里的守望者、基督山伯爵</td><td>时间简史、万物简史、自私的基因、失控、我的精神家园、心理学与生活、光荣与梦想、论中国、全球通史、社会心理学</td></tr>
+</table>
+</div>
+<div class="callout" style="margin-top:12px"><b>四条推荐路径：</b><br>
+① <b>快速建立文学审美</b> → 许三观卖血记 → 一句顶一万句 → 了不起的盖茨比<br>
+② <b>想理解中国</b> → 乡土中国 → 万历十五年 → 邓小平时代 → 江城 / 寻路中国<br>
+③ <b>想开眼界</b> → 人类简史 → 上帝掷骰子吗 → 枪炮、病菌与钢铁<br>
+④ <b>想面对自己</b> → 最好的告别 → 爱的艺术 → 麦田里的守望者</div>
+
+<div class="sec" id="sec5"><span class="num">05</span><h2>避坑与数据口径</h2><span class="tag">局限说明</span></div>
+<details open>
+<summary>避坑：好看 ≠ 文学性，也 ≠ 知识增量</summary>
+<ul>
+<li><b>小说里好看度远高于文学性的</b>：《基督山伯爵》（10.0 / 7.5）、《月亮与六便士》（9.2 / 8.3）——用通俗外壳包着精密结构，当精彩故事读最合适。</li>
+<li><b>文学性高于好看度、需要耐心的</b>：《白鹿原》《霍乱时期的爱情》。</li>
+<li><b>非虚构里好看度远低于知识增量的</b>：《时间简史》（9.0 / 7.5）、《失控》（9.0 / 7.8）、《心理学与生活》（9.0 / 8.0）、《全球通史》（9.0 / 8.0）——名气大或体系全，但真读费劲。</li>
+<li><b>入门 vs 深化要分清</b>：《明朝那些事儿》（可读性 9.8 / 知识增量 8.0）是入门，先它建立兴趣，再读《万历十五年》（9.5 / 8.2）深化。</li>
+</ul>
+</details>
+<details>
+<summary>数据口径：评分与人数怎么取的</summary>
+<ul>
+<li><b>双维分数是编辑评估</b>，10 分制，只用于同批横向比较；与豆瓣评分不是一回事，表中已分开列。</li>
+<li><b>人数门槛</b>：图书 ≥2000 人。非虚构采用"单一来源达标即计入"的宽松口径（《邓小平时代》《枪炮、病菌与钢铁》即据此收录）。</li>
+<li><b>同书多版本人数差异极大</b>：《乡土中国》不同版本从 814 人到 6 万人都有，本表按上海人民出版社主流版（2.4 万）取数；《人类简史》从 2016 年的 4.3 万累加到 21.8 万，取最新值。</li>
+<li><b>评分数字冲突的按您的规则并列展示</b>：《枪炮、病菌与钢铁》三个来源给 8.7 / 8.8 / 8.9，《邓小平时代》给 8.8 / 8.9 / 9.1，表内并列，未强行取一个。</li>
+<li><b>标注"大样本"未给精确数的几本</b>（万物简史、看见、巨流河、心理学与生活）：评分已核实，人数依据是长期居豆瓣 TOP250/TOP500 的事实，具体数字未逐条核实。</li>
+<li><b>被卡在门槛外的</b>：《心流》8.3、《反脆弱》8.1、《极简欧洲史》8.3、《非暴力沟通》8.4、《少有人走的路》8.4——按 8.5 线不够，未收。</li>
+</ul>
+</details>
+<details>
+<summary>范围边界：哪些没进来</summary>
+<ul>
+<li>前面几轮已推过的《活着》《围城》《边城》《长日将尽》《丰乳肥臀》等，本版默认避开。</li>
+<li>小说只收"大众好看且文学性站得住"的纯文学/通俗小说；类型文学（悬疑、科幻、武侠）与纯文学 Experimental 作品未纳入本次范围。</li>
+<li>非虚构按历史、科普、社科、心理、医学随笔、回忆录、思想随笔取，不含小说类，也不含实用工具书。</li>
+</ul>
+</details>
+
+<div class="foot">本页为本地单文件 HTML，零依赖，可直接打印（打印时自动隐藏侧栏）。<br>统计口径截止 2026-12-21；豆瓣评分随版本与时间变动，以页面实时数据为准。</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+</script>
+</body>
+</html>
