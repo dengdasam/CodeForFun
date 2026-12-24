@@ -8,7 +8,7 @@
 
 | 项 | 值 |
 |---|---|
-| HTML 页面 | 47（首页自动收录 45，`index.html` / `404.html` 被排除） |
+| HTML 页面 | 48（首页自动收录 46，`index.html` / `404.html` 被排除） |
 | DOCX 文档 | 4（Agent WMS/TMS 系列，与同名 HTML 成对） |
 | 图片 | 35（`城市/浙江/浙江印象地图册/缩略图/`，供地图册页面引用） |
 | Markdown | 2（本文件 + `投资/交易体系构成_结构化文档.md`） |
@@ -44,12 +44,13 @@
 - [前20城公积金购房支撑力 · 贷款额度 ÷ 房价](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E5%85%AC%E7%A7%AF%E9%87%91/%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%AD%E6%88%BF%E6%94%AF%E6%92%91%E5%8A%9B20%E5%9F%8E.html)
 - [各城市住房公积金2026年度对比](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E5%85%AC%E7%A7%AF%E9%87%91/%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE2026%E5%B9%B4%E5%BA%A620%E5%9F%8E.html)
 
-### 城市/旅居（4）
+### 城市/旅居（5）
 
 - [北海买两居 · 选房推荐卡](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E6%97%85%E5%B1%85/%E5%8C%97%E6%B5%B7%E4%B8%A4%E5%B1%85%E5%AE%A4%E9%80%89%E6%88%BF%E6%8E%A8%E8%8D%90.html)
 - [广西北海 vs 宁波春晓/梅山 · 沿海旅居深度对比](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E6%97%85%E5%B1%85/%E5%8C%97%E6%B5%B7%E5%AF%B9%E6%AF%94%E5%AE%81%E6%B3%A2%E6%98%A5%E6%99%93%E6%A2%85%E5%B1%B1.html)
 - [四城人口结构 vs 房价见底验证](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E6%97%85%E5%B1%85/%E5%9B%9B%E5%9F%8E%E4%BA%BA%E5%8F%A3%E7%BB%93%E6%9E%84%E4%B8%8E%E6%88%BF%E4%BB%B7%E9%AA%8C%E8%AF%81.html)
 - [沿海旅居决策合集 · 六城对比](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E6%97%85%E5%B1%85/%E6%B2%BF%E6%B5%B7%E6%97%85%E5%B1%85%E5%86%B3%E7%AD%96%E5%90%88%E9%9B%86.html)
+- [中国候鸟式养老冬夏双榜合集 · 55城/76城适宜度指数](https://dengdasam.github.io/CodeForFun/%E5%9F%8E%E5%B8%82/%E6%97%85%E5%B1%85/%E4%B8%AD%E5%9B%BD%E5%80%99%E9%B8%9F%E5%BC%8F%E5%85%BB%E8%80%81%E5%AE%9C%E5%B1%85%E6%A6%9C%E5%8D%95%E5%90%88%E9%9B%86.html)
 
 ### 城市/浙江（2）
 

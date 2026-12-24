@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候鸟式养老栖息地适宜度指数 · 冬夏双榜合集</title>
+<meta name="description" content="上海交通大学行业研究院《中国候鸟式养老栖息地适宜度指数》2026 冬季版（55 城）与 2026 夏季版（76 城）完整榜单、指标与方法、其他同类榜单。">
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input[type=search],.tools select{font:inherit;font-size:12px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:6px 10px;min-width:150px}
+.tools input[type=search]{flex:1}
+.tools input[type=search]:focus,.tools select:focus{outline:none;border-color:var(--accent)}
+.tools .hint{font-size:11.5px;color:var(--ink3)}
+.tools .reset{font-size:11.5px;color:var(--accent);border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:5px;padding:5px 10px;cursor:pointer}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.sec h3{font-size:14px;font-weight:600;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:13px 15px 14px;transition:background .15s,border-color .15s}
+.item:hover{border-color:var(--accent-line);background:#F8FAFB}
+.item h3{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 7px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:9px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item .why{color:var(--ink2);font-size:12.5px;margin:0}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+/* 排名榜表格（AB 两套，避免相互影响） */
+.rt{min-width:0;margin:0 0 4px}
+.rt th:first-child,.rt td:first-child{width:42px;text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}
+.rt th:nth-child(2),.rt td:nth-child(2){width:40%}
+.rt th:nth-child(3),.rt td:nth-child(3){width:32%;color:var(--ink2);font-size:12px}
+.rt th:nth-child(4),.rt td:nth-child(4){width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.rt td.num{color:var(--ink3);font-size:11.5px;padding-left:0}
+.rt td.score{color:var(--ink);font-weight:600}
+.rt tr.top10 td{background:#F8FAFB}
+.rt tr.top10 td.num{color:var(--accent);font-weight:600}
+.rt tr.top10 td.score{color:var(--accent)}
+.rt tr.hit{box-shadow:inset 2px 0 0 var(--accent)}
+.rt tr.dim{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+.colhead{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink3);margin:10px 0 6px}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+.empty{color:var(--ink3);font-size:12.5px;padding:14px 2px}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.85}
+.foot code{font-size:11px}
+.foot a{color:var(--accent);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column;align-items:stretch}
+  .sidebar{position:static;width:auto;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{flex:none;width:100%;padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .items{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .sec{scroll-margin-top:70px}
+  .sec h2{flex:1 1 auto;min-width:0}
+  .tag{margin-left:0;flex:0 1 auto;white-space:normal;text-align:right;line-height:1.5}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick,.tools{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+  .rt tr.dim{display:none}
+}
+
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">候鸟养老双榜</div><div class="s">冬夏适宜度 · 2026</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#sec1" class="on"><span>01</span>数据总览</a>
+<a href="#sec2"><span>02</span>冬季榜 · 避寒</a>
+<a href="#sec3"><span>03</span>夏季榜 · 避暑</a>
+<a href="#sec4"><span>04</span>指标与方法</a>
+<a href="#sec5"><span>05</span>其他同类榜单</a>
+<a href="#sec6"><span>06</span>来源与说明</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>冬季上榜</span><b>55 城</b></div>
+<div class="row"><span>夏季上榜</span><b>76 城</b></div>
+<div class="row"><span>评价指标</span><b>17 项</b></div>
+<div class="row"><span>覆盖省区</span><b>6 / 16</b></div>
+<div class="row"><span>发布方</span><b>上海交大</b></div>
+</div>
+<div class="side-status">已发布 15 次（冬季 8 次 · 夏季 7 次）· 本页收录 2026 冬 / 2026 夏全榜与 2025 冬前十</div>
+<div class="side-foot">数据来源：上海交大行业研究院指数报告、上观新闻附表、中国日报<br>更新：2026-12-24</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow">城市研究 · 养老旅居 · 榜单数据</div>
+<h1>中国候鸟式养老栖息地适宜度指数</h1>
+<p class="meta">2026-12-24 &nbsp;·&nbsp; 冬季版 55 城 + 夏季版 76 城 &nbsp;·&nbsp; 按适宜度指数降序</p>
+</header>
+
+<div class="notice"><b>一句话：</b>同一套 17 项指标分别评选「冬天去哪儿避寒」和「夏天去哪儿避暑」，两份榜单合起来就是一张全国候鸟旅居地图——冬季集中在粤桂闽琼滇贵，夏季集中在云贵高原与东北。<br>口径提示：这是高校研究团队的公益性指数，不是官方统计；各指标权重未完全公开，分数只能用来比较城市相对优劣。</div>
+
+<div class="stats">
+<div class="stat"><div class="n">55</div><div class="l">2026 冬季版上榜城市</div></div>
+<div class="stat"><div class="n">76</div><div class="l">2026 夏季版上榜城市</div></div>
+<div class="stat"><div class="n">17</div><div class="l">项评价指标（7 自然 + 10 社会经济）</div></div>
+<div class="stat"><div class="n">15</div><div class="l">累计发布次数（冬 8 · 夏 7）</div></div>
+<div class="stat"><div class="n">100</div><div class="l">全榜平均分的基准值</div></div>
+</div>
+
+<div class="toolbar">
+<div class="lead"><b id="hitCount">131</b> 条城市记录</div>
+<div class="spacer"></div>
+<div class="tools">
+<input type="search" id="q" placeholder="搜索城市 / 省区（如 贵州、北海）" aria-label="搜索城市或省区">
+<select id="prov" aria-label="按省区筛选"><option value="">全部省区</option></select>
+<span class="hint">← 点击任一榜单行可高亮同名城市</span>
+<button class="reset" id="reset" type="button">重置</button>
+</div>
+</div>
+
+<!-- ======================= 01 ======================= -->
+<div class="sec" id="sec1"><span class="num">01</span><h2>数据总览</h2><span class="tag">两季对照</span></div>
+
+<div class="items">
+<div class="item">
+<h3><span class="idx">冬</span>2026 冬季版 · 避寒</h3>
+<p class="why">2026-12-23 发布，55 城，门槛为 1 月日平均气温 ≥10℃。前三 <b>三亚 112.89、广州 111.90、海口 111.42</b>；前十中海南、广东、福建各 3 城。</p>
+</div>
+<div class="item">
+<h3><span class="idx">夏</span>2026 夏季版 · 避暑</h3>
+<p class="why">2026-07-11 发布，76 城，门槛为 7 月日平均最高气温 ≤30℃。前三 <b>六盘水 124.47、昆明 120.49、大连 120.00</b>；六盘水 2023 年起四连冠。</p>
+</div>
+</div>
+
+<div class="table-wrap" style="margin-bottom:8px">
+<table>
+<tr><th style="width:22%">省份</th><th style="width:39%">冬季榜（55 城）</th><th>夏季榜（76 城）</th></tr>
+<tr><td><b>辽宁</b></td><td>—</td><td>14</td></tr>
+<tr><td><b>黑龙江</b></td><td>—</td><td>13</td></tr>
+<tr><td><b>云南</b></td><td>9</td><td>10</td></tr>
+<tr><td><b>吉林</b></td><td>—</td><td>9</td></tr>
+<tr><td><b>内蒙古</b></td><td>—</td><td>7</td></tr>
+<tr><td><b>贵州</b></td><td>3</td><td>6</td></tr>
+<tr><td><b>广东</b></td><td>18</td><td>—</td></tr>
+<tr><td><b>广西</b></td><td>11</td><td>—</td></tr>
+<tr><td><b>福建</b></td><td>9</td><td>—</td></tr>
+<tr><td><b>海南</b></td><td>5</td><td>—</td></tr>
+<tr><td><b>山东</b></td><td>—</td><td>3</td></tr>
+<tr><td><b>河北 / 四川</b></td><td>—</td><td>各 3</td></tr>
+<tr><td><b>其他 7 省区</b></td><td>—</td><td>新疆 2；青海、宁夏、山西、西藏、湖北、江西 各 1</td></tr>
+</table>
+</div>
+
+<div class="callout"><b>怎么读这两张榜：</b>冬季榜看「最冷月够不够暖」——广东、广西、福建、海南占掉 43 席；夏季榜看「最热月够不够凉」——东北三省 36 席 + 云贵 16 席 = 68 席，占 89%。同一座城市在冬夏两榜都上榜的只有 4 座，且全部在云南——昆明（冬 13 / 夏 2）、普洱（28 / 8）、临沧（53 / 25）、玉溪（55 / 46）；「既怕冷又怕热」的人基本只能往云南高地找折中。</div>
+
+<!-- ======================= 02 ======================= -->
+<div class="sec" id="sec2"><span class="num">02</span><h2>2026 冬季榜 · 避寒</h2><span class="tag">55 城 · 海南 5 / 广东 18 / 福建 9 / 广西 11 / 云南 9 / 贵州 3</span></div>
+
+<div class="grid2">
+<div>
+<div class="colhead">第 1–28 名</div>
+<div class="table-wrap"><table class="rt" id="tabW-a"><thead><tr><th>#</th><th>城市</th><th>省区</th><th>指数</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div>
+<div class="colhead">第 29–55 名</div>
+<div class="table-wrap"><table class="rt" id="tabW-b"><thead><tr><th>#</th><th>城市</th><th>省区</th><th>指数</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="empty" id="emptyW" hidden>没有匹配的冬季榜城市。</div>
+
+<details style="margin-top:12px"><summary>2025 冬季版前十（与图对照用）</summary>
+<ul>
+<li><b>1 三亚 · 2 海口 · 3 南宁 · 4 珠海 · 5 广州 · 6 桂林 · 7 厦门 · 8 北海 · 9 柳州 · 10 深圳</b></li>
+<li>2026 版变化：广州从第 5 升至第 2（升 3 位，三甲医院分项并列第一）；海口 2→3、南宁 3→6、珠海 4→5、桂林 6→11、厦门 7→9、北海 8→17、柳州 9→19、深圳 10→7。</li>
+<li>2026 版前十新增：福州（4）、泉州（8）、琼海（10）。</li>
+</ul>
+</details>
+
+<div class="callout" style="margin-top:10px"><b>注意：</b>冬季榜的分数没有官方分项明细，只能看到指数值；报告公开说明「天气+空气质量合计约占总权重 35%」，其余权重由研究团队结合专家意见确定。柳州（19 位）这类「不追求极暖、偏好山水清润、生活成本适中」的城市，正是榜单想补的差异化选项。</div>
+
+<!-- ======================= 03 ======================= -->
+<div class="sec" id="sec3"><span class="num">03</span><h2>2026 夏季榜 · 避暑</h2><span class="tag">76 城 · 东北 36 / 云贵 16 / 内蒙古 7 / 山东 3</span></div>
+
+<div class="grid2">
+<div>
+<div class="colhead">第 1–38 名</div>
+<div class="table-wrap"><table class="rt" id="tabS-a"><thead><tr><th>#</th><th>城市</th><th>省区</th><th>指数</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div>
+<div class="colhead">第 39–76 名</div>
+<div class="table-wrap"><table class="rt" id="tabS-b"><thead><tr><th>#</th><th>城市</th><th>省区</th><th>指数</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<div class="empty" id="emptyS" hidden>没有匹配的夏季榜城市。</div>
+
+<div class="callout" style="margin-top:10px"><b>前十看点：</b>六盘水 124.47（7、8 月平均气温 20.2–22.5℃，70 年极端最高不超过 35℃）、昆明 120.49（22 家三甲、预期寿命 80.36 岁）、大连 120.00（7、8 月最高温均值 26.5℃）领跑；云贵高原靠海拔、东北靠纬度、青岛/大连等滨海靠海洋调节。榜单 76 城全部过门槛，后 30 位分数在 94–100 之间，属于「都凉快、但配套一般」。</div>
+
+<!-- ======================= 04 ======================= -->
+<div class="sec" id="sec4"><span class="num">04</span><h2>指标与方法</h2><span class="tag">17 项 · 7 自然 + 10 社会经济</span></div>
+
+<div class="table-wrap" style="margin-bottom:10px">
+<table>
+<tr><th style="width:8%">类别</th><th style="width:30%">指标</th><th>口径 / 评分要点</th></tr>
+<tr><td rowspan="7"><b>自然</b></td><td>冬：1 月日均最低气温<br>夏：7、8 月日均最高气温</td><td>冬季 ≥10℃ 为门槛；夏季 7 月 ≤30℃ 为门槛，实际取 7、8 月 62 天最高气温均值</td></tr>
+<tr><td>气温月较差</td><td>月内最高日均温 − 最低日均温，差越小越稳定、越得分</td></tr>
+<tr><td>空气相对湿度</td><td>30%–80% 区间得满分，过干过湿扣分</td></tr>
+<tr><td>气压适宜度（海拔）</td><td>海拔 1500m 以下 100 分；过高气压低，对非本地老人不友好</td></tr>
+<tr><td>空气质量（AQI 均值）</td><td>取上一年度均值</td></tr>
+<tr><td>全年优良天气数</td><td>上一年度优良天数</td></tr>
+<tr><td>水体质量</td><td>I–V 级地表水，按监测断面加权平均</td></tr>
+<tr><td rowspan="10"><b>社会经济</b></td><td>三甲医院数量</td><td>1 家 = 100 分，每多 1 家 +10，封顶 200</td></tr>
+<tr><td>每千人口执业医师数</td><td>标准化后计分</td></tr>
+<tr><td>每千人口病床数</td><td>标准化后计分</td></tr>
+<tr><td>A 级景区加权</td><td>5A=5、4A=4……加总封顶 200</td></tr>
+<tr><td>区域自然风光与人文景观</td><td>团队 + 外部专家各占 50%，分 A/B/C 三档（100/80/60）</td></tr>
+<tr><td>交通便捷度</td><td>机场 + 高铁 + 高速 = 100；有 2 项 = 80；1 项 = 40</td></tr>
+<tr><td>文明城市</td><td>第七届全国文明城市 100 分；往届保留 50 分；从未获评 0 分</td></tr>
+<tr><td>人均消费支出（负向）</td><td>越低越得分，取上一年度统计公报</td></tr>
+<tr><td>养老社会环境</td><td>基础 50 分，正面报道 +5 / 负面 −5（百度前 100 条人工核实）</td></tr>
+<tr><td>平均预期寿命</td><td>反映健康水平</td></tr>
+</table>
+</div>
+
+<details open><summary>评分步骤（原报告口径）</summary>
+<ul>
+<li>收集候选城市全部原始数据 → 按单项评分方法赋值 → 每项用「平均值法」去量纲标准化</li>
+<li>按权重加权求和（权重由团队结合专家意见确定）→ 全部城市得分处理成平均分 100 的分值 → 排序</li>
+<li>冬季版：7 项自然指标 + 10 项社会经济指标；夏季版同构，只是自然指标换成 7、8 月口径</li>
+<li>数据来源：国家气象信息中心、天气网、空气质量历史数据站、高德地图、百度百科、99 健康网、各省市统计年鉴与统计公报、文旅部门官网</li>
+</ul>
+</details>
+
+<div class="callout" style="margin-top:10px"><b>读榜三条纪律：</b>① 只比省内或同类城市，跨省看分差意义有限；② 分数是「平均分 = 100」的相对值，100 以上即高于候选池平均，不代表绝对优劣；③ 榜单量的是「气候 + 基础配套」，不含量身定制的预算、医保、亲属距离与饮食口味。</div>
+
+<!-- ======================= 05 ======================= -->
+<div class="sec" id="sec5"><span class="num">05</span><h2>其他同类榜单</h2><span class="tag">对照参考 · 非同一体系</span></div>
+
+<div class="table-wrap" style="margin-bottom:10px">
+<table>
+<tr><th style="width:26%">榜单 / 标准</th><th style="width:18%">发布方</th><th>要点与定位</th></tr>
+<tr><td><b>2025 冬季版（图对照）</b></td><td>上海交大行业研究院</td><td>前十：三亚、海口、南宁、珠海、广州、桂林、厦门、北海、柳州、深圳——与 2026 版同系列、同指标，但排名变动不小（广州 5→2、柳州 9→19）</td></tr>
+<tr><td><b>《中国城市旅居康养口碑观察报告 2026》</b></td><td>行业观察类报告</td><td>「口碑 / 热度」口径，避寒大城市前 10：惠州、泉州、厦门、海口、珠海、福州、汕头、中山、湛江、南宁；避寒中小城市前 10：三亚、北海、丽江、西双版纳、普洱、玉溪、阳江、漳州、防城港、茂名。与指数榜排名相左是常态</td></tr>
+<tr><td><b>「避寒宜居地」认证</b></td><td>中国气象服务协会</td><td>广东恩平、云南华坪、广西北海等；只证明气候条件达标，不含医疗与配套</td></tr>
+<tr><td><b>《气候宜居指数》GB/T 42072—2022</b></td><td>国家标准</td><td>气候禀赋、气候风险、生态环境等类，是评价体系不是城市排名</td></tr>
+<tr><td><b>T/CMSA 0018—2020</b></td><td>中国气象服务协会标准</td><td>无冬日指数、避寒适宜日指数、空气优良日指数——气候测算标准</td></tr>
+<tr><td><b>各类「宜居城市 / 养老城市」年度排行</b></td><td>地产、旅游或媒体第三方</td><td>来源杂、方法不透明、每年变动大，只宜作舆论参考</td></tr>
+</table>
+</div>
+
+<div class="callout"><b>使用建议：</b>要「综合排名 + 指标口径」看交大指数；要「哪里人最多、最热」看口碑榜；要「气候是否达标」看气象协会认证与国标；涉及个人选择（预算、医保、亲友距离）时，任何榜单都只能作为初筛，最终要落到自己的条件上再算。</div>
+
+<!-- ======================= 06 ======================= -->
+<div class="sec" id="sec6"><span class="num">06</span><h2>来源与说明</h2></div>
+
+<pre>原始报告 · 上海交大安泰经济与管理学院（2026 夏季版 PDF）
+https://www.acem.sjtu.edu.cn/ueditor/jsp/upload/file/20260713/1783921063072022966.pdf
+
+2026 冬季榜附表 · 解放日报·上观新闻
+https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=1235027&amp;sid=11
+
+2026 冬季版发布 · 中国青年报 / 劳动观察
+https://news.qq.com/rain/a/20261223A0ER5N00
+https://www.51ldb.com/shsldb/ms/content/01a2a6103fd8c001000066d533acd97d.html
+
+2026 夏季版 · 中国日报（贵州 6 城上榜）
+https://cn.chinadaily.com.cn/a/202607/15/WS6a578098a310d709c2fbdb8d.html
+
+2025 冬季版前十 · 上观新闻相关报道（本页对照用）</pre>
+
+<div class="callout">
+<b>口径：</b>「候鸟式养老栖息地适宜度指数」由上海交通大学行业研究院养老行业研究团队（首席专家罗守贵）自 2019 年起冬夏两期发布，2026 年冬季版为第 8 次、夏季版为第 7 次。数值为该报告的「适宜度指数」，系相对分值（全榜平均 = 100），不是气温、空气质量等原始指标。<br>
+<b>版本：</b>本页数据抓取 / 校对于 2026-12-24。原报告个别城市名有括注（如「西双版纳州（景洪）」），本页简写为「西双版纳州」，省区列保留原表写法。<br>
+<b>声明：</b>本页仅供研究与个人决策参考，不构成任何建议；如与官方发布不一致，以报告原文为准。
+</div>
+
+<div class="foot">候鸟式养老双榜合集 · 为「城经笔记」选题参考整理 · 表单部分支持搜索与跨榜联动高亮 · 单文件零依赖<br>路径：研究/中国候鸟式养老宜居榜单合集.html · 数据截止 2026-12-24</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+const SUMMER2026=[
+  [1,"六盘水","贵州",124.47], [2,"昆明","云南",120.49], [3,"大连","辽宁",120.00], [4,"楚雄州","云南",116.64],
+  [5,"哈尔滨","黑龙江",116.03], [6,"呼伦贝尔","内蒙古",115.12], [7,"贵阳","贵州",114.99], [8,"普洱","云南",114.22],
+  [9,"青岛","山东",113.14], [10,"遵义","贵州",112.18], [11,"通化","吉林",111.02], [12,"威海","山东",110.97],
+  [13,"烟台","山东",110.82], [14,"西宁","青海",110.04], [15,"沈阳","辽宁",109.67], [16,"保山","云南",108.60],
+  [17,"乌兰察布","内蒙古",107.82], [18,"长春","吉林",107.69], [19,"银川","宁夏",107.07], [20,"曲靖","云南",106.83],
+  [21,"秦皇岛","河北",106.61], [22,"大理州","云南",105.56], [23,"吉林","吉林",105.29], [24,"鞍山","辽宁",105.23],
+  [25,"临沧","云南",104.59], [26,"丽江","云南",102.27], [27,"丹东","辽宁",102.19], [28,"齐齐哈尔","黑龙江",101.07],
+  [29,"黔西南州","贵州",100.35], [30,"延吉","吉林",100.15], [31,"阿坝州","四川",99.59], [32,"鄂尔多斯","内蒙古",99.01],
+  [33,"承德","河北",99.01], [34,"凉山州","四川",98.27], [35,"盘锦","辽宁",98.19], [36,"牡丹江","黑龙江",98.15],
+  [37,"安顺","贵州",98.08], [38,"张家口","河北",97.87], [39,"大同","山西",97.86], [40,"林芝","西藏",97.83],
+  [41,"大兴安岭","黑龙江",97.63], [42,"伊犁州","新疆",96.64], [43,"昭通","云南",96.55], [44,"甘孜州","四川",96.43],
+  [45,"佳木斯","黑龙江",96.21], [46,"玉溪","云南",95.38], [47,"伊春","黑龙江",95.36], [48,"毕节","贵州",94.63],
+  [49,"锦州","辽宁",94.61], [50,"鹤岗","黑龙江",94.42], [51,"本溪","辽宁",94.29], [52,"黑河","黑龙江",94.24],
+  [53,"白山","吉林",93.77], [54,"神农架林区","湖北",93.03], [55,"四平","吉林",92.55], [56,"呼和浩特","内蒙古",92.54],
+  [57,"大庆","黑龙江",92.44], [58,"朝阳","辽宁",92.43], [59,"绥化","黑龙江",92.00], [60,"双鸭山","黑龙江",91.82],
+  [61,"七台河","黑龙江",91.46], [62,"抚顺","辽宁",91.29], [63,"鸡西","黑龙江",91.09], [64,"葫芦岛","辽宁",91.06],
+  [65,"营口","辽宁",90.85], [66,"白城","吉林",90.80], [67,"铁岭","辽宁",90.72], [68,"庐山","江西",89.94],
+  [69,"松原","吉林",89.78], [70,"辽阳","辽宁",89.77], [71,"阜新","辽宁",89.73], [72,"阿勒泰地区","新疆",89.57],
+  [73,"锡林郭勒盟","内蒙古",89.21], [74,"包头","内蒙古",88.96], [75,"辽源","吉林",87.37], [76,"阿尔山","内蒙古",86.48]
+];
+const WINTER2026=[
+  [1,"三亚","海南",112.89], [2,"广州","广东",111.90], [3,"海口","海南",111.42], [4,"福州","福建",110.28],
+  [5,"珠海","广东",108.89], [6,"南宁","广西",108.81], [7,"深圳","广东",107.94], [8,"泉州","福建",106.19],
+  [9,"厦门","福建",105.49], [10,"琼海","海南",105.43], [11,"桂林","广西",104.87], [12,"漳州","福建",104.00],
+  [13,"昆明","云南",103.49], [14,"文昌","海南",102.94], [15,"三明","福建",102.55], [16,"佛山","广东",102.48],
+  [17,"北海","广西",102.07], [18,"西双版纳州(景洪)","云南",102.02], [19,"柳州","广西",101.43], [20,"惠州","广东",100.92],
+  [21,"湛江","广东",100.87], [22,"江门","广东",100.84], [23,"红河州(蒙自)","云南",100.35], [24,"黔东南州(凯里)","贵州",99.95],
+  [25,"南平","福建",99.45], [26,"中山","广东",99.34], [27,"防城港","广西",99.30], [28,"普洱","云南",99.14],
+  [29,"德宏州(芒市)","云南",99.06], [30,"莆田","福建",98.86], [31,"梅州","广东",98.60], [32,"龙岩","福建",98.60],
+  [33,"宁德","福建",98.46], [34,"百色","广西",98.39], [35,"玉林","广西",97.74], [36,"茂名","广东",97.56],
+  [37,"黔西南州(兴义)","贵州",97.07], [38,"大理州(大理)","云南",96.98], [39,"东莞","广东",96.51], [40,"黔南州(都匀)","贵州",96.41],
+  [41,"儋州","海南",96.19], [42,"肇庆","广东",95.99], [43,"梧州","广西",95.58], [44,"汕头","广东",95.28],
+  [45,"钦州","广西",94.96], [46,"阳江","广东",94.71], [47,"崇左","广西",94.55], [48,"河源","广东",94.42],
+  [49,"文山州(文山)","云南",94.37], [50,"贵港","广西",94.26], [51,"韶关","广东",94.05], [52,"云浮","广东",93.06],
+  [53,"临沧","云南",92.40], [54,"汕尾","广东",91.43], [55,"玉溪","云南",89.28]
+];
+
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+</script>
+
+<script>
+/* ===================== 榜单渲染与筛选 ===================== */
+(function(){
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function rowHTML(r){
+    var rank=r[0], city=r[1], prov=r[2], score=Number(r[3]).toFixed(2);
+    return '<tr class="'+(rank<=10?'top10':'')+'" data-p="'+esc(prov)+'" data-t="'+esc(city+' '+prov)+'">'
+      +'<td class="num">'+rank+'</td><td><b>'+esc(city)+'</b></td><td>'+esc(prov)+'</td><td class="score">'+score+'</td></tr>';
+  }
+  function fill(id, rows){
+    var tb=document.querySelector('#'+id+' tbody');
+    tb.innerHTML=rows.map(rowHTML).join('');
+  }
+  fill('tabW-a', WINTER2026.slice(0,28));
+  fill('tabW-b', WINTER2026.slice(28));
+  fill('tabS-a', SUMMER2026.slice(0,38));
+  fill('tabS-b', SUMMER2026.slice(38));
+
+  var provSel=document.getElementById('prov');
+  var provs=[];
+  WINTER2026.concat(SUMMER2026).forEach(function(r){ if(provs.indexOf(r[2])===-1) provs.push(r[2]); });
+  provs.forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=p; provSel.appendChild(o); });
+
+  var qEl=document.getElementById('q'), hitEl=document.getElementById('hitCount');
+  var emptyW=document.getElementById('emptyW'), emptyS=document.getElementById('emptyS');
+  var rows=[].slice.call(document.querySelectorAll('.rt tbody tr'));
+
+  function apply(){
+    var kw=(qEl.value||'').trim().toLowerCase(), pv=provSel.value;
+    var n=0, w=0, s=0;
+    rows.forEach(function(tr){
+      var t=(tr.getAttribute('data-t')||'').toLowerCase();
+      var ok=(!kw || t.indexOf(kw)!==-1) && (!pv || tr.getAttribute('data-p')===pv);
+      tr.classList.toggle('dim', !ok);
+      tr.classList.toggle('hit',  ok && (kw!=='' || pv!==''));
+      if(ok){ n++; if(tr.closest('#tabW-a,#tabW-b')) w++; else s++; }
+    });
+    hitEl.textContent=n;
+    emptyW.hidden=w>0; emptyS.hidden=s>0;
+  }
+  function clearHit(){
+    rows.forEach(function(tr){ tr.classList.remove('hit'); });
+  }
+  qEl.addEventListener('input', apply);
+  provSel.addEventListener('change', apply);
+  document.getElementById('reset').addEventListener('click', function(){ qEl.value=''; provSel.value=''; apply(); });
+
+  /* 点击任一榜单行：在两榜中高亮同名城市 */
+  document.addEventListener('click', function(ev){
+    var tr=ev.target.closest('.rt tbody tr');
+    if(!tr) return;
+    clearHit();
+    var name=tr.getAttribute('data-t').split(' ')[0];
+    if(!name) return;
+    rows.forEach(function(r){
+      var t=r.getAttribute('data-t').toLowerCase();
+      if(t===name.toLowerCase() || t.indexOf(name.toLowerCase()+' ')===0){ r.classList.add('hit'); }
+    });
+  });
+})();
+initNav();
+initTop();
+</script>
+</body>
+</html>
