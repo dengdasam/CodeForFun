@@ -114,6 +114,12 @@ details li{margin-bottom:6px}
   .toolbar,button{display:none!important}
   .table-wrap,details,.stat,.callout{break-inside:avoid}
 }
+
+/* 豆瓣直达链接 */
+.blink{color:inherit;text-decoration:none}
+.blink:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.blink.srch{border-bottom:1px dashed var(--line)}
+.blink.srch:hover{border-bottom-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -142,7 +148,7 @@ details li{margin-bottom:6px}
 <div class="row"><span>文学 / 非虚构</span><b>105 / 48</b></div>
 </div>
 <div class="side-status">评分与人数全部取自豆瓣读书 TOP250 实时页（2026-12-24 抓取），非编辑评估分；口径见第 08 节。</div>
-<div class="side-foot">数据来源：豆瓣读书 TOP250 全部 10 页<br>与《通俗读物精选 52 本》互补不重复<br>本地单文件 · 零依赖 · 可打印</div>
+<div class="side-foot">数据来源：豆瓣读书 TOP250 全部 10 页 · 书名直达豆瓣条目<br>与《通俗读物精选 52 本》互补不重复<br>本地单文件 · 零依赖 · 可打印</div>
 </aside>
 
 <main class="content">
@@ -184,9 +190,9 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table class="compact">
 <tr><th style="width:34%">书名</th><th style="width:30%">作者</th><th style="width:12%">评分</th><th style="width:14%" class="num">评价人数</th></tr>
-<tr><td><b>红楼梦</b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
-<tr><td><b>哈利·波特</b></td><td>J·K·罗琳</td><td class="sc">9.7</td><td class="num">143,637</td></tr>
-<tr><td><b>南京大屠杀</b></td><td>张纯如</td><td class="sc">9.7</td><td class="num">31,436</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1007305/" target="_blank" rel="noopener noreferrer" title="红楼梦 · 豆瓣图书条目">红楼梦</a></b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/24531956/" target="_blank" rel="noopener noreferrer" title="哈利·波特 · 豆瓣图书条目">哈利·波特</a></b></td><td>J·K·罗琳</td><td class="sc">9.7</td><td class="num">143,637</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/26545308/" target="_blank" rel="noopener noreferrer" title="南京大屠杀 · 豆瓣图书条目">南京大屠杀</a></b></td><td>张纯如</td><td class="sc">9.7</td><td class="num">31,436</td></tr>
 </table>
 </div>
 
@@ -194,11 +200,11 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table class="compact">
 <tr><th style="width:34%">书名</th><th style="width:30%">作者</th><th style="width:12%">评分</th><th style="width:14%" class="num">评价人数</th></tr>
-<tr><td><b>活着</b></td><td>余华</td><td class="sc">9.4</td><td class="num">933,262</td></tr>
-<tr><td><b>小王子</b></td><td>圣-埃克苏佩里</td><td class="sc">9.1</td><td class="num">806,997</td></tr>
-<tr><td><b>白夜行</b></td><td>东野圭吾</td><td class="sc">9.2</td><td class="num">548,916</td></tr>
-<tr><td><b>百年孤独</b></td><td>马尔克斯</td><td class="sc">9.3</td><td class="num">484,110</td></tr>
-<tr><td><b>红楼梦</b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/4913064/" target="_blank" rel="noopener noreferrer" title="活着 · 豆瓣图书条目">活着</a></b></td><td>余华</td><td class="sc">9.4</td><td class="num">933,262</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1084336/" target="_blank" rel="noopener noreferrer" title="小王子 · 豆瓣图书条目">小王子</a></b></td><td>圣-埃克苏佩里</td><td class="sc">9.1</td><td class="num">806,997</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/10554308/" target="_blank" rel="noopener noreferrer" title="白夜行 · 豆瓣图书条目">白夜行</a></b></td><td>东野圭吾</td><td class="sc">9.2</td><td class="num">548,916</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/6082808/" target="_blank" rel="noopener noreferrer" title="百年孤独 · 豆瓣图书条目">百年孤独</a></b></td><td>马尔克斯</td><td class="sc">9.3</td><td class="num">484,110</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1007305/" target="_blank" rel="noopener noreferrer" title="红楼梦 · 豆瓣图书条目">红楼梦</a></b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
 </table>
 </div>
 
@@ -206,14 +212,14 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table class="compact">
 <tr><th style="width:34%">书名</th><th style="width:30%">作者</th><th style="width:12%">评分</th><th style="width:14%" class="num">评价人数</th></tr>
-<tr><td><b>坟</b></td><td>鲁迅</td><td class="sc">9.6</td><td class="num">14,770</td></tr>
-<tr><td><b>东晋门阀政治</b></td><td>田余庆</td><td class="sc">9.5</td><td class="num">18,826</td></tr>
-<tr><td><b>奥斯维辛：一部历史</b></td><td>劳伦斯·里斯</td><td class="sc">9.5</td><td class="num">12,879</td></tr>
-<tr><td><b>国史大纲</b></td><td>钱穆</td><td class="sc">9.4</td><td class="num">18,159</td></tr>
-<tr><td><b>孙子兵法</b></td><td>孙武</td><td class="sc">9.4</td><td class="num">16,060</td></tr>
-<tr><td><b>庄子</b></td><td>孙通海译注</td><td class="sc">9.4</td><td class="num">14,264</td></tr>
-<tr><td><b>跨越边界的社区</b></td><td>项飙</td><td class="sc">9.4</td><td class="num">13,153</td></tr>
-<tr><td><b>雕刻时光</b></td><td>塔可夫斯基</td><td class="sc">9.4</td><td class="num">11,966</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1974029/" target="_blank" rel="noopener noreferrer" title="坟 · 豆瓣图书条目">坟</a></b></td><td>鲁迅</td><td class="sc">9.6</td><td class="num">14,770</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/10758290/" target="_blank" rel="noopener noreferrer" title="东晋门阀政治 · 豆瓣图书条目">东晋门阀政治</a></b></td><td>田余庆</td><td class="sc">9.5</td><td class="num">18,826</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/26861418/" target="_blank" rel="noopener noreferrer" title="奥斯维辛：一部历史 · 豆瓣图书条目">奥斯维辛：一部历史</a></b></td><td>劳伦斯·里斯</td><td class="sc">9.5</td><td class="num">12,879</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1046492/" target="_blank" rel="noopener noreferrer" title="国史大纲 · 豆瓣图书条目">国史大纲</a></b></td><td>钱穆</td><td class="sc">9.4</td><td class="num">18,159</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/1949420/" target="_blank" rel="noopener noreferrer" title="孙子兵法 · 豆瓣图书条目">孙子兵法</a></b></td><td>孙武</td><td class="sc">9.4</td><td class="num">16,060</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/2046236/" target="_blank" rel="noopener noreferrer" title="庄子 · 豆瓣图书条目">庄子</a></b></td><td>孙通海译注</td><td class="sc">9.4</td><td class="num">14,264</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/30116399/" target="_blank" rel="noopener noreferrer" title="跨越边界的社区 · 豆瓣图书条目">跨越边界的社区</a></b></td><td>项飙</td><td class="sc">9.4</td><td class="num">13,153</td></tr>
+<tr><td><b><a class="blink" href="https://book.douban.com/subject/26435510/" target="_blank" rel="noopener noreferrer" title="雕刻时光 · 豆瓣图书条目">雕刻时光</a></b></td><td>塔可夫斯基</td><td class="sc">9.4</td><td class="num">11,966</td></tr>
 </table>
 </div>
 
@@ -237,49 +243,49 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">书名</th><th style="width:26%">作者</th><th style="width:10%">评分</th><th style="width:12%" class="num">评价人数</th></tr>
-<tr><td class="rk">01</td><td><b>红楼梦</b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
-<tr><td class="rk">02</td><td><b>坟</b></td><td>鲁迅</td><td class="sc">9.6</td><td class="num">14,770</td></tr>
-<tr><td class="rk">03</td><td><b>野草</b></td><td>鲁迅</td><td class="sc">9.5</td><td class="num">57,770</td></tr>
-<tr><td class="rk">04</td><td><b>诗经</b></td><td>孔丘编订</td><td class="sc">9.5</td><td class="num">32,695</td></tr>
-<tr><td class="rk">05</td><td><b>大明王朝1566</b></td><td>刘和平</td><td class="sc">9.5</td><td class="num">25,117</td></tr>
-<tr><td class="rk">06</td><td><b>活着</b></td><td>余华</td><td class="sc">9.4</td><td class="num">933,262</td></tr>
-<tr><td class="rk">07</td><td><b>故事新编</b></td><td>鲁迅</td><td class="sc">9.4</td><td class="num">53,843</td></tr>
-<tr><td class="rk">08</td><td><b>四世同堂</b></td><td>老舍</td><td class="sc">9.4</td><td class="num">49,999</td></tr>
-<tr><td class="rk">09</td><td><b>唐诗三百首</b></td><td>蘅塘退士</td><td class="sc">9.4</td><td class="num">31,522</td></tr>
-<tr><td class="rk">10</td><td><b>三国演义</b></td><td>罗贯中</td><td class="sc">9.3</td><td class="num">186,731</td></tr>
-<tr><td class="rk">11</td><td><b>彷徨</b></td><td>鲁迅</td><td class="sc">9.3</td><td class="num">77,349</td></tr>
-<tr><td class="rk">12</td><td><b>檀香刑</b></td><td>莫言</td><td class="sc">9.3</td><td class="num">48,647</td></tr>
-<tr><td class="rk">13</td><td><b>棋王·树王·孩子王</b></td><td>阿城</td><td class="sc">9.3</td><td class="num">37,649</td></tr>
-<tr><td class="rk">14</td><td><b>受戒</b></td><td>汪曾祺</td><td class="sc">9.3</td><td class="num">31,818</td></tr>
-<tr><td class="rk">15</td><td><b>房思琪的初恋乐园</b></td><td>林奕含</td><td class="sc">9.2</td><td class="num">431,999</td></tr>
-<tr><td class="rk">16</td><td><b>撒哈拉的故事</b></td><td>三毛</td><td class="sc">9.2</td><td class="num">204,423</td></tr>
-<tr><td class="rk">17</td><td><b>呐喊</b></td><td>鲁迅</td><td class="sc">9.2</td><td class="num">181,589</td></tr>
-<tr><td class="rk">18</td><td><b>我与地坛</b></td><td>史铁生</td><td class="sc">9.2</td><td class="num">136,561</td></tr>
-<tr><td class="rk">19</td><td><b>孽子</b></td><td>白先勇</td><td class="sc">9.2</td><td class="num">61,800</td></tr>
-<tr><td class="rk">20</td><td><b>茶馆</b></td><td>老舍</td><td class="sc">9.2</td><td class="num">41,829</td></tr>
-<tr><td class="rk">21</td><td><b>人间草木</b></td><td>汪曾祺</td><td class="sc">9.2</td><td class="num">39,805</td></tr>
-<tr><td class="rk">22</td><td><b>朝花夕拾</b></td><td>鲁迅</td><td class="sc">9.1</td><td class="num">177,810</td></tr>
-<tr><td class="rk">23</td><td><b>城南旧事</b></td><td>林海音</td><td class="sc">9.1</td><td class="num">174,063</td></tr>
-<tr><td class="rk">24</td><td><b>沉默的大多数</b></td><td>王小波</td><td class="sc">9.1</td><td class="num">162,930</td></tr>
-<tr><td class="rk">25</td><td><b>西游记</b></td><td>吴承恩</td><td class="sc">9.1</td><td class="num">105,883</td></tr>
-<tr><td class="rk">26</td><td><b>人间词话</b></td><td>王国维</td><td class="sc">9.1</td><td class="num">59,836</td></tr>
-<tr><td class="rk">27</td><td><b>遥远的向日葵地</b></td><td>李娟</td><td class="sc">9.1</td><td class="num">52,389</td></tr>
-<tr><td class="rk">28</td><td><b>流俗地</b></td><td>黎紫书</td><td class="sc">9.1</td><td class="num">52,298</td></tr>
-<tr><td class="rk">29</td><td><b>半生缘</b></td><td>张爱玲</td><td class="sc">9.1</td><td class="num">40,578</td></tr>
-<tr><td class="rk">30</td><td><b>绿毛水怪</b></td><td>王小波</td><td class="sc">9.1</td><td class="num">28,389</td></tr>
-<tr><td class="rk">31</td><td><b>温柔的夜</b></td><td>三毛</td><td class="sc">9.1</td><td class="num">26,278</td></tr>
-<tr><td class="rk">32</td><td><b>阿勒泰的角落</b></td><td>李娟</td><td class="sc">9.1</td><td class="num">25,688</td></tr>
-<tr><td class="rk">33</td><td><b>古文观止</b></td><td>吴楚材</td><td class="sc">9.1</td><td class="num">20,870</td></tr>
-<tr><td class="rk">34</td><td><b>围城</b></td><td>钱锺书</td><td class="sc">9.0</td><td class="num">464,962</td></tr>
-<tr><td class="rk">35</td><td><b>平凡的世界</b></td><td>路遥</td><td class="sc">9.0</td><td class="num">345,292</td></tr>
-<tr><td class="rk">36</td><td><b>太白金星有点烦</b></td><td>马伯庸</td><td class="sc">9.0</td><td class="num">157,175</td></tr>
-<tr><td class="rk">37</td><td><b>秋园</b></td><td>杨本芬</td><td class="sc">9.0</td><td class="num">152,404</td></tr>
-<tr><td class="rk">38</td><td><b>呼兰河传</b></td><td>萧红</td><td class="sc">9.0</td><td class="num">92,375</td></tr>
-<tr><td class="rk">39</td><td><b>台北人</b></td><td>白先勇</td><td class="sc">9.0</td><td class="num">86,560</td></tr>
-<tr><td class="rk">40</td><td><b>草房子</b></td><td>曹文轩</td><td class="sc">9.0</td><td class="num">65,107</td></tr>
-<tr><td class="rk">41</td><td><b>哭泣的骆驼</b></td><td>三毛</td><td class="sc">9.0</td><td class="num">61,777</td></tr>
-<tr><td class="rk">42</td><td><b>海子的诗</b></td><td>海子</td><td class="sc">9.0</td><td class="num">50,946</td></tr>
-<tr><td class="rk">43</td><td><b>冬牧场</b></td><td>李娟</td><td class="sc">9.0</td><td class="num">50,629</td></tr>
+<tr><td class="rk">01</td><td><b><a class="blink" href="https://book.douban.com/subject/1007305/" target="_blank" rel="noopener noreferrer" title="红楼梦 · 豆瓣图书条目">红楼梦</a></b></td><td>曹雪芹</td><td class="sc">9.7</td><td class="num">473,213</td></tr>
+<tr><td class="rk">02</td><td><b><a class="blink" href="https://book.douban.com/subject/1974029/" target="_blank" rel="noopener noreferrer" title="坟 · 豆瓣图书条目">坟</a></b></td><td>鲁迅</td><td class="sc">9.6</td><td class="num">14,770</td></tr>
+<tr><td class="rk">03</td><td><b><a class="blink" href="https://book.douban.com/subject/1915958/" target="_blank" rel="noopener noreferrer" title="野草 · 豆瓣图书条目">野草</a></b></td><td>鲁迅</td><td class="sc">9.5</td><td class="num">57,770</td></tr>
+<tr><td class="rk">04</td><td><b><a class="blink" href="https://book.douban.com/subject/1883245/" target="_blank" rel="noopener noreferrer" title="诗经 · 豆瓣图书条目">诗经</a></b></td><td>孔丘编订</td><td class="sc">9.5</td><td class="num">32,695</td></tr>
+<tr><td class="rk">05</td><td><b><a class="blink" href="https://book.douban.com/subject/26925171/" target="_blank" rel="noopener noreferrer" title="大明王朝1566 · 豆瓣图书条目">大明王朝1566</a></b></td><td>刘和平</td><td class="sc">9.5</td><td class="num">25,117</td></tr>
+<tr><td class="rk">06</td><td><b><a class="blink" href="https://book.douban.com/subject/4913064/" target="_blank" rel="noopener noreferrer" title="活着 · 豆瓣图书条目">活着</a></b></td><td>余华</td><td class="sc">9.4</td><td class="num">933,262</td></tr>
+<tr><td class="rk">07</td><td><b><a class="blink" href="https://book.douban.com/subject/2046909/" target="_blank" rel="noopener noreferrer" title="故事新编 · 豆瓣图书条目">故事新编</a></b></td><td>鲁迅</td><td class="sc">9.4</td><td class="num">53,843</td></tr>
+<tr><td class="rk">08</td><td><b><a class="blink" href="https://book.douban.com/subject/3183775/" target="_blank" rel="noopener noreferrer" title="四世同堂 · 豆瓣图书条目">四世同堂</a></b></td><td>老舍</td><td class="sc">9.4</td><td class="num">49,999</td></tr>
+<tr><td class="rk">09</td><td><b><a class="blink" href="https://book.douban.com/subject/1013267/" target="_blank" rel="noopener noreferrer" title="唐诗三百首 · 豆瓣图书条目">唐诗三百首</a></b></td><td>蘅塘退士</td><td class="sc">9.4</td><td class="num">31,522</td></tr>
+<tr><td class="rk">10</td><td><b><a class="blink" href="https://book.douban.com/subject/1019568/" target="_blank" rel="noopener noreferrer" title="三国演义 · 豆瓣图书条目">三国演义</a></b></td><td>罗贯中</td><td class="sc">9.3</td><td class="num">186,731</td></tr>
+<tr><td class="rk">11</td><td><b><a class="blink" href="https://book.douban.com/subject/1449348/" target="_blank" rel="noopener noreferrer" title="彷徨 · 豆瓣图书条目">彷徨</a></b></td><td>鲁迅</td><td class="sc">9.3</td><td class="num">77,349</td></tr>
+<tr><td class="rk">12</td><td><b><a class="blink" href="https://book.douban.com/subject/26905337/" target="_blank" rel="noopener noreferrer" title="檀香刑 · 豆瓣图书条目">檀香刑</a></b></td><td>莫言</td><td class="sc">9.3</td><td class="num">48,647</td></tr>
+<tr><td class="rk">13</td><td><b><a class="blink" href="https://book.douban.com/subject/26734559/" target="_blank" rel="noopener noreferrer" title="棋王·树王·孩子王 · 豆瓣图书条目">棋王·树王·孩子王</a></b></td><td>阿城</td><td class="sc">9.3</td><td class="num">37,649</td></tr>
+<tr><td class="rk">14</td><td><b><a class="blink" href="https://book.douban.com/subject/1760432/" target="_blank" rel="noopener noreferrer" title="受戒 · 豆瓣图书条目">受戒</a></b></td><td>汪曾祺</td><td class="sc">9.3</td><td class="num">31,818</td></tr>
+<tr><td class="rk">15</td><td><b><a class="blink" href="https://book.douban.com/subject/27614904/" target="_blank" rel="noopener noreferrer" title="房思琪的初恋乐园 · 豆瓣图书条目">房思琪的初恋乐园</a></b></td><td>林奕含</td><td class="sc">9.2</td><td class="num">431,999</td></tr>
+<tr><td class="rk">16</td><td><b><a class="blink" href="https://book.douban.com/subject/1060068/" target="_blank" rel="noopener noreferrer" title="撒哈拉的故事 · 豆瓣图书条目">撒哈拉的故事</a></b></td><td>三毛</td><td class="sc">9.2</td><td class="num">204,423</td></tr>
+<tr><td class="rk">17</td><td><b><a class="blink" href="https://book.douban.com/subject/1449351/" target="_blank" rel="noopener noreferrer" title="呐喊 · 豆瓣图书条目">呐喊</a></b></td><td>鲁迅</td><td class="sc">9.2</td><td class="num">181,589</td></tr>
+<tr><td class="rk">18</td><td><b><a class="blink" href="https://book.douban.com/subject/1209899/" target="_blank" rel="noopener noreferrer" title="我与地坛 · 豆瓣图书条目">我与地坛</a></b></td><td>史铁生</td><td class="sc">9.2</td><td class="num">136,561</td></tr>
+<tr><td class="rk">19</td><td><b><a class="blink" href="https://book.douban.com/subject/5337254/" target="_blank" rel="noopener noreferrer" title="孽子 · 豆瓣图书条目">孽子</a></b></td><td>白先勇</td><td class="sc">9.2</td><td class="num">61,800</td></tr>
+<tr><td class="rk">20</td><td><b><a class="blink" href="https://book.douban.com/subject/1036613/" target="_blank" rel="noopener noreferrer" title="茶馆 · 豆瓣图书条目">茶馆</a></b></td><td>老舍</td><td class="sc">9.2</td><td class="num">41,829</td></tr>
+<tr><td class="rk">21</td><td><b><a class="blink" href="https://book.douban.com/subject/1253310/" target="_blank" rel="noopener noreferrer" title="人间草木 · 豆瓣图书条目">人间草木</a></b></td><td>汪曾祺</td><td class="sc">9.2</td><td class="num">39,805</td></tr>
+<tr><td class="rk">22</td><td><b><a class="blink" href="https://book.douban.com/subject/1449352/" target="_blank" rel="noopener noreferrer" title="朝花夕拾 · 豆瓣图书条目">朝花夕拾</a></b></td><td>鲁迅</td><td class="sc">9.1</td><td class="num">177,810</td></tr>
+<tr><td class="rk">23</td><td><b><a class="blink" href="https://book.douban.com/subject/1254588/" target="_blank" rel="noopener noreferrer" title="城南旧事 · 豆瓣图书条目">城南旧事</a></b></td><td>林海音</td><td class="sc">9.1</td><td class="num">174,063</td></tr>
+<tr><td class="rk">24</td><td><b><a class="blink" href="https://book.douban.com/subject/1054685/" target="_blank" rel="noopener noreferrer" title="沉默的大多数 · 豆瓣图书条目">沉默的大多数</a></b></td><td>王小波</td><td class="sc">9.1</td><td class="num">162,930</td></tr>
+<tr><td class="rk">25</td><td><b><a class="blink" href="https://book.douban.com/subject/1029553/" target="_blank" rel="noopener noreferrer" title="西游记 · 豆瓣图书条目">西游记</a></b></td><td>吴承恩</td><td class="sc">9.1</td><td class="num">105,883</td></tr>
+<tr><td class="rk">26</td><td><b><a class="blink" href="https://book.douban.com/subject/1203426/" target="_blank" rel="noopener noreferrer" title="人间词话 · 豆瓣图书条目">人间词话</a></b></td><td>王国维</td><td class="sc">9.1</td><td class="num">59,836</td></tr>
+<tr><td class="rk">27</td><td><b><a class="blink" href="https://book.douban.com/subject/27184303/" target="_blank" rel="noopener noreferrer" title="遥远的向日葵地 · 豆瓣图书条目">遥远的向日葵地</a></b></td><td>李娟</td><td class="sc">9.1</td><td class="num">52,389</td></tr>
+<tr><td class="rk">28</td><td><b><a class="blink" href="https://book.douban.com/subject/35430425/" target="_blank" rel="noopener noreferrer" title="流俗地 · 豆瓣图书条目">流俗地</a></b></td><td>黎紫书</td><td class="sc">9.1</td><td class="num">52,298</td></tr>
+<tr><td class="rk">29</td><td><b><a class="blink" href="https://book.douban.com/subject/10757938/" target="_blank" rel="noopener noreferrer" title="半生缘 · 豆瓣图书条目">半生缘</a></b></td><td>张爱玲</td><td class="sc">9.1</td><td class="num">40,578</td></tr>
+<tr><td class="rk">30</td><td><b><a class="blink" href="https://book.douban.com/subject/3518332/" target="_blank" rel="noopener noreferrer" title="绿毛水怪 · 豆瓣图书条目">绿毛水怪</a></b></td><td>王小波</td><td class="sc">9.1</td><td class="num">28,389</td></tr>
+<tr><td class="rk">31</td><td><b><a class="blink" href="https://book.douban.com/subject/2068249/" target="_blank" rel="noopener noreferrer" title="温柔的夜 · 豆瓣图书条目">温柔的夜</a></b></td><td>三毛</td><td class="sc">9.1</td><td class="num">26,278</td></tr>
+<tr><td class="rk">32</td><td><b><a class="blink" href="https://book.douban.com/subject/4881850/" target="_blank" rel="noopener noreferrer" title="阿勒泰的角落 · 豆瓣图书条目">阿勒泰的角落</a></b></td><td>李娟</td><td class="sc">9.1</td><td class="num">25,688</td></tr>
+<tr><td class="rk">33</td><td><b><a class="blink" href="https://book.douban.com/subject/1014561/" target="_blank" rel="noopener noreferrer" title="古文观止 · 豆瓣图书条目">古文观止</a></b></td><td>吴楚材</td><td class="sc">9.1</td><td class="num">20,870</td></tr>
+<tr><td class="rk">34</td><td><b><a class="blink" href="https://book.douban.com/subject/1008145/" target="_blank" rel="noopener noreferrer" title="围城 · 豆瓣图书条目">围城</a></b></td><td>钱锺书</td><td class="sc">9.0</td><td class="num">464,962</td></tr>
+<tr><td class="rk">35</td><td><b><a class="blink" href="https://book.douban.com/subject/1200840/" target="_blank" rel="noopener noreferrer" title="平凡的世界 · 豆瓣图书条目">平凡的世界</a></b></td><td>路遥</td><td class="sc">9.0</td><td class="num">345,292</td></tr>
+<tr><td class="rk">36</td><td><b><a class="blink" href="https://book.douban.com/subject/36328704/" target="_blank" rel="noopener noreferrer" title="太白金星有点烦 · 豆瓣图书条目">太白金星有点烦</a></b></td><td>马伯庸</td><td class="sc">9.0</td><td class="num">157,175</td></tr>
+<tr><td class="rk">37</td><td><b><a class="blink" href="https://book.douban.com/subject/34998019/" target="_blank" rel="noopener noreferrer" title="秋园 · 豆瓣图书条目">秋园</a></b></td><td>杨本芬</td><td class="sc">9.0</td><td class="num">152,404</td></tr>
+<tr><td class="rk">38</td><td><b><a class="blink" href="https://book.douban.com/subject/1060852/" target="_blank" rel="noopener noreferrer" title="呼兰河传 · 豆瓣图书条目">呼兰河传</a></b></td><td>萧红</td><td class="sc">9.0</td><td class="num">92,375</td></tr>
+<tr><td class="rk">39</td><td><b><a class="blink" href="https://book.douban.com/subject/5337248/" target="_blank" rel="noopener noreferrer" title="台北人 · 豆瓣图书条目">台北人</a></b></td><td>白先勇</td><td class="sc">9.0</td><td class="num">86,560</td></tr>
+<tr><td class="rk">40</td><td><b><a class="blink" href="https://book.douban.com/subject/1052990/" target="_blank" rel="noopener noreferrer" title="草房子 · 豆瓣图书条目">草房子</a></b></td><td>曹文轩</td><td class="sc">9.0</td><td class="num">65,107</td></tr>
+<tr><td class="rk">41</td><td><b><a class="blink" href="https://book.douban.com/subject/1029111/" target="_blank" rel="noopener noreferrer" title="哭泣的骆驼 · 豆瓣图书条目">哭泣的骆驼</a></b></td><td>三毛</td><td class="sc">9.0</td><td class="num">61,777</td></tr>
+<tr><td class="rk">42</td><td><b><a class="blink" href="https://book.douban.com/subject/1011754/" target="_blank" rel="noopener noreferrer" title="海子的诗 · 豆瓣图书条目">海子的诗</a></b></td><td>海子</td><td class="sc">9.0</td><td class="num">50,946</td></tr>
+<tr><td class="rk">43</td><td><b><a class="blink" href="https://book.douban.com/subject/10522856/" target="_blank" rel="noopener noreferrer" title="冬牧场 · 豆瓣图书条目">冬牧场</a></b></td><td>李娟</td><td class="sc">9.0</td><td class="num">50,629</td></tr>
 </table>
 </div>
 
@@ -288,44 +294,44 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">书名</th><th style="width:26%">作者</th><th style="width:10%">评分</th><th style="width:12%" class="num">评价人数</th></tr>
-<tr><td class="rk">01</td><td><b>卡拉马佐夫兄弟</b></td><td>陀思妥耶夫斯基</td><td class="sc">9.6</td><td class="num">57,975</td></tr>
-<tr><td class="rk">02</td><td><b>1984</b></td><td>乔治·奥威尔</td><td class="sc">9.4</td><td class="num">317,531</td></tr>
-<tr><td class="rk">03</td><td><b>西线无战事</b></td><td>雷马克</td><td class="sc">9.4</td><td class="num">34,464</td></tr>
-<tr><td class="rk">04</td><td><b>百年孤独</b></td><td>马尔克斯</td><td class="sc">9.3</td><td class="num">484,110</td></tr>
-<tr><td class="rk">05</td><td><b>飘</b></td><td>玛格丽特·米切尔</td><td class="sc">9.3</td><td class="num">233,024</td></tr>
-<tr><td class="rk">06</td><td><b>动物农场</b></td><td>乔治·奥威尔</td><td class="sc">9.3</td><td class="num">185,950</td></tr>
-<tr><td class="rk">07</td><td><b>安徒生童话故事集</b></td><td>安徒生</td><td class="sc">9.3</td><td class="num">147,047</td></tr>
-<tr><td class="rk">08</td><td><b>罪与罚</b></td><td>陀思妥耶夫斯基</td><td class="sc">9.3</td><td class="num">43,007</td></tr>
-<tr><td class="rk">09</td><td><b>白痴</b></td><td>陀思妥耶夫斯基</td><td class="sc">9.3</td><td class="num">17,589</td></tr>
-<tr><td class="rk">10</td><td><b>会饮篇</b></td><td>柏拉图</td><td class="sc">9.3</td><td class="num">15,108</td></tr>
-<tr><td class="rk">11</td><td><b>新名字的故事</b></td><td>费兰特</td><td class="sc">9.2</td><td class="num">116,549</td></tr>
-<tr><td class="rk">12</td><td><b>失踪的孩子</b></td><td>费兰特</td><td class="sc">9.2</td><td class="num">104,865</td></tr>
-<tr><td class="rk">13</td><td><b>一间只属于自己的房间</b></td><td>弗吉尼亚·伍尔夫</td><td class="sc">9.2</td><td class="num">65,696</td></tr>
-<tr><td class="rk">14</td><td><b>地下室手记</b></td><td>陀思妥耶夫斯基</td><td class="sc">9.2</td><td class="num">42,744</td></tr>
-<tr><td class="rk">15</td><td><b>安娜·卡列尼娜</b></td><td>托尔斯泰</td><td class="sc">9.2</td><td class="num">38,593</td></tr>
-<tr><td class="rk">16</td><td><b>变形记</b></td><td>卡夫卡</td><td class="sc">9.2</td><td class="num">29,401</td></tr>
-<tr><td class="rk">17</td><td><b>象棋的故事</b></td><td>茨威格</td><td class="sc">9.2</td><td class="num">15,225</td></tr>
-<tr><td class="rk">18</td><td><b>小王子</b></td><td>圣-埃克苏佩里</td><td class="sc">9.1</td><td class="num">806,997</td></tr>
-<tr><td class="rk">19</td><td><b>局外人</b></td><td>加缪</td><td class="sc">9.1</td><td class="num">281,348</td></tr>
-<tr><td class="rk">20</td><td><b>悉达多</b></td><td>黑塞</td><td class="sc">9.1</td><td class="num">192,734</td></tr>
-<tr><td class="rk">21</td><td><b>格林童话全集</b></td><td>格林兄弟</td><td class="sc">9.1</td><td class="num">103,579</td></tr>
-<tr><td class="rk">22</td><td><b>鼠疫</b></td><td>加缪</td><td class="sc">9.1</td><td class="num">98,825</td></tr>
-<tr><td class="rk">23</td><td><b>美丽新世界</b></td><td>赫胥黎</td><td class="sc">9.1</td><td class="num">76,214</td></tr>
-<tr><td class="rk">24</td><td><b>树上的男爵</b></td><td>卡尔维诺</td><td class="sc">9.1</td><td class="num">73,743</td></tr>
-<tr><td class="rk">25</td><td><b>悲惨世界</b></td><td>雨果</td><td class="sc">9.1</td><td class="num">68,186</td></tr>
-<tr><td class="rk">26</td><td><b>包法利夫人</b></td><td>福楼拜</td><td class="sc">9.1</td><td class="num">38,981</td></tr>
-<tr><td class="rk">27</td><td><b>人生的枷锁</b></td><td>毛姆</td><td class="sc">9.1</td><td class="num">34,527</td></tr>
-<tr><td class="rk">28</td><td><b>海的女儿</b></td><td>安徒生</td><td class="sc">9.1</td><td class="num">29,546</td></tr>
-<tr><td class="rk">29</td><td><b>王尔德童话</b></td><td>王尔德</td><td class="sc">9.1</td><td class="num">26,399</td></tr>
-<tr><td class="rk">30</td><td><b>刀锋</b></td><td>毛姆</td><td class="sc">9.0</td><td class="num">103,872</td></tr>
-<tr><td class="rk">31</td><td><b>一个叫欧维的男人决定去死</b></td><td>弗雷德里克·巴克曼</td><td class="sc">9.0</td><td class="num">84,449</td></tr>
-<tr><td class="rk">32</td><td><b>明亮的夜晚</b></td><td>崔恩荣</td><td class="sc">9.0</td><td class="num">84,402</td></tr>
-<tr><td class="rk">33</td><td><b>面纱</b></td><td>毛姆</td><td class="sc">9.0</td><td class="num">58,618</td></tr>
-<tr><td class="rk">34</td><td><b>失明症漫记</b></td><td>萨拉马戈</td><td class="sc">9.0</td><td class="num">45,815</td></tr>
-<tr><td class="rk">35</td><td><b>看不见的城市</b></td><td>卡尔维诺</td><td class="sc">9.0</td><td class="num">44,266</td></tr>
-<tr><td class="rk">36</td><td><b>一个女人的故事</b></td><td>安妮·埃尔诺</td><td class="sc">9.0</td><td class="num">28,166</td></tr>
-<tr><td class="rk">37</td><td><b>荒原狼</b></td><td>黑塞</td><td class="sc">9.0</td><td class="num">28,058</td></tr>
-<tr><td class="rk">38</td><td><b>海风中失落的血色馈赠</b></td><td>阿利斯泰尔·麦克劳德</td><td class="sc">9.0</td><td class="num">23,500</td></tr>
+<tr><td class="rk">01</td><td><b><a class="blink" href="https://book.douban.com/subject/25887924/" target="_blank" rel="noopener noreferrer" title="卡拉马佐夫兄弟 · 豆瓣图书条目">卡拉马佐夫兄弟</a></b></td><td>陀思妥耶夫斯基</td><td class="sc">9.6</td><td class="num">57,975</td></tr>
+<tr><td class="rk">02</td><td><b><a class="blink" href="https://book.douban.com/subject/4820710/" target="_blank" rel="noopener noreferrer" title="1984 · 豆瓣图书条目">1984</a></b></td><td>乔治·奥威尔</td><td class="sc">9.4</td><td class="num">317,531</td></tr>
+<tr><td class="rk">03</td><td><b><a class="blink" href="https://book.douban.com/subject/35272817/" target="_blank" rel="noopener noreferrer" title="西线无战事 · 豆瓣图书条目">西线无战事</a></b></td><td>雷马克</td><td class="sc">9.4</td><td class="num">34,464</td></tr>
+<tr><td class="rk">04</td><td><b><a class="blink" href="https://book.douban.com/subject/6082808/" target="_blank" rel="noopener noreferrer" title="百年孤独 · 豆瓣图书条目">百年孤独</a></b></td><td>马尔克斯</td><td class="sc">9.3</td><td class="num">484,110</td></tr>
+<tr><td class="rk">05</td><td><b><a class="blink" href="https://book.douban.com/subject/1068920/" target="_blank" rel="noopener noreferrer" title="飘 · 豆瓣图书条目">飘</a></b></td><td>玛格丽特·米切尔</td><td class="sc">9.3</td><td class="num">233,024</td></tr>
+<tr><td class="rk">06</td><td><b><a class="blink" href="https://book.douban.com/subject/2035179/" target="_blank" rel="noopener noreferrer" title="动物农场 · 豆瓣图书条目">动物农场</a></b></td><td>乔治·奥威尔</td><td class="sc">9.3</td><td class="num">185,950</td></tr>
+<tr><td class="rk">07</td><td><b><a class="blink" href="https://book.douban.com/subject/1046209/" target="_blank" rel="noopener noreferrer" title="安徒生童话故事集 · 豆瓣图书条目">安徒生童话故事集</a></b></td><td>安徒生</td><td class="sc">9.3</td><td class="num">147,047</td></tr>
+<tr><td class="rk">08</td><td><b><a class="blink" href="https://book.douban.com/subject/1858568/" target="_blank" rel="noopener noreferrer" title="罪与罚 · 豆瓣图书条目">罪与罚</a></b></td><td>陀思妥耶夫斯基</td><td class="sc">9.3</td><td class="num">43,007</td></tr>
+<tr><td class="rk">09</td><td><b><a class="blink" href="https://book.douban.com/subject/25887933/" target="_blank" rel="noopener noreferrer" title="白痴 · 豆瓣图书条目">白痴</a></b></td><td>陀思妥耶夫斯基</td><td class="sc">9.3</td><td class="num">17,589</td></tr>
+<tr><td class="rk">10</td><td><b><a class="blink" href="https://book.douban.com/subject/21570668/" target="_blank" rel="noopener noreferrer" title="会饮篇 · 豆瓣图书条目">会饮篇</a></b></td><td>柏拉图</td><td class="sc">9.3</td><td class="num">15,108</td></tr>
+<tr><td class="rk">11</td><td><b><a class="blink" href="https://book.douban.com/subject/26986954/" target="_blank" rel="noopener noreferrer" title="新名字的故事 · 豆瓣图书条目">新名字的故事</a></b></td><td>费兰特</td><td class="sc">9.2</td><td class="num">116,549</td></tr>
+<tr><td class="rk">12</td><td><b><a class="blink" href="https://book.douban.com/subject/30172069/" target="_blank" rel="noopener noreferrer" title="失踪的孩子 · 豆瓣图书条目">失踪的孩子</a></b></td><td>费兰特</td><td class="sc">9.2</td><td class="num">104,865</td></tr>
+<tr><td class="rk">13</td><td><b><a class="blink" href="https://book.douban.com/subject/34835082/" target="_blank" rel="noopener noreferrer" title="一间只属于自己的房间 · 豆瓣图书条目">一间只属于自己的房间</a></b></td><td>弗吉尼亚·伍尔夫</td><td class="sc">9.2</td><td class="num">65,696</td></tr>
+<tr><td class="rk">14</td><td><b><a class="blink" href="https://book.douban.com/subject/34990839/" target="_blank" rel="noopener noreferrer" title="地下室手记 · 豆瓣图书条目">地下室手记</a></b></td><td>陀思妥耶夫斯基</td><td class="sc">9.2</td><td class="num">42,744</td></tr>
+<tr><td class="rk">15</td><td><b><a class="blink" href="https://book.douban.com/subject/2253380/" target="_blank" rel="noopener noreferrer" title="安娜·卡列尼娜 · 豆瓣图书条目">安娜·卡列尼娜</a></b></td><td>托尔斯泰</td><td class="sc">9.2</td><td class="num">38,593</td></tr>
+<tr><td class="rk">16</td><td><b><a class="blink" href="https://book.douban.com/subject/35218475/" target="_blank" rel="noopener noreferrer" title="变形记 · 豆瓣图书条目">变形记</a></b></td><td>卡夫卡</td><td class="sc">9.2</td><td class="num">29,401</td></tr>
+<tr><td class="rk">17</td><td><b><a class="blink" href="https://book.douban.com/subject/2158684/" target="_blank" rel="noopener noreferrer" title="象棋的故事 · 豆瓣图书条目">象棋的故事</a></b></td><td>茨威格</td><td class="sc">9.2</td><td class="num">15,225</td></tr>
+<tr><td class="rk">18</td><td><b><a class="blink" href="https://book.douban.com/subject/1084336/" target="_blank" rel="noopener noreferrer" title="小王子 · 豆瓣图书条目">小王子</a></b></td><td>圣-埃克苏佩里</td><td class="sc">9.1</td><td class="num">806,997</td></tr>
+<tr><td class="rk">19</td><td><b><a class="blink" href="https://book.douban.com/subject/4908885/" target="_blank" rel="noopener noreferrer" title="局外人 · 豆瓣图书条目">局外人</a></b></td><td>加缪</td><td class="sc">9.1</td><td class="num">281,348</td></tr>
+<tr><td class="rk">20</td><td><b><a class="blink" href="https://book.douban.com/subject/26980487/" target="_blank" rel="noopener noreferrer" title="悉达多 · 豆瓣图书条目">悉达多</a></b></td><td>黑塞</td><td class="sc">9.1</td><td class="num">192,734</td></tr>
+<tr><td class="rk">21</td><td><b><a class="blink" href="https://book.douban.com/subject/1043008/" target="_blank" rel="noopener noreferrer" title="格林童话全集 · 豆瓣图书条目">格林童话全集</a></b></td><td>格林兄弟</td><td class="sc">9.1</td><td class="num">103,579</td></tr>
+<tr><td class="rk">22</td><td><b><a class="blink" href="https://book.douban.com/subject/24257229/" target="_blank" rel="noopener noreferrer" title="鼠疫 · 豆瓣图书条目">鼠疫</a></b></td><td>加缪</td><td class="sc">9.1</td><td class="num">98,825</td></tr>
+<tr><td class="rk">23</td><td><b><a class="blink" href="https://book.douban.com/subject/27002046/" target="_blank" rel="noopener noreferrer" title="美丽新世界 · 豆瓣图书条目">美丽新世界</a></b></td><td>赫胥黎</td><td class="sc">9.1</td><td class="num">76,214</td></tr>
+<tr><td class="rk">24</td><td><b><a class="blink" href="https://book.douban.com/subject/6789605/" target="_blank" rel="noopener noreferrer" title="树上的男爵 · 豆瓣图书条目">树上的男爵</a></b></td><td>卡尔维诺</td><td class="sc">9.1</td><td class="num">73,743</td></tr>
+<tr><td class="rk">25</td><td><b><a class="blink" href="https://book.douban.com/subject/1205054/" target="_blank" rel="noopener noreferrer" title="悲惨世界 · 豆瓣图书条目">悲惨世界</a></b></td><td>雨果</td><td class="sc">9.1</td><td class="num">68,186</td></tr>
+<tr><td class="rk">26</td><td><b><a class="blink" href="https://book.douban.com/subject/25897678/" target="_blank" rel="noopener noreferrer" title="包法利夫人 · 豆瓣图书条目">包法利夫人</a></b></td><td>福楼拜</td><td class="sc">9.1</td><td class="num">38,981</td></tr>
+<tr><td class="rk">27</td><td><b><a class="blink" href="https://book.douban.com/subject/2035171/" target="_blank" rel="noopener noreferrer" title="人生的枷锁 · 豆瓣图书条目">人生的枷锁</a></b></td><td>毛姆</td><td class="sc">9.1</td><td class="num">34,527</td></tr>
+<tr><td class="rk">28</td><td><b><a class="blink" href="https://book.douban.com/subject/1765512/" target="_blank" rel="noopener noreferrer" title="海的女儿 · 豆瓣图书条目">海的女儿</a></b></td><td>安徒生</td><td class="sc">9.1</td><td class="num">29,546</td></tr>
+<tr><td class="rk">29</td><td><b><a class="blink" href="https://book.douban.com/subject/1119839/" target="_blank" rel="noopener noreferrer" title="王尔德童话 · 豆瓣图书条目">王尔德童话</a></b></td><td>王尔德</td><td class="sc">9.1</td><td class="num">26,399</td></tr>
+<tr><td class="rk">30</td><td><b><a class="blink" href="https://book.douban.com/subject/2035162/" target="_blank" rel="noopener noreferrer" title="刀锋 · 豆瓣图书条目">刀锋</a></b></td><td>毛姆</td><td class="sc">9.0</td><td class="num">103,872</td></tr>
+<tr><td class="rk">31</td><td><b><a class="blink" href="https://book.douban.com/subject/26672693/" target="_blank" rel="noopener noreferrer" title="一个叫欧维的男人决定去死 · 豆瓣图书条目">一个叫欧维的男人决定去死</a></b></td><td>弗雷德里克·巴克曼</td><td class="sc">9.0</td><td class="num">84,449</td></tr>
+<tr><td class="rk">32</td><td><b><a class="blink" href="https://book.douban.com/subject/36457094/" target="_blank" rel="noopener noreferrer" title="明亮的夜晚 · 豆瓣图书条目">明亮的夜晚</a></b></td><td>崔恩荣</td><td class="sc">9.0</td><td class="num">84,402</td></tr>
+<tr><td class="rk">33</td><td><b><a class="blink" href="https://book.douban.com/subject/26757680/" target="_blank" rel="noopener noreferrer" title="面纱 · 豆瓣图书条目">面纱</a></b></td><td>毛姆</td><td class="sc">9.0</td><td class="num">58,618</td></tr>
+<tr><td class="rk">34</td><td><b><a class="blink" href="https://book.douban.com/subject/20428302/" target="_blank" rel="noopener noreferrer" title="失明症漫记 · 豆瓣图书条目">失明症漫记</a></b></td><td>萨拉马戈</td><td class="sc">9.0</td><td class="num">45,815</td></tr>
+<tr><td class="rk">35</td><td><b><a class="blink" href="https://book.douban.com/subject/10555509/" target="_blank" rel="noopener noreferrer" title="看不见的城市 · 豆瓣图书条目">看不见的城市</a></b></td><td>卡尔维诺</td><td class="sc">9.0</td><td class="num">44,266</td></tr>
+<tr><td class="rk">36</td><td><b><a class="blink" href="https://book.douban.com/subject/36078195/" target="_blank" rel="noopener noreferrer" title="一个女人的故事 · 豆瓣图书条目">一个女人的故事</a></b></td><td>安妮·埃尔诺</td><td class="sc">9.0</td><td class="num">28,166</td></tr>
+<tr><td class="rk">37</td><td><b><a class="blink" href="https://book.douban.com/subject/3131626/" target="_blank" rel="noopener noreferrer" title="荒原狼 · 豆瓣图书条目">荒原狼</a></b></td><td>黑塞</td><td class="sc">9.0</td><td class="num">28,058</td></tr>
+<tr><td class="rk">38</td><td><b><a class="blink" href="https://book.douban.com/subject/26357614/" target="_blank" rel="noopener noreferrer" title="海风中失落的血色馈赠 · 豆瓣图书条目">海风中失落的血色馈赠</a></b></td><td>阿利斯泰尔·麦克劳德</td><td class="sc">9.0</td><td class="num">23,500</td></tr>
 </table>
 </div>
 
@@ -334,30 +340,30 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">书名</th><th style="width:26%">作者</th><th style="width:10%">评分</th><th style="width:12%" class="num">评价人数</th></tr>
-<tr><td class="rk">01</td><td><b>哈利·波特</b></td><td>J·K·罗琳</td><td class="sc">9.7</td><td class="num">143,637</td></tr>
-<tr><td class="rk">02</td><td><b>三体全集</b></td><td>刘慈欣</td><td class="sc">9.5</td><td class="num">222,671</td></tr>
-<tr><td class="rk">03</td><td><b>冰与火之歌</b></td><td>乔治·R.R.马丁</td><td class="sc">9.5</td><td class="num">22,658</td></tr>
-<tr><td class="rk">04</td><td><b>银河帝国：基地七部曲</b></td><td>阿西莫夫</td><td class="sc">9.5</td><td class="num">20,226</td></tr>
-<tr><td class="rk">05</td><td><b>福尔摩斯探案全集</b></td><td>柯南·道尔</td><td class="sc">9.3</td><td class="num">148,937</td></tr>
-<tr><td class="rk">06</td><td><b>罗杰疑案</b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.3</td><td class="num">107,459</td></tr>
-<tr><td class="rk">07</td><td><b>2001：太空漫游</b></td><td>阿瑟·克拉克</td><td class="sc">9.3</td><td class="num">27,893</td></tr>
-<tr><td class="rk">08</td><td><b>白夜行</b></td><td>东野圭吾</td><td class="sc">9.2</td><td class="num">548,916</td></tr>
-<tr><td class="rk">09</td><td><b>天龙八部</b></td><td>金庸</td><td class="sc">9.2</td><td class="num">142,868</td></tr>
-<tr><td class="rk">10</td><td><b>平面国</b></td><td>埃德温·A·艾勃特</td><td class="sc">9.2</td><td class="num">41,207</td></tr>
-<tr><td class="rk">11</td><td><b>东方快车谋杀案</b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.1</td><td class="num">157,835</td></tr>
-<tr><td class="rk">12</td><td><b>献给阿尔吉侬的花束</b></td><td>丹尼尔·凯斯</td><td class="sc">9.1</td><td class="num">142,929</td></tr>
-<tr><td class="rk">13</td><td><b>肖申克的救赎</b></td><td>斯蒂芬·金</td><td class="sc">9.1</td><td class="num">132,308</td></tr>
-<tr><td class="rk">14</td><td><b>笑傲江湖</b></td><td>金庸</td><td class="sc">9.1</td><td class="num">119,931</td></tr>
-<tr><td class="rk">15</td><td><b>射雕英雄传</b></td><td>金庸</td><td class="sc">9.1</td><td class="num">94,128</td></tr>
-<tr><td class="rk">16</td><td><b>永恒的终结</b></td><td>阿西莫夫</td><td class="sc">9.1</td><td class="num">56,347</td></tr>
-<tr><td class="rk">17</td><td><b>13 67</b></td><td>陈浩基</td><td class="sc">9.1</td><td class="num">32,802</td></tr>
-<tr><td class="rk">18</td><td><b>挽救计划</b></td><td>安迪·威尔</td><td class="sc">9.1</td><td class="num">29,561</td></tr>
-<tr><td class="rk">19</td><td><b>帷幕</b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.1</td><td class="num">23,975</td></tr>
-<tr><td class="rk">20</td><td><b>无人生还</b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.0</td><td class="num">172,725</td></tr>
-<tr><td class="rk">21</td><td><b>教父</b></td><td>马里奥·普佐</td><td class="sc">9.0</td><td class="num">42,976</td></tr>
-<tr><td class="rk">22</td><td><b>强风吹拂</b></td><td>三浦紫苑</td><td class="sc">9.0</td><td class="num">36,953</td></tr>
-<tr><td class="rk">23</td><td><b>金色梦乡</b></td><td>伊坂幸太郎</td><td class="sc">9.0</td><td class="num">35,455</td></tr>
-<tr><td class="rk">24</td><td><b>亮剑</b></td><td>都梁</td><td class="sc">9.0</td><td class="num">34,970</td></tr>
+<tr><td class="rk">01</td><td><b><a class="blink" href="https://book.douban.com/subject/24531956/" target="_blank" rel="noopener noreferrer" title="哈利·波特 · 豆瓣图书条目">哈利·波特</a></b></td><td>J·K·罗琳</td><td class="sc">9.7</td><td class="num">143,637</td></tr>
+<tr><td class="rk">02</td><td><b><a class="blink" href="https://book.douban.com/subject/6518605/" target="_blank" rel="noopener noreferrer" title="三体全集 · 豆瓣图书条目">三体全集</a></b></td><td>刘慈欣</td><td class="sc">9.5</td><td class="num">222,671</td></tr>
+<tr><td class="rk">03</td><td><b><a class="blink" href="https://book.douban.com/subject/25826936/" target="_blank" rel="noopener noreferrer" title="冰与火之歌 · 豆瓣图书条目">冰与火之歌</a></b></td><td>乔治·R.R.马丁</td><td class="sc">9.5</td><td class="num">22,658</td></tr>
+<tr><td class="rk">04</td><td><b><a class="blink" href="https://book.douban.com/subject/26389895/" target="_blank" rel="noopener noreferrer" title="银河帝国：基地七部曲 · 豆瓣图书条目">银河帝国：基地七部曲</a></b></td><td>阿西莫夫</td><td class="sc">9.5</td><td class="num">20,226</td></tr>
+<tr><td class="rk">05</td><td><b><a class="blink" href="https://book.douban.com/subject/1040211/" target="_blank" rel="noopener noreferrer" title="福尔摩斯探案全集 · 豆瓣图书条目">福尔摩斯探案全集</a></b></td><td>柯南·道尔</td><td class="sc">9.3</td><td class="num">148,937</td></tr>
+<tr><td class="rk">06</td><td><b><a class="blink" href="https://book.douban.com/subject/21371175/" target="_blank" rel="noopener noreferrer" title="罗杰疑案 · 豆瓣图书条目">罗杰疑案</a></b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.3</td><td class="num">107,459</td></tr>
+<tr><td class="rk">07</td><td><b><a class="blink" href="https://book.douban.com/subject/30471298/" target="_blank" rel="noopener noreferrer" title="2001：太空漫游 · 豆瓣图书条目">2001：太空漫游</a></b></td><td>阿瑟·克拉克</td><td class="sc">9.3</td><td class="num">27,893</td></tr>
+<tr><td class="rk">08</td><td><b><a class="blink" href="https://book.douban.com/subject/10554308/" target="_blank" rel="noopener noreferrer" title="白夜行 · 豆瓣图书条目">白夜行</a></b></td><td>东野圭吾</td><td class="sc">9.2</td><td class="num">548,916</td></tr>
+<tr><td class="rk">09</td><td><b><a class="blink" href="https://book.douban.com/subject/1255625/" target="_blank" rel="noopener noreferrer" title="天龙八部 · 豆瓣图书条目">天龙八部</a></b></td><td>金庸</td><td class="sc">9.2</td><td class="num">142,868</td></tr>
+<tr><td class="rk">10</td><td><b><a class="blink" href="https://book.douban.com/subject/35170896/" target="_blank" rel="noopener noreferrer" title="平面国 · 豆瓣图书条目">平面国</a></b></td><td>埃德温·A·艾勃特</td><td class="sc">9.2</td><td class="num">41,207</td></tr>
+<tr><td class="rk">11</td><td><b><a class="blink" href="https://book.douban.com/subject/1827374/" target="_blank" rel="noopener noreferrer" title="东方快车谋杀案 · 豆瓣图书条目">东方快车谋杀案</a></b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.1</td><td class="num">157,835</td></tr>
+<tr><td class="rk">12</td><td><b><a class="blink" href="https://book.douban.com/subject/26362836/" target="_blank" rel="noopener noreferrer" title="献给阿尔吉侬的花束 · 豆瓣图书条目">献给阿尔吉侬的花束</a></b></td><td>丹尼尔·凯斯</td><td class="sc">9.1</td><td class="num">142,929</td></tr>
+<tr><td class="rk">13</td><td><b><a class="blink" href="https://book.douban.com/subject/1829226/" target="_blank" rel="noopener noreferrer" title="肖申克的救赎 · 豆瓣图书条目">肖申克的救赎</a></b></td><td>斯蒂芬·金</td><td class="sc">9.1</td><td class="num">132,308</td></tr>
+<tr><td class="rk">14</td><td><b><a class="blink" href="https://book.douban.com/subject/1002299/" target="_blank" rel="noopener noreferrer" title="笑傲江湖 · 豆瓣图书条目">笑傲江湖</a></b></td><td>金庸</td><td class="sc">9.1</td><td class="num">119,931</td></tr>
+<tr><td class="rk">15</td><td><b><a class="blink" href="https://book.douban.com/subject/1044547/" target="_blank" rel="noopener noreferrer" title="射雕英雄传 · 豆瓣图书条目">射雕英雄传</a></b></td><td>金庸</td><td class="sc">9.1</td><td class="num">94,128</td></tr>
+<tr><td class="rk">16</td><td><b><a class="blink" href="https://book.douban.com/subject/25829693/" target="_blank" rel="noopener noreferrer" title="永恒的终结 · 豆瓣图书条目">永恒的终结</a></b></td><td>阿西莫夫</td><td class="sc">9.1</td><td class="num">56,347</td></tr>
+<tr><td class="rk">17</td><td><b><a class="blink" href="https://book.douban.com/subject/25897884/" target="_blank" rel="noopener noreferrer" title="13 67 · 豆瓣图书条目">13 67</a></b></td><td>陈浩基</td><td class="sc">9.1</td><td class="num">32,802</td></tr>
+<tr><td class="rk">18</td><td><b><a class="blink" href="https://book.douban.com/subject/35494160/" target="_blank" rel="noopener noreferrer" title="挽救计划 · 豆瓣图书条目">挽救计划</a></b></td><td>安迪·威尔</td><td class="sc">9.1</td><td class="num">29,561</td></tr>
+<tr><td class="rk">19</td><td><b><a class="blink" href="https://book.douban.com/subject/26292535/" target="_blank" rel="noopener noreferrer" title="帷幕 · 豆瓣图书条目">帷幕</a></b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.1</td><td class="num">23,975</td></tr>
+<tr><td class="rk">20</td><td><b><a class="blink" href="https://book.douban.com/subject/3006581/" target="_blank" rel="noopener noreferrer" title="无人生还 · 豆瓣图书条目">无人生还</a></b></td><td>阿加莎·克里斯蒂</td><td class="sc">9.0</td><td class="num">172,725</td></tr>
+<tr><td class="rk">21</td><td><b><a class="blink" href="https://book.douban.com/subject/1092335/" target="_blank" rel="noopener noreferrer" title="教父 · 豆瓣图书条目">教父</a></b></td><td>马里奥·普佐</td><td class="sc">9.0</td><td class="num">42,976</td></tr>
+<tr><td class="rk">22</td><td><b><a class="blink" href="https://book.douban.com/subject/26210487/" target="_blank" rel="noopener noreferrer" title="强风吹拂 · 豆瓣图书条目">强风吹拂</a></b></td><td>三浦紫苑</td><td class="sc">9.0</td><td class="num">36,953</td></tr>
+<tr><td class="rk">23</td><td><b><a class="blink" href="https://book.douban.com/subject/5038409/" target="_blank" rel="noopener noreferrer" title="金色梦乡 · 豆瓣图书条目">金色梦乡</a></b></td><td>伊坂幸太郎</td><td class="sc">9.0</td><td class="num">35,455</td></tr>
+<tr><td class="rk">24</td><td><b><a class="blink" href="https://book.douban.com/subject/1088022/" target="_blank" rel="noopener noreferrer" title="亮剑 · 豆瓣图书条目">亮剑</a></b></td><td>都梁</td><td class="sc">9.0</td><td class="num">34,970</td></tr>
 </table>
 </div>
 
@@ -366,27 +372,27 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">书名</th><th style="width:26%">作者</th><th style="width:10%">评分</th><th style="width:12%" class="num">评价人数</th></tr>
-<tr><td class="rk">01</td><td><b>南京大屠杀</b></td><td>张纯如</td><td class="sc">9.7</td><td class="num">31,436</td></tr>
-<tr><td class="rk">02</td><td><b>史记</b></td><td>司马迁</td><td class="sc">9.6</td><td class="num">28,127</td></tr>
-<tr><td class="rk">03</td><td><b>筚路维艰</b></td><td>萧冬连</td><td class="sc">9.5</td><td class="num">26,578</td></tr>
-<tr><td class="rk">04</td><td><b>东晋门阀政治</b></td><td>田余庆</td><td class="sc">9.5</td><td class="num">18,826</td></tr>
-<tr><td class="rk">05</td><td><b>奥斯维辛：一部历史</b></td><td>劳伦斯·里斯</td><td class="sc">9.5</td><td class="num">12,879</td></tr>
-<tr><td class="rk">06</td><td><b>天朝的崩溃</b></td><td>茅海建</td><td class="sc">9.4</td><td class="num">20,269</td></tr>
-<tr><td class="rk">07</td><td><b>国史大纲</b></td><td>钱穆</td><td class="sc">9.4</td><td class="num">18,159</td></tr>
-<tr><td class="rk">08</td><td><b>昨日的世界</b></td><td>茨威格</td><td class="sc">9.3</td><td class="num">24,932</td></tr>
-<tr><td class="rk">09</td><td><b>少年凯歌</b></td><td>陈凯歌</td><td class="sc">9.3</td><td class="num">24,214</td></tr>
-<tr><td class="rk">10</td><td><b>中国历代政治得失</b></td><td>钱穆</td><td class="sc">9.2</td><td class="num">86,029</td></tr>
-<tr><td class="rk">11</td><td><b>红星照耀中国</b></td><td>埃德加·斯诺</td><td class="sc">9.2</td><td class="num">30,934</td></tr>
-<tr><td class="rk">12</td><td><b>我不知道该说什么，关于死亡还是爱情</b></td><td>阿列克谢耶维奇</td><td class="sc">9.2</td><td class="num">22,252</td></tr>
-<tr><td class="rk">13</td><td><b>康熙的红票</b></td><td>孙立天</td><td class="sc">9.2</td><td class="num">20,971</td></tr>
-<tr><td class="rk">14</td><td><b>全球通史(上)</b></td><td>斯塔夫里阿诺斯</td><td class="sc">9.2</td><td class="num">20,611</td></tr>
-<tr><td class="rk">15</td><td><b>隐谷路</b></td><td>罗伯特·科尔克</td><td class="sc">9.2</td><td class="num">14,180</td></tr>
-<tr><td class="rk">16</td><td><b>天生有罪</b></td><td>特雷弗·诺亚</td><td class="sc">9.1</td><td class="num">26,165</td></tr>
-<tr><td class="rk">17</td><td><b>打开一颗心</b></td><td>斯蒂芬·韦斯塔比</td><td class="sc">9.1</td><td class="num">15,199</td></tr>
-<tr><td class="rk">18</td><td><b>渴望生活：梵高传</b></td><td>欧文·斯通</td><td class="sc">9.1</td><td class="num">12,660</td></tr>
-<tr><td class="rk">19</td><td><b>桶川跟踪狂杀人事件</b></td><td>清水洁</td><td class="sc">9.0</td><td class="num">65,002</td></tr>
-<tr><td class="rk">20</td><td><b>足利女童连续失踪事件</b></td><td>清水洁</td><td class="sc">9.0</td><td class="num">32,771</td></tr>
-<tr><td class="rk">21</td><td><b>成为波伏瓦</b></td><td>凯特·柯克帕特里克</td><td class="sc">9.0</td><td class="num">21,884</td></tr>
+<tr><td class="rk">01</td><td><b><a class="blink" href="https://book.douban.com/subject/26545308/" target="_blank" rel="noopener noreferrer" title="南京大屠杀 · 豆瓣图书条目">南京大屠杀</a></b></td><td>张纯如</td><td class="sc">9.7</td><td class="num">31,436</td></tr>
+<tr><td class="rk">02</td><td><b><a class="blink" href="https://book.douban.com/subject/1077847/" target="_blank" rel="noopener noreferrer" title="史记 · 豆瓣图书条目">史记</a></b></td><td>司马迁</td><td class="sc">9.6</td><td class="num">28,127</td></tr>
+<tr><td class="rk">03</td><td><b><a class="blink" href="https://book.douban.com/subject/26171466/" target="_blank" rel="noopener noreferrer" title="筚路维艰 · 豆瓣图书条目">筚路维艰</a></b></td><td>萧冬连</td><td class="sc">9.5</td><td class="num">26,578</td></tr>
+<tr><td class="rk">04</td><td><b><a class="blink" href="https://book.douban.com/subject/10758290/" target="_blank" rel="noopener noreferrer" title="东晋门阀政治 · 豆瓣图书条目">东晋门阀政治</a></b></td><td>田余庆</td><td class="sc">9.5</td><td class="num">18,826</td></tr>
+<tr><td class="rk">05</td><td><b><a class="blink" href="https://book.douban.com/subject/26861418/" target="_blank" rel="noopener noreferrer" title="奥斯维辛：一部历史 · 豆瓣图书条目">奥斯维辛：一部历史</a></b></td><td>劳伦斯·里斯</td><td class="sc">9.5</td><td class="num">12,879</td></tr>
+<tr><td class="rk">06</td><td><b><a class="blink" href="https://book.douban.com/subject/25935941/" target="_blank" rel="noopener noreferrer" title="天朝的崩溃 · 豆瓣图书条目">天朝的崩溃</a></b></td><td>茅海建</td><td class="sc">9.4</td><td class="num">20,269</td></tr>
+<tr><td class="rk">07</td><td><b><a class="blink" href="https://book.douban.com/subject/1046492/" target="_blank" rel="noopener noreferrer" title="国史大纲 · 豆瓣图书条目">国史大纲</a></b></td><td>钱穆</td><td class="sc">9.4</td><td class="num">18,159</td></tr>
+<tr><td class="rk">08</td><td><b><a class="blink" href="https://book.douban.com/subject/27615361/" target="_blank" rel="noopener noreferrer" title="昨日的世界 · 豆瓣图书条目">昨日的世界</a></b></td><td>茨威格</td><td class="sc">9.3</td><td class="num">24,932</td></tr>
+<tr><td class="rk">09</td><td><b><a class="blink" href="https://book.douban.com/subject/1091203/" target="_blank" rel="noopener noreferrer" title="少年凯歌 · 豆瓣图书条目">少年凯歌</a></b></td><td>陈凯歌</td><td class="sc">9.3</td><td class="num">24,214</td></tr>
+<tr><td class="rk">10</td><td><b><a class="blink" href="https://book.douban.com/subject/1003479/" target="_blank" rel="noopener noreferrer" title="中国历代政治得失 · 豆瓣图书条目">中国历代政治得失</a></b></td><td>钱穆</td><td class="sc">9.2</td><td class="num">86,029</td></tr>
+<tr><td class="rk">11</td><td><b><a class="blink" href="https://book.douban.com/subject/26820347/" target="_blank" rel="noopener noreferrer" title="红星照耀中国 · 豆瓣图书条目">红星照耀中国</a></b></td><td>埃德加·斯诺</td><td class="sc">9.2</td><td class="num">30,934</td></tr>
+<tr><td class="rk">12</td><td><b><a class="blink" href="https://book.douban.com/subject/25884880/" target="_blank" rel="noopener noreferrer" title="我不知道该说什么，关于死亡还是爱情 · 豆瓣图书条目">我不知道该说什么，关于死亡还是爱情</a></b></td><td>阿列克谢耶维奇</td><td class="sc">9.2</td><td class="num">22,252</td></tr>
+<tr><td class="rk">13</td><td><b><a class="blink" href="https://book.douban.com/subject/36794613/" target="_blank" rel="noopener noreferrer" title="康熙的红票 · 豆瓣图书条目">康熙的红票</a></b></td><td>孙立天</td><td class="sc">9.2</td><td class="num">20,971</td></tr>
+<tr><td class="rk">14</td><td><b><a class="blink" href="https://book.douban.com/subject/1922216/" target="_blank" rel="noopener noreferrer" title="全球通史(上) · 豆瓣图书条目">全球通史(上)</a></b></td><td>斯塔夫里阿诺斯</td><td class="sc">9.2</td><td class="num">20,611</td></tr>
+<tr><td class="rk">15</td><td><b><a class="blink" href="https://book.douban.com/subject/35599712/" target="_blank" rel="noopener noreferrer" title="隐谷路 · 豆瓣图书条目">隐谷路</a></b></td><td>罗伯特·科尔克</td><td class="sc">9.2</td><td class="num">14,180</td></tr>
+<tr><td class="rk">16</td><td><b><a class="blink" href="https://book.douban.com/subject/30125030/" target="_blank" rel="noopener noreferrer" title="天生有罪 · 豆瓣图书条目">天生有罪</a></b></td><td>特雷弗·诺亚</td><td class="sc">9.1</td><td class="num">26,165</td></tr>
+<tr><td class="rk">17</td><td><b><a class="blink" href="https://book.douban.com/subject/30277179/" target="_blank" rel="noopener noreferrer" title="打开一颗心 · 豆瓣图书条目">打开一颗心</a></b></td><td>斯蒂芬·韦斯塔比</td><td class="sc">9.1</td><td class="num">15,199</td></tr>
+<tr><td class="rk">18</td><td><b><a class="blink" href="https://book.douban.com/subject/3054821/" target="_blank" rel="noopener noreferrer" title="渴望生活：梵高传 · 豆瓣图书条目">渴望生活：梵高传</a></b></td><td>欧文·斯通</td><td class="sc">9.1</td><td class="num">12,660</td></tr>
+<tr><td class="rk">19</td><td><b><a class="blink" href="https://book.douban.com/subject/35094680/" target="_blank" rel="noopener noreferrer" title="桶川跟踪狂杀人事件 · 豆瓣图书条目">桶川跟踪狂杀人事件</a></b></td><td>清水洁</td><td class="sc">9.0</td><td class="num">65,002</td></tr>
+<tr><td class="rk">20</td><td><b><a class="blink" href="https://book.douban.com/subject/35776315/" target="_blank" rel="noopener noreferrer" title="足利女童连续失踪事件 · 豆瓣图书条目">足利女童连续失踪事件</a></b></td><td>清水洁</td><td class="sc">9.0</td><td class="num">32,771</td></tr>
+<tr><td class="rk">21</td><td><b><a class="blink" href="https://book.douban.com/subject/35317169/" target="_blank" rel="noopener noreferrer" title="成为波伏瓦 · 豆瓣图书条目">成为波伏瓦</a></b></td><td>凯特·柯克帕特里克</td><td class="sc">9.0</td><td class="num">21,884</td></tr>
 </table>
 </div>
 
@@ -395,33 +401,33 @@ details li{margin-bottom:6px}
 <div class="table-wrap">
 <table>
 <tr><th style="width:6%">#</th><th style="width:34%">书名</th><th style="width:26%">作者</th><th style="width:10%">评分</th><th style="width:12%" class="num">评价人数</th></tr>
-<tr><td class="rk">01</td><td><b>毛泽东选集</b></td><td>毛泽东</td><td class="sc">9.6</td><td class="num">40,837</td></tr>
-<tr><td class="rk">02</td><td><b>艺术的故事</b></td><td>贡布里希</td><td class="sc">9.5</td><td class="num">30,089</td></tr>
-<tr><td class="rk">03</td><td><b>道德经</b></td><td>黄元吉</td><td class="sc">9.5</td><td class="num">23,648</td></tr>
-<tr><td class="rk">04</td><td><b>中国少年儿童百科全书</b></td><td>林崇德</td><td class="sc">9.4</td><td class="num">21,957</td></tr>
-<tr><td class="rk">05</td><td><b>孙子兵法</b></td><td>孙武</td><td class="sc">9.4</td><td class="num">16,060</td></tr>
-<tr><td class="rk">06</td><td><b>庄子</b></td><td>孙通海译注</td><td class="sc">9.4</td><td class="num">14,264</td></tr>
-<tr><td class="rk">07</td><td><b>跨越边界的社区</b></td><td>项飙</td><td class="sc">9.4</td><td class="num">13,153</td></tr>
-<tr><td class="rk">08</td><td><b>雕刻时光</b></td><td>塔可夫斯基</td><td class="sc">9.4</td><td class="num">11,966</td></tr>
-<tr><td class="rk">09</td><td><b>规训与惩罚</b></td><td>福柯</td><td class="sc">9.3</td><td class="num">13,005</td></tr>
-<tr><td class="rk">10</td><td><b>刘擎西方现代思想讲义</b></td><td>刘擎</td><td class="sc">9.2</td><td class="num">48,014</td></tr>
-<tr><td class="rk">11</td><td><b>美的历程</b></td><td>李泽厚</td><td class="sc">9.2</td><td class="num">37,327</td></tr>
-<tr><td class="rk">12</td><td><b>人生的智慧</b></td><td>叔本华</td><td class="sc">9.2</td><td class="num">36,761</td></tr>
-<tr><td class="rk">13</td><td><b>亲密关系</b></td><td>罗兰·米勒</td><td class="sc">9.2</td><td class="num">33,210</td></tr>
-<tr><td class="rk">14</td><td><b>看不见的女性</b></td><td>卡罗琳·克里亚多·佩雷斯</td><td class="sc">9.2</td><td class="num">24,317</td></tr>
-<tr><td class="rk">15</td><td><b>十万个为什么</b></td><td>叶永烈</td><td class="sc">9.2</td><td class="num">23,205</td></tr>
-<tr><td class="rk">16</td><td><b>故事</b></td><td>罗伯特·麦基</td><td class="sc">9.2</td><td class="num">22,715</td></tr>
-<tr><td class="rk">17</td><td><b>父权制与资本主义</b></td><td>上野千鹤子</td><td class="sc">9.2</td><td class="num">22,650</td></tr>
-<tr><td class="rk">18</td><td><b>李光耀观天下</b></td><td>李光耀</td><td class="sc">9.2</td><td class="num">19,756</td></tr>
-<tr><td class="rk">19</td><td><b>厌女</b></td><td>上野千鹤子</td><td class="sc">9.1</td><td class="num">97,376</td></tr>
-<tr><td class="rk">20</td><td><b>可能性的艺术</b></td><td>刘瑜</td><td class="sc">9.1</td><td class="num">52,406</td></tr>
-<tr><td class="rk">21</td><td><b>叫魂</b></td><td>孔飞力</td><td class="sc">9.1</td><td class="num">44,058</td></tr>
-<tr><td class="rk">22</td><td><b>论语</b></td><td>刘胜利</td><td class="sc">9.1</td><td class="num">27,519</td></tr>
-<tr><td class="rk">23</td><td><b>现代艺术150年</b></td><td>威尔·贡培兹</td><td class="sc">9.1</td><td class="num">17,135</td></tr>
-<tr><td class="rk">24</td><td><b>始于极限</b></td><td>上野千鹤子</td><td class="sc">9.0</td><td class="num">87,384</td></tr>
-<tr><td class="rk">25</td><td><b>也许你该找个人聊聊</b></td><td>洛莉·戈特利布</td><td class="sc">9.0</td><td class="num">65,978</td></tr>
-<tr><td class="rk">26</td><td><b>历史深处的忧虑</b></td><td>林达</td><td class="sc">9.0</td><td class="num">48,484</td></tr>
-<tr><td class="rk">27</td><td><b>我也有一个梦想</b></td><td>林达</td><td class="sc">9.0</td><td class="num">17,139</td></tr>
+<tr><td class="rk">01</td><td><b><a class="blink" href="https://book.douban.com/subject/1139360/" target="_blank" rel="noopener noreferrer" title="毛泽东选集 · 豆瓣图书条目">毛泽东选集</a></b></td><td>毛泽东</td><td class="sc">9.6</td><td class="num">40,837</td></tr>
+<tr><td class="rk">02</td><td><b><a class="blink" href="https://book.douban.com/subject/3162991/" target="_blank" rel="noopener noreferrer" title="艺术的故事 · 豆瓣图书条目">艺术的故事</a></b></td><td>贡布里希</td><td class="sc">9.5</td><td class="num">30,089</td></tr>
+<tr><td class="rk">03</td><td><b><a class="blink" href="https://book.douban.com/subject/1059258/" target="_blank" rel="noopener noreferrer" title="道德经 · 豆瓣图书条目">道德经</a></b></td><td>黄元吉</td><td class="sc">9.5</td><td class="num">23,648</td></tr>
+<tr><td class="rk">04</td><td><b><a class="blink" href="https://book.douban.com/subject/1028409/" target="_blank" rel="noopener noreferrer" title="中国少年儿童百科全书 · 豆瓣图书条目">中国少年儿童百科全书</a></b></td><td>林崇德</td><td class="sc">9.4</td><td class="num">21,957</td></tr>
+<tr><td class="rk">05</td><td><b><a class="blink" href="https://book.douban.com/subject/1949420/" target="_blank" rel="noopener noreferrer" title="孙子兵法 · 豆瓣图书条目">孙子兵法</a></b></td><td>孙武</td><td class="sc">9.4</td><td class="num">16,060</td></tr>
+<tr><td class="rk">06</td><td><b><a class="blink" href="https://book.douban.com/subject/2046236/" target="_blank" rel="noopener noreferrer" title="庄子 · 豆瓣图书条目">庄子</a></b></td><td>孙通海译注</td><td class="sc">9.4</td><td class="num">14,264</td></tr>
+<tr><td class="rk">07</td><td><b><a class="blink" href="https://book.douban.com/subject/30116399/" target="_blank" rel="noopener noreferrer" title="跨越边界的社区 · 豆瓣图书条目">跨越边界的社区</a></b></td><td>项飙</td><td class="sc">9.4</td><td class="num">13,153</td></tr>
+<tr><td class="rk">08</td><td><b><a class="blink" href="https://book.douban.com/subject/26435510/" target="_blank" rel="noopener noreferrer" title="雕刻时光 · 豆瓣图书条目">雕刻时光</a></b></td><td>塔可夫斯基</td><td class="sc">9.4</td><td class="num">11,966</td></tr>
+<tr><td class="rk">09</td><td><b><a class="blink" href="https://book.douban.com/subject/1012307/" target="_blank" rel="noopener noreferrer" title="规训与惩罚 · 豆瓣图书条目">规训与惩罚</a></b></td><td>福柯</td><td class="sc">9.3</td><td class="num">13,005</td></tr>
+<tr><td class="rk">10</td><td><b><a class="blink" href="https://book.douban.com/subject/35313227/" target="_blank" rel="noopener noreferrer" title="刘擎西方现代思想讲义 · 豆瓣图书条目">刘擎西方现代思想讲义</a></b></td><td>刘擎</td><td class="sc">9.2</td><td class="num">48,014</td></tr>
+<tr><td class="rk">11</td><td><b><a class="blink" href="https://book.douban.com/subject/3410718/" target="_blank" rel="noopener noreferrer" title="美的历程 · 豆瓣图书条目">美的历程</a></b></td><td>李泽厚</td><td class="sc">9.2</td><td class="num">37,327</td></tr>
+<tr><td class="rk">12</td><td><b><a class="blink" href="https://book.douban.com/subject/3261600/" target="_blank" rel="noopener noreferrer" title="人生的智慧 · 豆瓣图书条目">人生的智慧</a></b></td><td>叔本华</td><td class="sc">9.2</td><td class="num">36,761</td></tr>
+<tr><td class="rk">13</td><td><b><a class="blink" href="https://book.douban.com/subject/26585065/" target="_blank" rel="noopener noreferrer" title="亲密关系 · 豆瓣图书条目">亲密关系</a></b></td><td>罗兰·米勒</td><td class="sc">9.2</td><td class="num">33,210</td></tr>
+<tr><td class="rk">14</td><td><b><a class="blink" href="https://book.douban.com/subject/35942057/" target="_blank" rel="noopener noreferrer" title="看不见的女性 · 豆瓣图书条目">看不见的女性</a></b></td><td>卡罗琳·克里亚多·佩雷斯</td><td class="sc">9.2</td><td class="num">24,317</td></tr>
+<tr><td class="rk">15</td><td><b><a class="blink" href="https://book.douban.com/subject/2160556/" target="_blank" rel="noopener noreferrer" title="十万个为什么 · 豆瓣图书条目">十万个为什么</a></b></td><td>叶永烈</td><td class="sc">9.2</td><td class="num">23,205</td></tr>
+<tr><td class="rk">16</td><td><b><a class="blink" href="https://book.douban.com/subject/25976544/" target="_blank" rel="noopener noreferrer" title="故事 · 豆瓣图书条目">故事</a></b></td><td>罗伯特·麦基</td><td class="sc">9.2</td><td class="num">22,715</td></tr>
+<tr><td class="rk">17</td><td><b><a class="blink" href="https://book.douban.com/subject/34896921/" target="_blank" rel="noopener noreferrer" title="父权制与资本主义 · 豆瓣图书条目">父权制与资本主义</a></b></td><td>上野千鹤子</td><td class="sc">9.2</td><td class="num">22,650</td></tr>
+<tr><td class="rk">18</td><td><b><a class="blink" href="https://book.douban.com/subject/26413154/" target="_blank" rel="noopener noreferrer" title="李光耀观天下 · 豆瓣图书条目">李光耀观天下</a></b></td><td>李光耀</td><td class="sc">9.2</td><td class="num">19,756</td></tr>
+<tr><td class="rk">19</td><td><b><a class="blink" href="https://book.douban.com/subject/25836270/" target="_blank" rel="noopener noreferrer" title="厌女 · 豆瓣图书条目">厌女</a></b></td><td>上野千鹤子</td><td class="sc">9.1</td><td class="num">97,376</td></tr>
+<tr><td class="rk">20</td><td><b><a class="blink" href="https://book.douban.com/subject/35819419/" target="_blank" rel="noopener noreferrer" title="可能性的艺术 · 豆瓣图书条目">可能性的艺术</a></b></td><td>刘瑜</td><td class="sc">9.1</td><td class="num">52,406</td></tr>
+<tr><td class="rk">21</td><td><b><a class="blink" href="https://book.douban.com/subject/25912076/" target="_blank" rel="noopener noreferrer" title="叫魂 · 豆瓣图书条目">叫魂</a></b></td><td>孔飞力</td><td class="sc">9.1</td><td class="num">44,058</td></tr>
+<tr><td class="rk">22</td><td><b><a class="blink" href="https://book.douban.com/subject/1964774/" target="_blank" rel="noopener noreferrer" title="论语 · 豆瓣图书条目">论语</a></b></td><td>刘胜利</td><td class="sc">9.1</td><td class="num">27,519</td></tr>
+<tr><td class="rk">23</td><td><b><a class="blink" href="https://book.douban.com/subject/26854318/" target="_blank" rel="noopener noreferrer" title="现代艺术150年 · 豆瓣图书条目">现代艺术150年</a></b></td><td>威尔·贡培兹</td><td class="sc">9.1</td><td class="num">17,135</td></tr>
+<tr><td class="rk">24</td><td><b><a class="blink" href="https://book.douban.com/subject/35966120/" target="_blank" rel="noopener noreferrer" title="始于极限 · 豆瓣图书条目">始于极限</a></b></td><td>上野千鹤子</td><td class="sc">9.0</td><td class="num">87,384</td></tr>
+<tr><td class="rk">25</td><td><b><a class="blink" href="https://book.douban.com/subject/35481512/" target="_blank" rel="noopener noreferrer" title="也许你该找个人聊聊 · 豆瓣图书条目">也许你该找个人聊聊</a></b></td><td>洛莉·戈特利布</td><td class="sc">9.0</td><td class="num">65,978</td></tr>
+<tr><td class="rk">26</td><td><b><a class="blink" href="https://book.douban.com/subject/1027191/" target="_blank" rel="noopener noreferrer" title="历史深处的忧虑 · 豆瓣图书条目">历史深处的忧虑</a></b></td><td>林达</td><td class="sc">9.0</td><td class="num">48,484</td></tr>
+<tr><td class="rk">27</td><td><b><a class="blink" href="https://book.douban.com/subject/1014825/" target="_blank" rel="noopener noreferrer" title="我也有一个梦想 · 豆瓣图书条目">我也有一个梦想</a></b></td><td>林达</td><td class="sc">9.0</td><td class="num">17,139</td></tr>
 </table>
 </div>
 
@@ -448,6 +454,7 @@ details li{margin-bottom:6px}
 <li><b>唯一数据源</b>：豆瓣读书 TOP250（https://book.douban.com/top250?start=0…225），2026-12-24 抓取，含精确评分与评价人数；未混入任何自媒体书单数字。</li>
 <li><b>人数门槛为什么「自动通过」</b>：TOP250 榜单内最低评价人数为 11,966（《雕刻时光》），故 ≥10,000 线在榜内不构成额外淘汰，9.0 分线才是真正的筛子。</li>
 <li><b>榜单边界</b>：TOP250 之外仍有少量 9.0+/万人 的书（多为新出版、分卷条目或冷门学术），但 TOP250 是豆瓣最具大样本共识的权威池，适合作为「高质量」的硬证据。</li>
+<li><b>豆瓣链接</b>：书名均为直达豆瓣图书详情页的链接，逐条按书名、作者、评分与评价人数与 TOP250 主条目核对确证（共 153 条），点击可查看实时评分与版本信息。</li>
 <li><b>版本与人数变动</b>：同一本书不同版本条目人数可差数倍（如《乡土中国》），本页一律取 TOP250 主条目口径；评分与人数随时间累加，以豆瓣页面实时数据为准。</li>
 <li><b>分类说明</b>：五组按内容属性划分，纯文学/散文归入 A，世界翻译文学归 B，类型小说归 C，历史纪实传记归 D，社科思想心理艺术归 E；组内统一按评分、人数降序。</li>
 </ul>
